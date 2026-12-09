@@ -13,21 +13,25 @@ Implemented on **`phase-5-portfolio-launch`** from Phase 4C commit `a58234bf512d
 
 ## 2. Files changed
 
-| Area                  | Files/purpose                                                                                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Build policy          | `config/deployment.ts`, `vite.config.ts`, `index.html`, `package.json`, `tsconfig.json`                                                                             |
-| Public boundary       | `src/lib/deployment.ts`, `src/lib/ai/public-client.ts`, `public-draft.ts`; targeted mode/trust copy in App, AIWorkspace, AnalysisMode, EvidenceInput and TrustGuide |
-| Artifact verification | `scripts/verify-pages.mjs`                                                                                                                                          |
-| Deployment automation | `.github/workflows/pages.yml`                                                                                                                                       |
-| Tests                 | `tests/pages.spec.test.ts`, `tests/pages/portfolio.spec.ts`, `playwright.pages.config.ts`; separate browser artifact directories in `playwright.config.ts`          |
-| Documentation         | README, AGENTS, `PORTFOLIO-CASE-STUDY.md`, `DEPLOYMENT.md`, this completion report                                                                                  |
-| Captures              | New `docs/screenshots/phase5-*.png` static-build screenshots; prior phase captures retained                                                                         |
+| Area                  | Files/purpose                                                                                                                                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build policy          | `config/deployment.ts`, `vite.config.ts`, `index.html`, `package.json`, `tsconfig.json`                                                                                                                                                       |
+| Public boundary       | `src/lib/deployment.ts`, `src/lib/ai/public-client.ts`, `public-draft.ts`; targeted mode/trust copy in App, AIWorkspace, AnalysisMode, EvidenceInput and TrustGuide; evidence/badge contrast and fully opaque dialog text in `src/styles.css` |
+| Artifact verification | `scripts/verify-pages.mjs`                                                                                                                                                                                                                    |
+| Deployment automation | `.github/workflows/pages.yml`                                                                                                                                                                                                                 |
+| Tests                 | `tests/pages.spec.test.ts`, `tests/pages/portfolio.spec.ts`, `playwright.pages.config.ts`; separate browser artifact directories in `playwright.config.ts`                                                                                    |
+| Documentation         | README, AGENTS, `PORTFOLIO-CASE-STUDY.md`, `DEPLOYMENT.md`, this completion report                                                                                                                                                            |
+| Captures              | New `docs/screenshots/phase5-*.png` static-build screenshots; prior phase captures retained                                                                                                                                                   |
 
 Original MIT LICENSE, upstream README, both curated datasets, dependency versions/lockfile, optional backend, spending limits and disabled environment template are unchanged.
 
 ## 3. Verification results
 
-Final static and browser verification is being recorded before commit. The unit suite passes **152 tests** (three new deployment-boundary cases). Existing application checks and the dedicated Pages suite cover:
+Local verification completed on 9 December 2026: **152 unit tests, 78 existing browser tests and 10 new Pages browser tests pass** (88 browser cases total). Lint, TypeScript, formatting, ordinary production build, Pages build and static artifact verification pass. The initial parallel browser runs exposed a shared trace-output folder; separate local/Pages artifact directories fixed that runner issue, and the full 78-case clean rerun passed.
+
+The first GitHub run found transient dialog-fade contrast failures not seen with the local browser. The fix removes text opacity fading and darkens low-margin evidence/amber labels; four targeted local accessibility scenarios passed. GitHub then reran all 152 unit tests and all 88 browser cases successfully in the build job. No accessibility assertion was removed or weakened.
+
+The Pages artifact contains six allowlisted static files. Three production screenshots were captured with zero page errors or external/API requests. Existing application checks and the dedicated Pages suite cover:
 
 - Project-prefixed scripts/styles/favicon and real built asset loading.
 - All six direct module hashes, navigation, refresh and project switching.
@@ -50,13 +54,20 @@ The workflow runs on launch-branch/main pushes and supports manual dispatch. It 
 
 ## 5. GitHub Actions workflow status
 
-Status will be recorded after the branch push. At initial inspection, GitHub reported `has_pages:false`, and the Pages API returned 404. The public URL also returned HTTP 404. A local build or uploaded branch is not a deployed site.
+Verified [Actions run #2](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587) for application commit **`cf5be585137ad1be990bedd8086e7434e2387fb3`**:
 
-The workflow intentionally sets `enablement:false`; it cannot silently enable Pages. Repository settings/environment branch rules may block deployment even when verification passes. The final report must distinguish local checks, build job and deploy job outcomes.
+| Job    | Actual result                                                                                                                                                                                          |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Build  | **Success**: installation, lint, TypeScript, 152 unit tests, formatting, fixture validation, 78 original browser cases, Pages build/artifact scan, ten public browser cases and static artifact upload |
+| Deploy | **Failed at Configure existing Pages site**: `Get Pages site failed` / `Not Found`; the actual deploy step was skipped                                                                                 |
+
+GitHub still reports **`has_pages:false`**. The public URL was checked after this run and still returned **HTTP 404**. Pages settings were not changed automatically. The workflow's build and tests are verified; publication is blocked by repository setup.
+
+The initial run #1 exposed the dialog contrast issue; the code fix in run #2 passed the complete build gate. Follow-up report/screenshot changes are documentation-only and do not alter the verified application artifact or start another deployment (per workflow path filters).
 
 ## 6. Actual live URL
 
-**No successful public deployment has been verified yet.** The URL above is the intended destination, not a verified-live claim. A successful workflow and actual public site/asset checks are required before updating this status.
+**Not live: HTTP 404 after the failed deployment configuration step.** The URL above is the intended destination, not an actual deployed demo. Enable Pages, re-run deployment and verify the public site/asset responses before reporting success.
 
 ## 7. Manual setup, if required
 
@@ -85,7 +96,7 @@ The new captures use explicitly labelled synthetic evidence, not real AI output.
 
 ## 9. Outstanding limitations
 
-Pages enablement/deployment verification may require the owner's GitHub settings. Until the workflow and public page are verified, deployment must be described as pending/blocked. No merge into main is authorized.
+**Required owner action:** enable **Settings → Pages → Source: GitHub Actions**, then re-run the failed deployment job in run #2 (re-run all jobs if the artifact is unavailable). Check the `github-pages` environment allows the launch branch and complete any required approval. Until deployment and the public page are verified, publication remains blocked. No merge into main is authorized.
 
 Research is a finite snapshot of vendor material, not independently verified performance. Strategy and metrics are proposed hypotheses/learning goals. The free simulator uses fixed rules and does not infer semantic truth or detect all contradictions. Real AI quality remains untested; the public site cannot run it.
 

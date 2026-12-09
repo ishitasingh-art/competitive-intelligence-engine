@@ -12,7 +12,7 @@ Competitive research is useful when it changes a decision: what to position, whi
 
 **[Open the GitHub Pages demo](https://ishitasingh-art.github.io/competitive-intelligence-engine/)**
 
-Deployment is pending Pages enablement and successful workflow/live-site verification. The link above is the intended project URL; see the [actual Phase 5 status](docs/PHASE-5-COMPLETION.md). No deployment success is claimed yet.
+The [GitHub Actions build and all tests pass](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587), but **publication is blocked: GitHub Pages is not enabled**. The link above currently returns 404 and is the intended project URL. Enable Pages and re-run deployment using the [setup guide](docs/DEPLOYMENT.md); see the [actual Phase 5 status](docs/PHASE-5-COMPLETION.md). No public deployment success is claimed.
 
 The public build needs **no account, API key or backend**. It offers the synthetic demo, public-source commerce case study and free local evidence simulation. **Live AI is unavailable in the public demo; genuine AI analysis has not been validated.**
 
