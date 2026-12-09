@@ -2,141 +2,104 @@
 
 **From competitive intelligence to actionable GTM strategy.**
 
-An evidence-led competitive intelligence workspace for B2B SaaS Product Marketing Managers, Competitive Intelligence Analysts, GTM Strategy teams and Sales Enablement professionals.
+### [Explore the live demo →](https://ishitasingh-art.github.io/competitive-intelligence-engine/)
 
-Competitive research is useful when it changes a decision: what to position, which buyer problem to validate, how to prepare sales and what to test next. MarketLens connects competitor observations to positioning hypotheses, battlecards and proposed GTM experiments, while keeping source limits and unknowns visible.
+An evidence-driven competitive intelligence and GTM strategy workspace for B2B product marketers. Turn competitor research into positioning hypotheses, sales conversations and testable marketing priorities—with the source and its limitations visible.
 
-[Portfolio case study](docs/PORTFOLIO-CASE-STUDY.md) · [Repository](https://github.com/ishitasingh-art/competitive-intelligence-engine) · [Deployment guide](docs/DEPLOYMENT.md)
+[Portfolio case study](docs/PORTFOLIO-CASE-STUDY.md) · [Interview guide](docs/INTERVIEW-GUIDE.md) · [Salesforce commerce study](docs/COMMERCE-CASE-STUDY.md)
 
-## Try the Live Demo
+**Public demo:** no login, API key or backend. Explore curated research and free, deterministic evidence simulation. The optional OpenAI integration is implemented for local use, disabled by default and **not live-validated**. The public site cannot run it.
 
-**[Open the GitHub Pages demo](https://ishitasingh-art.github.io/competitive-intelligence-engine/)**
+## The product marketing problem
 
-The [GitHub Actions build and all tests pass](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587), but **publication is blocked: GitHub Pages is not enabled**. The link above currently returns 404 and is the intended project URL. Enable Pages and re-run deployment using the [setup guide](docs/DEPLOYMENT.md); see the [actual Phase 5 status](docs/PHASE-5-COMPLETION.md). No public deployment success is claimed.
+Feature spreadsheets and vendor headlines rarely explain what to position, how to handle an objection or which buyer problem to validate next. MarketLens connects **source → observation → interpretation → hypothesis → proposed GTM experiment**, keeping missing information and uncertainty visible.
 
-The public build needs **no account, API key or backend**. It offers the synthetic demo, public-source commerce case study and free local evidence simulation. **Live AI is unavailable in the public demo; genuine AI analysis has not been validated.**
+| Audience                          | Use case                                                            |
+| --------------------------------- | ------------------------------------------------------------------- |
+| Product Marketing Managers        | Develop evidence-linked messaging and differentiation hypotheses    |
+| Competitive Intelligence Analysts | Compare capabilities and commercial terms; expose research gaps     |
+| GTM Strategy teams                | Prioritize proposed experiments and validation work                 |
+| Sales Enablement teams            | Prepare conditional battlecards, objections and discovery questions |
 
-Suggested tour:
+## Six core modules
 
-1. Explore **Market Overview**, then **Competitor Benchmarking**.
-2. Select **B2B commerce · Public-source case study** to inspect vendor evidence, messaging, battlecards and GTM hypotheses.
-3. Open source references and compare the interpretation with the actual excerpt and its limitations.
-4. Select **AI Research Workspace**, create a project, add public or labelled synthetic evidence, run simulation and export a report.
+| Module                   | Marketing decision it supports                                            |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Market Overview          | Understand the landscape, threats and research coverage                   |
+| Competitor Benchmarking  | Compare features, pricing, audiences and proof without filling unknowns   |
+| Positioning & Messaging  | Examine value propositions and editorial positioning hypotheses           |
+| Opportunity Intelligence | Frame opportunities with assumptions and validation steps                 |
+| Sales Battlecards        | Discuss where to compete, when to qualify out and what to ask buyers      |
+| GTM Recommendations      | Turn findings into proposed messaging, content and enablement experiments |
 
-Direct module links use hashes, for example [Sales Battlecards](https://ishitasingh-art.github.io/competitive-intelligence-engine/#/battlecards). On refresh the curated selector resets to the synthetic project; select the researched project again when needed. Local drafts restore in the same browser when storage is available.
+The separate **AI Research Workspace** accepts a product, up to three competitors and manual/JSON evidence. Run free simulation, inspect citations, save one local draft and export Markdown, JSON or a complete draft. URLs are references; the app does not collect websites.
 
-## Six PMM intelligence modules
+## Take a two-minute tour
 
-| Module                   | Decision it supports                                                                                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| Market Overview          | Interpret the landscape, research coverage, competitive threats and possible differentiation                            |
-| Competitor Benchmarking  | Compare features, pricing/packaging, ICP, integrations, AI capabilities and customer proof, with sources and unknowns   |
-| Positioning & Messaging  | Compare value propositions, audiences and editorial themes; inspect an illustrative positioning map and its methodology |
-| Opportunity Intelligence | Frame evidence-linked hypotheses, assumptions and validation work without claiming proven demand                        |
-| Sales Battlecards        | Prepare conditional win/loss discussions, objections, discovery questions and supporting evidence                       |
-| GTM Recommendations      | Prioritize proposed messaging, content, enablement and research experiments with learning metrics                       |
+1. Open **Market Overview**, then **Competitor Benchmarking**.
+2. Select **B2B commerce · Public-source case study** to compare Salesforce Commerce Cloud, Shopify Plus, Adobe Commerce and BigCommerce.
+3. Open a source reference. Compare the excerpt with the strategic interpretation, then explore **Sales Battlecards** and **GTM Recommendations**.
+4. Select **AI Research Workspace** to create a project, add public or labelled synthetic evidence and export a simulated report.
 
-The evidence viewer exposes supporting excerpts, exact public URLs for researched records, dates and trust labels. Curated Markdown exports include all six modules and their source register. The separate AI Research Workspace supports project creation, manual/JSON evidence input, seven structured simulation categories, source inspection, local saving and Markdown/JSON/complete-draft exports.
+Module links use hashes, such as [Sales Battlecards](https://ishitasingh-art.github.io/competitive-intelligence-engine/#/battlecards). Refresh resets the curated selector to the synthetic project; reselect the commerce study when needed. Drafts restore in the same browser when storage is available.
 
-## Three ways to explore
+## Salesforce Commerce Cloud case study
 
-| Workspace                               | What it contains                                                                                                                           | Trust boundary                                                                                    |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Commerce platform landscape             | Fictional Northstar baseline, Cartwise, Meridian and Openlane; 15 invented source records                                                  | Companies, pricing, excerpts, dates and strategy are synthetic                                    |
-| B2B commerce · Public-source case study | Salesforce Commerce Cloud with Shopify Plus, Adobe Commerce and BigCommerce; 16 records from ten official pages, retrieved 9 December 2026 | Vendor-described capabilities and source observations; not independently tested or human-verified |
-| AI Research Workspace                   | Your supplied public/labelled synthetic evidence and deterministic simulated output                                                        | URLs are references only; no website collection, real AI execution or factual verification        |
+An independent portfolio study asks: **how could Salesforce make connected B2B buying relevant when competitors also describe credible procurement and commerce capabilities?** It compares one baseline product with three competitors using **16 evidence records from ten official pages**, retrieved **9 December 2026**.
 
-One current created draft is saved in **unencrypted browser localStorage**. Do not enter credentials or confidential/personal information. Complete draft JSON supports backup, restoration and deletion; import replaces the current draft. Evidence changes clear stale output. Storage failures are marked session-only. The public build opens imported/restored AI-mode drafts in simulation and clears model-generated output while preserving supplied evidence.
+The proposed direction is to test an account-to-order-to-service workflow narrative, acknowledge overlapping competitor strengths and validate commercial/entitlement details. Three battlecards and four proposed GTM activities translate research into enablement and learning plans. These activities have not run; no customer adoption, revenue impact or campaign results are claimed.
 
-## Research methodology and strategy
+[Case study](docs/COMMERCE-CASE-STUDY.md) · [Source register](docs/COMMERCE-SOURCE-REGISTER.md) · [Positioning methodology](docs/COMMERCE-POSITIONING-METHODOLOGY.md) · [GTM rationale](docs/COMMERCE-GTM-RATIONALE.md)
 
-The commerce case is a finite snapshot of selected official vendor material. Records preserve URLs, observation/publication dates, excerpts, supported claims and limitations. **34 of 40 comparison fields have support; 85% coverage is not 85% accuracy.** The six unknowns are retained, and no genuine conflict is invented for that case.
+## Research and product decisions
 
-Vendor assertions and testimonials are not independent proof. Missing information does not establish a competitor weakness. Pricing terms/currencies are not normalized into an invented total-cost ranking. Positioning, market opportunities and GTM actions are interpretations or hypotheses; metrics are proposed learning targets, not campaign results.
+- **Evidence beside the claim:** researched records preserve source URLs, dates, exact excerpts, attribution and limitations. Vendor assertions remain vendor assertions, not independently tested facts.
+- **Unknowns stay unknown:** 34 of 40 commerce comparison fields have source support. **85% coverage is not 85% accuracy.** Missing detail does not prove a competitor lacks a feature.
+- **Separate fact from strategy:** positioning maps, opportunities and recommendations are editorial interpretations or hypotheses. Learning metrics are proposed targets, not achieved results.
+- **Separate data origins:** fictional companies and evidence are explicitly synthetic; the public-source study is a distinct workspace. No source is automatically human-verified.
+- **Accessible exploration before paid AI:** a static simulation makes the portfolio reviewable without credentials or billing. AI-assisted implementation follows the product owner's PMM direction, research requirements and scope decisions; it is not evidence of customer validation.
 
-- [Recruiter-facing portfolio story](docs/PORTFOLIO-CASE-STUDY.md)
-- [Detailed commerce case study](docs/COMMERCE-CASE-STUDY.md)
-- [Research methodology](docs/COMMERCE-RESEARCH-METHODOLOGY.md) and [source register](docs/COMMERCE-SOURCE-REGISTER.md)
-- [Positioning methodology](docs/COMMERCE-POSITIONING-METHODOLOGY.md), [GTM rationale](docs/COMMERCE-GTM-RATIONALE.md) and [full report](docs/COMMERCE-RESEARCH-REPORT.md)
+[Research methodology](docs/COMMERCE-RESEARCH-METHODOLOGY.md) · [Product decisions and contributions](docs/PORTFOLIO-CASE-STUDY.md)
 
-## Screenshots
+## Application screenshots
 
-Screens show the portfolio research/simulation experience; no screen represents validated live AI.
+Curated research and simulation screens; none represents validated live AI output.
 
-![Public-source commerce overview](docs/screenshots/phase3-overview-desktop.png)
+![Salesforce commerce landscape and evidence coverage](docs/screenshots/phase3-overview-desktop.png)
 
-![Competitive benchmarking](docs/screenshots/phase3-benchmarking-desktop.png)
+![Feature benchmarking with explicit unknowns and source references](docs/screenshots/phase3-benchmarking-desktop.png)
 
-![Evidence-driven simulation workspace](docs/screenshots/phase5-simulation-desktop.png)
+![Public evidence simulation workspace](docs/screenshots/phase5-simulation-desktop.png)
 
-[More screenshots and verification](docs/PHASE-5-COMPLETION.md).
+## Technical architecture
 
-## Run locally — beginner instructions
+**React + TypeScript + Vite**, plain CSS, Zod validation and hash navigation deliver a static application on GitHub Pages. Curated datasets and a deterministic simulator run locally in the browser. A source viewer and shared schemas check evidence references and trust states. Vitest and Playwright cover logic, desktop/mobile flows and configured accessibility checks.
 
-Install Git and **Node.js 24 LTS, version 24.12+**, from [nodejs.org](https://nodejs.org/). npm is included.
+The Pages build replaces the live API client with a no-network stub and publishes only verified `dist/` files. The optional **Node.js/OpenAI adapter and SQLite cost ledger remain local-only source**, outside the public artifact. Keys stay server-side; paid execution remains disabled. [Deployment and safety details](docs/DEPLOYMENT.md) · [Optional AI architecture](docs/LIVE-AI-ARCHITECTURE.md)
+
+## Run locally
+
+Install Git and **Node.js 24 LTS, version 24.12+**; npm is included.
 
 ```sh
 git clone https://github.com/ishitasingh-art/competitive-intelligence-engine.git
 cd competitive-intelligence-engine
-git switch phase-5-portfolio-launch
 npm ci
 npm run dev
 ```
 
-Open **http://localhost:3000/**. Keep the terminal open; stop with Ctrl+C. For an existing clone, run `git fetch origin` and switch branches before `npm ci`. If the npm cache is unwritable, use `npm ci --cache ./work/npm-cache`.
+Open **http://localhost:3000/**. Stop with Ctrl+C. No `.env`, backend or key is required for simulation.
 
-To build and preview the exact static portfolio under its project path:
-
-```sh
-npm run build:pages
-npm run preview:pages
-```
-
-Open **http://localhost:3001/competitive-intelligence-engine/**. Publishing requires GitHub Pages settings and a successful deployment workflow; [beginner setup steps](docs/DEPLOYMENT.md) are provided. Do not deploy the repository root or an ordinary local build.
-
-## Architecture and safety
-
-React, TypeScript and Vite deliver a static app with plain CSS, local Lucide SVGs, Zod schemas and hash routes. No trackers or remote fonts are loaded. Shared validators preserve source ownership, exact quotes, uncertainty and origin/trust boundaries. Unit tests use Vitest; desktop/mobile browser tests use Playwright and axe-core.
-
-```text
-src/App.tsx                Shell, project selection, hash navigation and curated exports
-src/modules/               Six PMM views and local evidence workflow
-src/components/            Shared design system, sources, drafts and result interfaces
-src/data/                  Separate synthetic and public-source curated datasets
-src/lib/                   Schemas, provenance checks, simulation, drafts and exports
-config/deployment.ts       Exact GitHub Pages base-path policy
-server/                    Optional local-only, disabled genuine AI adapter and usage ledger
-evaluation/               Offline scenarios, integrity checks and human review artifacts
-.github/workflows/pages.yml  Verify and publish dist/ only
-```
-
-Pages mode **replaces the live client with a no-network stub** and disables AI selection; no backend, credentials, usage ledger, source maps or scratch files are published. Artifact allowlist/marker checks and built-site acceptance tests run before upload. The optional Node/OpenAI backend remains source-only for transparency and separately approved local evaluation, with server-side keys and durable cost controls. No paid activation or validated real-model quality is claimed. See [deployment](docs/DEPLOYMENT.md), [AI architecture](docs/LIVE-AI-ARCHITECTURE.md), [security limits](docs/PHASE-4B-SECURITY.md) and [cost controls](docs/LIVE-AI-COST-CONTROLS.md).
-
-## Verification and AI evaluation
-
-```sh
-npm run check
-npm run format:check
-npx playwright install chromium
-npm run test:e2e
-npm run build:pages
-npm run test:pages -- --workers=2
-```
-
-Run builds sequentially: ordinary `check` writes `dist/`; rebuild with `build:pages` before public tests/deployment. On Linux an installed browser can be used with `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium`. Automated accessibility scans are not a full manual audit.
-
-The [offline evaluation framework](evaluation/README.md) includes complete, limited and contradictory synthetic scenarios, deterministic integrity checks, a [1–5 rubric](docs/EVALUATION-RUBRIC.md), [human worksheet](docs/EVALUATION-WORKSHEET.md) and [future approved live-test checklist](docs/APPROVED-LIVE-TEST-CHECKLIST.md). Valid citations do not prove reasoning quality. `npm run eval:mock` intentionally exits 1 because the existing simulator misses both Scenario C conflicts; no human quality scores or real-model results are fabricated.
+For the public build: `npm run build:pages`, then `npm run preview:pages`; open **http://localhost:3001/competitive-intelligence-engine/**. [Full verification and deployment instructions](docs/DEPLOYMENT.md) include browser setup. Run `npm run check`, `npm run format:check`, `npm run eval:validate` and browser suites before publishing.
 
 ## Current limitations
 
-Research is a snapshot, not monitoring. Simulation uses fixed rules, not semantic AI. No real provider pilot, interviews, campaign outcomes or verified competitive advantage are claimed. One unencrypted browser draft is supported; no project library, collaboration, encrypted storage, automatic collection, CSV export or dedicated PDF generator. The local backend is not an authenticated public service and is not deployed. Static hosting can be free within GitHub terms/limits; no plan or domain has been purchased.
+Research is a dated snapshot, not monitoring or independent product testing. Simulation uses fixed rules and misses semantic contradictions. The [offline evaluation framework](evaluation/README.md) prepares complete, limited and contradictory scenarios, a rubric and human review; genuine model quality and account compatibility remain untested. Valid citations alone do not prove reasoning quality.
 
-Completion history: [Phase 5](docs/PHASE-5-COMPLETION.md), [4C evaluation](docs/PHASE-4C-COMPLETION.md), [4B adapter](docs/PHASE-4B-COMPLETION.md), [4A mock workflow](docs/PHASE-4A-COMPLETION.md), [3 researched study](docs/PHASE-3-COMPLETION.md), [2 foundation](docs/PHASE-2-COMPLETION.md).
+One current draft uses **unencrypted, origin-scoped browser storage**. Use only public or labelled synthetic data; no credentials or confidential information. There is no collaboration, automated collection, encrypted project library, CSV export or dedicated PDF generator. No customer interviews, usage outcomes, time savings or business performance are established. The optional backend is not a public multi-user service and is not deployed.
 
-## Original toolkit and MIT attribution
+## Original open-source attribution
 
-MarketLens AI builds on the methodology and templates of [bonus414/ai-competitor-toolkit](https://github.com/bonus414/ai-competitor-toolkit), originally designed around Claude Code and Playwright MCP.
+Built on the methodology and templates of [bonus414/ai-competitor-toolkit](https://github.com/bonus414/ai-competitor-toolkit), originally designed around Claude Code and Playwright MCP.
 
-**MIT License — Copyright (c) 2025 bonus414.** The original [LICENSE](LICENSE), templates, setup guide, examples and four research scripts are preserved. The [upstream README](docs/UPSTREAM-README.md) remains unchanged. The new PMM product experience, data/trust architecture, researched case, simulation, optional disabled adapter, evaluation framework and Pages configuration are project additions. Attribution appears in the app and exported reports.
-
-Legacy scripts may contact websites and create files; they are not used by the app, checks or deployment. Neither Claude Code nor Playwright MCP is required to explore MarketLens AI.
+**MIT License — Copyright (c) 2025 bonus414.** The original [LICENSE](LICENSE), [upstream README](docs/UPSTREAM-README.md), templates, setup guide, examples and research scripts are preserved. MarketLens adds the PMM application, evidence/trust models, commerce case, simulator, optional disabled adapter, evaluation and static deployment. Attribution also appears in the app and exports. Legacy scripts are not part of the app or deployment; Claude Code and Playwright MCP are not required to use MarketLens.

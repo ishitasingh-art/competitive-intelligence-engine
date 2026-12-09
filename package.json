@@ -1,7 +1,7 @@
 {
   "name": "marketlens-ai",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "A synthetic competitive intelligence workspace for B2B SaaS product marketers",
   "type": "module",
   "license": "MIT",

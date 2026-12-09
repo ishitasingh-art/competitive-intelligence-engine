@@ -1,5 +1,7 @@
 # Phase 5 completion report — portfolio launch preparation
 
+> Phase 5 implementation history. The initial Pages setup failure was resolved; deployment status below is updated. See the [release report](RELEASE-1.0.0.md) and [deployment guide](DEPLOYMENT.md) for the final release checks. Earlier no-merge restrictions describe preparation before the owner approved release.
+
 Implemented on **`phase-5-portfolio-launch`** from Phase 4C commit `a58234bf512dd342c537b30bb5ccc9a43e121071`. No merge into main, paid service, real AI activation or backend deployment is included.
 
 ## 1. Implementation summary
@@ -46,7 +48,7 @@ Tests never make real OpenAI requests. Automated scans do not establish a full m
 
 ## 4. Deployment configuration
 
-Expected URL: **https://ishitasingh-art.github.io/competitive-intelligence-engine/**.
+Live URL: **https://ishitasingh-art.github.io/competitive-intelligence-engine/**.
 
 Node 24 + `npm ci` + lint/typecheck/unit/format/offline fixture checks + desktop/mobile regressions + `npm run build:pages` + public static acceptance checks. Official Pages artifact/configuration/deployment actions use GitHub's built-in token/OIDC, not user API credentials. Upload path is `dist`; deploy job requires successful build and is skipped for pull requests.
 
@@ -54,32 +56,19 @@ The workflow runs on launch-branch/main pushes and supports manual dispatch. It 
 
 ## 5. GitHub Actions workflow status
 
-Verified [Actions run #2](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587) for application commit **`cf5be585137ad1be990bedd8086e7434e2387fb3`**:
+The initial launch attempt failed at Pages configuration because repository Pages setup was missing. That was a repository setup issue after the build/tests passed. The owner completed setup and [run #2](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587) subsequently succeeded.
 
-| Job    | Actual result                                                                                                                                                                                          |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Build  | **Success**: installation, lint, TypeScript, 152 unit tests, formatting, fixture validation, 78 original browser cases, Pages build/artifact scan, ten public browser cases and static artifact upload |
-| Deploy | **Failed at Configure existing Pages site**: `Get Pages site failed` / `Not Found`; the actual deploy step was skipped                                                                                 |
+The [Node 24 maintenance run](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48370567233) also completed build and deployment successfully, including all 152 unit and 88 browser cases. Supported `configure-pages@v6.0.0` and `upload-pages-artifact@v5.0.0` resolve the Node 20 runtime warning. A separate upstream `punycode` warning is documented in [DEPLOYMENT.md](DEPLOYMENT.md).
 
-GitHub still reports **`has_pages:false`**. The public URL was checked after this run and still returned **HTTP 404**. Pages settings were not changed automatically. The workflow's build and tests are verified; publication is blocked by repository setup.
-
-The initial run #1 exposed the dialog contrast issue; the code fix in run #2 passed the complete build gate. Follow-up report/screenshot changes are documentation-only and do not alter the verified application artifact or start another deployment (per workflow path filters).
+The first CI run exposed a dialog contrast issue; the fix passed the complete gate without weakening assertions. Documentation-only pushes do not change the public artifact or trigger the push workflow.
 
 ## 6. Actual live URL
 
-**Not live: HTTP 404 after the failed deployment configuration step.** The URL above is the intended destination, not an actual deployed demo. Enable Pages, re-run deployment and verify the public site/asset responses before reporting success.
+**Live: [MarketLens AI](https://ishitasingh-art.github.io/competitive-intelligence-engine/).** Independent release-preparation checks confirmed HTTP 200 for the page, favicon and entry JS/CSS. The owner manually reviewed the deployed application and confirmed it works. The public experience remains simulation only, with no deployed backend.
 
-## 7. Manual setup, if required
+## 7. Repository setup and troubleshooting
 
-Repository owner/admin:
-
-1. Open **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Confirm Actions/official actions are permitted under **Settings → Actions → General**.
-3. Under **Settings → Environments → github-pages**, allow the reviewed launch branch and main if deployment branch rules restrict them; complete any required owner approval.
-4. Re-run the failed Phase 5 workflow jobs from Actions after fixing settings. If artifacts have expired, re-run all jobs. The workflow need not be merged just to run from a push.
-5. Verify build and deploy jobs both succeed, then open the public URL and module links.
-
-Full beginner setup, troubleshooting, rollback and safety details: [DEPLOYMENT.md](DEPLOYMENT.md). No OpenAI secret is required or appropriate for Pages.
+Pages setup is complete; enabling Pages is no longer an outstanding owner action. For a future deployment failure, inspect the actual run and follow the [deployment guide](DEPLOYMENT.md). Preserve the GitHub Actions source, environment protections, permissions and verified static-only artifact. No OpenAI secret is required or appropriate for Pages.
 
 ## 8. Portfolio documentation and screenshots
 
@@ -96,7 +85,7 @@ The new captures use explicitly labelled synthetic evidence, not real AI output.
 
 ## 9. Outstanding limitations
 
-**Required owner action:** enable **Settings → Pages → Source: GitHub Actions**, then re-run the failed deployment job in run #2 (re-run all jobs if the artifact is unavailable). Check the `github-pages` environment allows the launch branch and complete any required approval. Until deployment and the public page are verified, publication remains blocked. No merge into main is authorized.
+The initial Pages enablement blocker is resolved. The owner has approved the final release merge subject to successful checks; the [release report](RELEASE-1.0.0.md) records that process and the remaining repository metadata action.
 
 Research is a finite snapshot of vendor material, not independently verified performance. Strategy and metrics are proposed hypotheses/learning goals. The free simulator uses fixed rules and does not infer semantic truth or detect all contradictions. Real AI quality remains untested; the public site cannot run it.
 

@@ -1,3 +1,5 @@
+> Archived upstream README. Only the setup-guide link paths were adjusted for this document’s location in `docs/`; the original toolkit remains attributed below.
+
 # Competitor Research Toolkit
 
 A template repository for systematic competitor research using AI-powered browser automation. Perfect for product teams, founders, and marketers who want to deeply understand their competitive landscape.
@@ -20,7 +22,7 @@ This toolkit helps you:
 
 ### 2. **Customize the Template**
 
-Follow the **[SETUP-GUIDE.md](SETUP-GUIDE.md)** - it takes 5 minutes!
+Follow the **[SETUP-GUIDE.md](../SETUP-GUIDE.md)** - it takes 5 minutes!
 
 Quick version:
 ```bash
@@ -214,4 +216,4 @@ Built with:
 
 ---
 
-**Ready to start?** → Read [SETUP-GUIDE.md](SETUP-GUIDE.md) to customize this template for your product!
+**Ready to start?** → Read [SETUP-GUIDE.md](../SETUP-GUIDE.md) to customize this template for your product!

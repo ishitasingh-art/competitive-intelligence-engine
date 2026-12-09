@@ -38,3 +38,7 @@
 - Publish only verified dist/ from npm run build:pages. GitHub Pages base is /competitive-intelligence-engine/. Pages mode replaces the live client with a no-network stub and restricts restored/imported drafts to simulation. Never publish server/, .env, usage ledgers, evaluation outputs or work/.
 - Keep the optional local backend and its spending limits unchanged. No live AI or paid service activation. No merge into main without approval. The Pages workflow may deploy the launch branch after the owner enables Pages and any environment branch rules allow it. Do not auto-enable repository settings.
 - Run existing checks/browser tests plus npm run build:pages and npm run test:pages for the built subdirectory artifact. Verify the Actions run and public URL before claiming deployment success; otherwise report setup/blockers precisely.
+
+## v1.0.0 release authorization
+
+- The owner reviewed the deployed application and explicitly approved merging the reviewed launch branch into main after successful final checks, publishing v1.0.0, and updating repository presentation. This supersedes the earlier phase-specific no-merge gate for this release only. Preserve all earlier branches, original commits, MIT licence and attribution. Future work should use a new feature branch from main. Live AI, paid execution and public backend deployment remain unauthorized.

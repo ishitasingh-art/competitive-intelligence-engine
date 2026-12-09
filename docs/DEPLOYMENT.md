@@ -2,7 +2,7 @@
 
 Repository: [ishitasingh-art/competitive-intelligence-engine](https://github.com/ishitasingh-art/competitive-intelligence-engine).
 
-Intended URL: **https://ishitasingh-art.github.io/competitive-intelligence-engine/**.
+Live demo: **https://ishitasingh-art.github.io/competitive-intelligence-engine/**.
 
 **Verified status, 9 December 2026:** [Actions run #2](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587) succeeded after repository Pages setup. The public URL returns HTTP 200. The [completion report](PHASE-5-COMPLETION.md) records the earlier launch attempt; the runtime maintenance review below covers the subsequent action updates.
 
@@ -16,11 +16,11 @@ The public build replaces the live API client with no-network functions, removes
 
 ## Local verification before publishing
 
-Use Node.js **24.12+**, npm and this branch:
+Use Node.js **24.12+**, npm and the released main branch:
 
 ```sh
 git fetch origin
-git switch phase-5-portfolio-launch
+git switch main
 npm ci
 npm run check
 npm run format:check
