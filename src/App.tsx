@@ -33,6 +33,7 @@ import Positioning from './modules/Positioning';
 import Opportunities from './modules/Opportunities';
 import Battlecards from './modules/Battlecards';
 import Recommendations from './modules/Recommendations';
+import AIWorkspace from './modules/AIWorkspace';
 
 type ModuleConfig = {
   id: string;
@@ -42,6 +43,13 @@ type ModuleConfig = {
   eyebrow: string;
 };
 const modules: ModuleConfig[] = [
+  {
+    id: 'ai-workspace',
+    title: 'AI Research Workspace',
+    icon: Sparkles,
+    eyebrow: 'EVIDENCE INTO SIMULATED ANALYSIS',
+    subtitle: 'Supply evidence. Inspect the reasoning structure. Keep unknowns visible.',
+  },
   {
     id: 'overview',
     title: 'Market Overview',
@@ -103,6 +111,7 @@ export default function App() {
   const main = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [routeName, query = ''] = route.split('?');
+  const isAI = routeName === 'ai-workspace';
   const current = modules.find((m) => m.id === routeName);
   useEffect(() => {
     let active = true;
@@ -215,21 +224,25 @@ export default function App() {
           </a>
           <div className="sidebar-label">YOUR WORKSPACE</div>
           <div className="workspace-card">
-            <span className="workspace-icon">{synthetic ? 'N' : 'SF'}</span>
+            <span className="workspace-icon">{isAI ? 'AI' : synthetic ? 'N' : 'SF'}</span>
             <div>
               <strong>
-                {workspace === 'demo'
-                  ? 'Northstar Commerce'
-                  : workspace === 'research'
-                    ? 'Salesforce · B2B commerce'
-                    : 'New workspace'}
+                {isAI
+                  ? 'AI Research Workspace'
+                  : workspace === 'demo'
+                    ? 'Northstar Commerce'
+                    : workspace === 'research'
+                      ? 'Salesforce · B2B commerce'
+                      : 'New workspace'}
               </strong>
               <span>
-                {workspace === 'demo'
-                  ? 'Synthetic demo'
-                  : workspace === 'research'
-                    ? 'Public-source case study'
-                    : 'Empty workspace'}
+                {isAI
+                  ? 'Local simulation · Session only'
+                  : workspace === 'demo'
+                    ? 'Synthetic demo'
+                    : workspace === 'research'
+                      ? 'Public-source case study'
+                      : 'Empty workspace'}
               </span>
             </div>
           </div>
@@ -255,13 +268,15 @@ export default function App() {
               </span>
               <strong>A workspace you can explore.</strong>
               <p>
-                {synthetic
-                  ? 'Fictional companies. Real strategic thinking. No API key required.'
-                  : 'Curated public evidence. Strategic hypotheses. No live collection or API key.'}
+                {isAI
+                  ? 'Your supplied evidence. Local fixed rules. No source collection or model calls.'
+                  : synthetic
+                    ? 'Fictional companies. Real strategic thinking. No API key required.'
+                    : 'Curated public evidence. Strategic hypotheses. No live collection or API key.'}
               </p>
               <Badge tone="purple">
                 <span className="status-dot" />{' '}
-                {synthetic ? 'Demo mode' : 'Static research snapshot'}
+                {isAI ? 'Simulated analysis' : synthetic ? 'Demo mode' : 'Static research snapshot'}
               </Badge>
             </div>
             <button
@@ -310,14 +325,19 @@ export default function App() {
               <label className="project-selector">
                 <span className="sr-only">Select project</span>
                 <select
-                  value={workspace}
+                  value={isAI ? 'ai' : workspace}
                   onChange={(event) => {
-                    setWorkspace(event.target.value);
+                    if (event.target.value === 'ai') navigate('ai-workspace');
+                    else {
+                      setWorkspace(event.target.value);
+                      if (isAI) navigate('overview');
+                    }
                     setEvidenceSelection(null);
                     setMobileOpen(false);
                   }}
                 >
                   {[
+                    ['ai', 'AI Research Workspace · Local simulation'],
                     ['demo', 'Commerce platform landscape'],
                     ['empty', 'New workspace · empty'],
                     ['research', 'B2B commerce · Public-source case study'],
@@ -332,7 +352,11 @@ export default function App() {
             <div className="topbar-actions">
               <Badge tone="purple">
                 <span className="status-dot" />{' '}
-                {synthetic ? 'Demo workspace' : 'Researched workspace'}
+                {isAI
+                  ? 'Simulated workspace'
+                  : synthetic
+                    ? 'Demo workspace'
+                    : 'Researched workspace'}
               </Badge>
               <span className="topbar-divider" />
               <span className="avatar small-avatar" title="Portfolio workspace">
@@ -347,7 +371,7 @@ export default function App() {
                 <h1>{current?.title || 'Page not found'}</h1>
                 <p>{current?.subtitle || 'This module does not exist in the demo workspace.'}</p>
               </div>
-              <div className="page-actions">
+              <div className="page-actions" style={isAI ? { display: 'none' } : undefined}>
                 <button
                   className="button button-secondary"
                   onClick={() => setEvidenceSelection([])}
@@ -372,122 +396,141 @@ export default function App() {
               </span>
               <p>
                 <strong>
-                  {synthetic
-                    ? 'Synthetic demonstration'
-                    : 'Public-source research · Independent portfolio case study'}
+                  {isAI
+                    ? 'SIMULATED analysis · No AI provider connected'
+                    : synthetic
+                      ? 'Synthetic demonstration'
+                      : 'Public-source research · Independent portfolio case study'}
                 </strong>
                 <span>
                   {' '}
-                  {synthetic
-                    ? 'All companies, claims, sources, dates, and analysis are fictional. Live research is disabled.'
-                    : 'Vendor-described capabilities, not independent validation. Strategy is interpretation; no human verification or vendor endorsement. Live collection is disabled.'}
+                  {isAI
+                    ? 'Evidence is user-supplied and untrusted. No pages are fetched and no facts are verified. All processing is local.'
+                    : synthetic
+                      ? 'All companies, claims, sources, dates, and analysis are fictional. Live research is disabled.'
+                      : 'Vendor-described capabilities, not independent validation. Strategy is interpretation; no human verification or vendor endorsement. Live collection is disabled.'}
                 </span>
               </p>
               <button onClick={() => setGuideOpen(true)}>
-                {synthetic ? 'How to read this demo' : 'Methodology & trust'}
+                {isAI
+                  ? 'Simulation & trust'
+                  : synthetic
+                    ? 'How to read this demo'
+                    : 'Methodology & trust'}
                 <ArrowUpRight size={14} />
               </button>
             </div>
-            {loadError ? (
-              <section className="state-panel" role="alert">
-                <ShieldCheck size={32} />
-                <h2>We couldn’t load the demo</h2>
-                <p>
-                  The dataset or application asset could not be loaded. No live requests will be
-                  made.
-                </p>
-                <button className="button button-primary" onClick={() => window.location.reload()}>
-                  Retry loading demo
-                </button>
-              </section>
-            ) : !project ? (
-              <div className="loading-state" role="status">
-                <span className="loading-spinner" />
-                <h2>Preparing your demo workspace…</h2>
-                <p>Loading local synthetic data. No external services are needed.</p>
-                <div className="skeleton-grid">
-                  {[1, 2, 3, 4].map((i) => (
-                    <span key={i} />
-                  ))}
-                </div>
-              </div>
-            ) : workspace === 'empty' ? (
-              <section className="state-panel">
-                <FolderOpen size={35} />
-                <Badge tone="purple">No research performed</Badge>
-                <h2>A clear workspace. A fresh perspective.</h2>
-                <p>
-                  Project creation and live research are outside this phase. Explore the synthetic
-                  demo or select the separate public-source commerce case study.
-                </p>
-                <button className="button button-primary" onClick={loadDemo}>
-                  Explore synthetic demo
-                  <ArrowUpRight size={16} />
-                </button>
-                <span className="muted">Live collection and AI services are not connected.</span>
-              </section>
-            ) : !current ? (
-              <section className="state-panel">
-                <Compass size={32} />
-                <h2>This module isn’t here</h2>
-                <p>Use the workspace navigation to explore the six demo modules.</p>
-                <button className="button button-primary" onClick={() => navigate('overview')}>
-                  <ArrowLeft size={16} /> Back to Market Overview
-                </button>
-              </section>
-            ) : (
-              <>
-                <div className="research-meta">
-                  <div>
-                    <span className="subtle-dot" />
-                    <span>
-                      {project.synthetic ? 'Demo snapshot' : 'Research retrieved'}:{' '}
-                      {formatDate(project.snapshotDate)}
-                    </span>
-                    <span className="meta-divider">/</span>
-                    <span>{project.competitors.length - 1} competitors + our baseline</span>
+            <AIWorkspace active={isAI} />
+            {!isAI &&
+              (loadError ? (
+                <section className="state-panel" role="alert">
+                  <ShieldCheck size={32} />
+                  <h2>We couldn’t load the demo</h2>
+                  <p>
+                    The dataset or application asset could not be loaded. No live requests will be
+                    made.
+                  </p>
+                  <button
+                    className="button button-primary"
+                    onClick={() => window.location.reload()}
+                  >
+                    Retry loading demo
+                  </button>
+                </section>
+              ) : !project ? (
+                <div className="loading-state" role="status">
+                  <span className="loading-spinner" />
+                  <h2>Preparing your demo workspace…</h2>
+                  <p>Loading local synthetic data. No external services are needed.</p>
+                  <div className="skeleton-grid">
+                    {[1, 2, 3, 4].map((i) => (
+                      <span key={i} />
+                    ))}
                   </div>
-                  <div>
-                    <span>{coverage?.percent}% benchmark coverage</span>
-                    <Progress
-                      value={coverage?.percent || 0}
-                      label={
-                        project.synthetic
-                          ? 'Overall synthetic benchmark coverage'
-                          : 'Researched benchmark coverage'
-                      }
+                </div>
+              ) : workspace === 'empty' ? (
+                <section className="state-panel">
+                  <FolderOpen size={35} />
+                  <Badge tone="purple">No research performed</Badge>
+                  <h2>A clear workspace. A fresh perspective.</h2>
+                  <p>
+                    Create a project and add your own evidence in AI Research Workspace, or explore
+                    the synthetic demo and public-source commerce case study.
+                  </p>
+                  <button
+                    className="button button-primary"
+                    onClick={() => navigate('ai-workspace')}
+                  >
+                    Open AI Research Workspace
+                  </button>
+                  <button className="button button-secondary" onClick={loadDemo}>
+                    Explore synthetic demo
+                    <ArrowUpRight size={16} />
+                  </button>
+                  <span className="muted">Live collection and AI services are not connected.</span>
+                </section>
+              ) : !current ? (
+                <section className="state-panel">
+                  <Compass size={32} />
+                  <h2>This module isn’t here</h2>
+                  <p>Use the workspace navigation to explore the six demo modules.</p>
+                  <button className="button button-primary" onClick={() => navigate('overview')}>
+                    <ArrowLeft size={16} /> Back to Market Overview
+                  </button>
+                </section>
+              ) : (
+                <>
+                  <div className="research-meta">
+                    <div>
+                      <span className="subtle-dot" />
+                      <span>
+                        {project.synthetic ? 'Demo snapshot' : 'Research retrieved'}:{' '}
+                        {formatDate(project.snapshotDate)}
+                      </span>
+                      <span className="meta-divider">/</span>
+                      <span>{project.competitors.length - 1} competitors + our baseline</span>
+                    </div>
+                    <div>
+                      <span>{coverage?.percent}% benchmark coverage</span>
+                      <Progress
+                        value={coverage?.percent || 0}
+                        label={
+                          project.synthetic
+                            ? 'Overall synthetic benchmark coverage'
+                            : 'Researched benchmark coverage'
+                        }
+                      />
+                    </div>
+                  </div>
+                  {routeName === 'overview' && (
+                    <Overview
+                      project={project}
+                      onEvidence={setEvidenceSelection}
+                      navigate={navigate}
                     />
-                  </div>
-                </div>
-                {routeName === 'overview' && (
-                  <Overview
-                    project={project}
-                    onEvidence={setEvidenceSelection}
-                    navigate={navigate}
-                  />
-                )}
-                {routeName === 'benchmarking' && (
-                  <Benchmarking project={project} onEvidence={setEvidenceSelection} />
-                )}
-                {routeName === 'positioning' && (
-                  <Positioning project={project} onEvidence={setEvidenceSelection} />
-                )}
-                {routeName === 'opportunities' && (
-                  <Opportunities project={project} onEvidence={setEvidenceSelection} />
-                )}
-                {routeName === 'battlecards' && (
-                  <Battlecards
-                    key={`${project.id}-${route}`}
-                    project={project}
-                    onEvidence={setEvidenceSelection}
-                    initialCompetitor={new URLSearchParams(query).get('competitor') || undefined}
-                  />
-                )}
-                {routeName === 'recommendations' && (
-                  <Recommendations project={project} onEvidence={setEvidenceSelection} />
-                )}
-              </>
-            )}
+                  )}
+                  {routeName === 'benchmarking' && (
+                    <Benchmarking project={project} onEvidence={setEvidenceSelection} />
+                  )}
+                  {routeName === 'positioning' && (
+                    <Positioning project={project} onEvidence={setEvidenceSelection} />
+                  )}
+                  {routeName === 'opportunities' && (
+                    <Opportunities project={project} onEvidence={setEvidenceSelection} />
+                  )}
+                  {routeName === 'battlecards' && (
+                    <Battlecards
+                      key={`${project.id}-${route}`}
+                      project={project}
+                      onEvidence={setEvidenceSelection}
+                      initialCompetitor={new URLSearchParams(query).get('competitor') || undefined}
+                    />
+                  )}
+                  {routeName === 'recommendations' && (
+                    <Recommendations project={project} onEvidence={setEvidenceSelection} />
+                  )}
+                </>
+              ))}
             <footer className="page-footer">
               <div>
                 <span className="footer-brand">
@@ -495,7 +538,9 @@ export default function App() {
                 </span>
                 <span>From competitive intelligence to actionable GTM strategy.</span>
               </div>
-              {synthetic ? (
+              {isAI ? (
+                <Badge>Simulated · User-provided evidence</Badge>
+              ) : synthetic ? (
                 <SyntheticLabel compact />
               ) : (
                 <Badge>Public-source research · Not human-verified</Badge>
@@ -522,7 +567,7 @@ export default function App() {
             onClose={() => setEvidenceSelection(null)}
           />
         )}
-        <TrustGuide open={guideOpen} onClose={() => setGuideOpen(false)} />
+        <TrustGuide simulation={isAI} open={guideOpen} onClose={() => setGuideOpen(false)} />
         {toast && (
           <div className="toast" role="status">
             <FileCheckIcon />

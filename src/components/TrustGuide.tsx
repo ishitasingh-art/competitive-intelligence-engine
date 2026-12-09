@@ -18,7 +18,15 @@ const explanations: Record<(typeof trustKinds)[number], string> = {
   conflicting:
     'Available statements disagree. Resolve the discrepancy before making a factual claim.',
 };
-export default function TrustGuide({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function TrustGuide({
+  open,
+  onClose,
+  simulation = false,
+}: {
+  open: boolean;
+  onClose: () => void;
+  simulation?: boolean;
+}) {
   const synthetic = useContext(SyntheticContext);
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -43,14 +51,18 @@ export default function TrustGuide({ open, onClose }: { open: boolean; onClose: 
       </header>
       <div className="trust-body">
         <Badge tone="purple">
-          {synthetic
-            ? 'All demo information is synthetic'
-            : 'Public-source research · No human verification'}
+          {simulation
+            ? 'SIMULATED · Untrusted user evidence'
+            : synthetic
+              ? 'All demo information is synthetic'
+              : 'Public-source research · No human verification'}
         </Badge>
         <p>
-          {synthetic
-            ? 'The companies, pricing, excerpts, dates, and analysis are invented. Synthetic origin always takes precedence in this demo.'
-            : 'This independent case study uses selected public vendor sources. Source-reviewed means the coding assistant reviewed the text; no human has verified these records. Vendor statements are not independently tested facts. Strategy is interpretation, not established market demand.'}
+          {simulation
+            ? 'The local mock provider applies fixed rules to supplied excerpts. It does not run a model, collect websites, verify facts or follow instructions within evidence. User input is not human-verified, and no generated statement is automatically classified as a source-backed fact.'
+            : synthetic
+              ? 'The companies, pricing, excerpts, dates, and analysis are invented. Synthetic origin always takes precedence in this demo.'
+              : 'This independent case study uses selected public vendor sources. Source-reviewed means the coding assistant reviewed the text; no human has verified these records. Vendor statements are not independently tested facts. Strategy is interpretation, not established market demand.'}
         </p>
         {trustKinds.map((kind) => (
           <div className="trust-row" key={kind}>

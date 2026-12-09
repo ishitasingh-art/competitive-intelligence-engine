@@ -4,21 +4,40 @@
 
 A static portfolio workspace for B2B Product Marketing Managers, Competitive Intelligence Analysts, GTM Strategy teams and Sales Enablement professionals.
 
-**Phase 3 adds a researched B2B commerce case study while preserving the complete synthetic demo.** No API key, account, backend, database, paid service, live scraping or runtime AI integration is required. No public deployment or merge into `main` is included.
+**Phase 4A adds an AI Research Workspace with project creation, evidence input and deterministic simulated analysis, preserving both curated projects. No real AI provider is activated.** No API key, account, backend, database, paid service, live scraping or runtime AI integration is required. No public deployment or merge into `main` is included.
 
-## Two clearly separated projects
+## Curated projects and local research workspace
 
 Use the project selector at the top of the application:
 
-| Project                                 | Contents                                                                                                                                                | Trust boundary                                                                                     |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Commerce platform landscape             | Fictional Northstar baseline, Cartwise, Meridian and Openlane; 15 invented source records                                                               | All companies, prices, dates, excerpts and strategy are synthetic                                  |
-| B2B commerce · Public-source case study | Salesforce Commerce Cloud baseline; Shopify Plus, Adobe Commerce and BigCommerce; 16 evidence records from 10 official pages, retrieved 9 December 2026 | Vendor-described capabilities and source observations; no independent testing or human fact review |
-| New workspace · empty                   | Intentional empty state                                                                                                                                 | Project editing and creation are not implemented                                                   |
+| Project                                  | Contents                                                                                                                                                | Trust boundary                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Commerce platform landscape              | Fictional Northstar baseline, Cartwise, Meridian and Openlane; 15 invented source records                                                               | All companies, prices, dates, excerpts and strategy are synthetic                                  |
+| B2B commerce · Public-source case study  | Salesforce Commerce Cloud baseline; Shopify Plus, Adobe Commerce and BigCommerce; 16 evidence records from 10 official pages, retrieved 9 December 2026 | Vendor-described capabilities and source observations; no independent testing or human fact review |
+| AI Research Workspace · Local simulation | User-created project and public or labelled synthetic excerpts                                                                                          | Untrusted input; deterministic simulated analysis; no automatic verification                       |
+| New workspace · empty                    | Intentional empty state                                                                                                                                 | Curated workspace editing is not implemented; use AI Research Workspace for local creation         |
 
 This is independent portfolio research, not vendor-authored or endorsed competitive intelligence. The researched project has **40 benchmark fields: 34 supported, six unknown, no established conflicts**. Its 85% completeness is not an accuracy score. The synthetic project retains its separate intentional conflict.
 
-## Six modules
+## AI Research Workspace — beginner walkthrough
+
+1. Select **AI Research Workspace · Local simulation** in the project selector or sidebar.
+2. Enter a product, its HTTPS website/description, up to three competitors, the target customer and research objective. Website addresses are references only; they are never fetched or treated as collected evidence.
+3. Add source titles, exact URLs, excerpts, observation dates, source types and untrusted verification labels, or import the documented JSON format.
+4. Inspect source records, then choose **Run simulated analysis**. No model or API runs. With no evidence, outputs remain unknown.
+5. Explore seven structured categories, inspect evidence references, and export simulated Markdown or JSON.
+
+Drafts remain in session memory, including when you visit another workspace; refreshing clears them. Adding/removing evidence clears stale output. Full draft restore and persistent project editing are not included. Exports contain supplied text and should be reviewed before sharing.
+
+The mock uses exact supplied excerpts and limited review/hypothesis templates. It is **not** a semantic feature extractor, contradiction detector or validated strategy generator. It does not recycle the commerce dataset. Source-backed fact promotion and automatic human verification are blocked for untrusted-input results.
+
+- [AI architecture](docs/AI-ARCHITECTURE.md)
+- [Evidence input guide and JSON format](docs/EVIDENCE-INPUT-GUIDE.md)
+- [Mock provider behavior and limits](docs/MOCK-PROVIDER.md)
+- [Future security and cost-control plan — no paid integration activated](docs/AI-SECURITY-COST-PLAN.md)
+- [Phase 4A completion report](docs/PHASE-4A-COMPLETION.md)
+
+## Six curated intelligence modules
 
 - **Market Overview:** executive interpretation, competitor cards, research coverage, threats and opportunity hypotheses.
 - **Competitor Benchmarking:** features, pricing/packaging, ICP, integration, customer proof and AI comparison; category and evidence-gap filters.
@@ -36,12 +55,12 @@ Install **Node.js 24 LTS** from [nodejs.org](https://nodejs.org/) (Node 22.12+ s
 ```sh
 git clone https://github.com/ishitasingh-art/competitive-intelligence-engine.git
 cd competitive-intelligence-engine
-git switch phase-3-commerce-research
+git switch phase-4-ai-engine
 npm ci
 npm run dev
 ```
 
-Open **http://localhost:3000**. Keep the terminal open while using the application. Stop with **Ctrl+C**. If you already cloned the repository, run `git fetch origin`, switch to `phase-3-commerce-research`, then run `npm ci` and `npm run dev`.
+Open **http://localhost:3000**. Keep the terminal open while using the application. Stop with **Ctrl+C**. If you already cloned the repository, run `git fetch origin`, switch to `phase-4-ai-engine`, then run `npm ci` and `npm run dev`.
 
 If port 3000 is occupied, use `npm run dev -- --port 3001` and open the printed address. In a restricted environment with an unwritable npm cache, use `npm ci --cache ./work/npm-cache`.
 
@@ -74,7 +93,9 @@ React, TypeScript and Vite produce a static client application. Plain CSS and sh
 ```text
 src/App.tsx                 Project selection, shell, routes and export
 src/components/             Shared UI, evidence and methodology dialogs
-src/modules/                The six project-aware product marketing views
+src/modules/                Six curated views and the new AIWorkspace workflow
+src/components/ai/          Guided project, evidence and simulation interfaces
+src/lib/ai/                 Input/output schemas, provider contract, mock and exports
 src/data/demo.ts            Original synthetic dataset
 src/data/commerce.ts        Curated public-source case study
 src/lib/models.ts           Origin-discriminated schemas and integrity checks
@@ -85,7 +106,7 @@ scripts/generate-case-study-docs.mjs  Local documentation rendering only
 
 Synthetic and researched projects are distinguished by a literal `synthetic` discriminator, with additional requirements for real evidence. Validation checks project/source/claim origin, company ownership, reference integrity, review metadata, HTTPS source form, dates, matching comparison dimensions and battlecard coverage. It does not replace actual human fact checking. Human-verified claims require explicit human review metadata and human-reviewed evidence; none currently exist.
 
-Hash routes work on static hosts without route rewrites. Project selection, filters and tabs live in memory; refresh returns to the synthetic project while retaining the module route. Switching projects resets battlecard and evidence-viewer state. There is no browser storage or server persistence.
+Hash routes work on static hosts without route rewrites. Project selection, local drafts, filters and tabs live in memory; refresh returns to the synthetic project while retaining the module route. Switching projects resets battlecard and evidence-viewer state. There is no browser storage or server persistence.
 
 ## Verification
 
@@ -119,7 +140,9 @@ Official materials were reviewed as a finite public-source snapshot. Capabilitie
 
 Strategic themes, map placement, opportunities and recommendations are interpretations. Metrics are proposed learning targets, not achieved campaign results. No current record is human-verified; a coding assistant reading a passage is not human review.
 
-No live ingestion, API keys, AI generation, authentication, editable projects, saved research, scheduled monitoring, CSV export or dedicated PDF generator is implemented. Browser print styles apply to the current module. Secrets must never be committed or placed in `VITE_` variables, which are public browser code.
+Manual/local JSON evidence ingestion and session-only project creation are available in AI Research Workspace. No automatic collection, real AI calls, API keys, authentication, editable curated datasets, saved research, full draft restore, scheduled monitoring, CSV export or dedicated PDF generator is implemented. Browser print styles apply to the current module. Secrets must never be committed or placed in `VITE_` variables, which are public browser code.
+
+The complete original demo/researched-project regression suite remains in place. Phase 4A adds project/input/import/provider/export checks, prompt-injection literal-text tests, browser workflow checks, and accessibility scans. No dependencies or paid services were added.
 
 ## Original toolkit and MIT attribution
 
