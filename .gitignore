@@ -43,3 +43,26 @@ npm-debug.log*
 # Temporary files
 *.tmp
 .temp/
+
+# MarketLens application and local outputs
+.env.*
+!.env.example
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+work/
+output/
+
+# Bundled synthetic fixture is application source, not private research output
+!src/data/
+!src/data/**
+
+# Portfolio screenshots are documentation assets, not private research captures
+!docs/screenshots/
+!docs/screenshots/**
+
+# Private local usage ledger and kill switch
+var/
+*.sqlite
+*.sqlite-*

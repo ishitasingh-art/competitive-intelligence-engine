@@ -1,29 +1,59 @@
 {
-  "name": "ai-competitor-toolkit",
+  "name": "marketlens-ai",
+  "private": true,
   "version": "1.0.0",
-  "description": "Automated competitor research toolkit using AI-powered browser automation",
-  "main": "index.js",
-  "scripts": {
-    "test": "node scripts/test-playwright.js",
-    "research": "node scripts/research-competitor.js",
-    "batch": "node scripts/batch-research.js",
-    "install-browsers": "npx playwright install"
-  },
-  "keywords": [
-    "competitor-research",
-    "market-research",
-    "playwright",
-    "automation",
-    "ai",
-    "claude-code"
-  ],
-  "author": "",
+  "description": "A synthetic competitive intelligence workspace for B2B SaaS product marketers",
+  "type": "module",
   "license": "MIT",
-  "dependencies": {
-    "playwright": "^1.40.0"
-  },
-  "devDependencies": {},
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "format": "prettier --write src server config evaluation tests .github *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs scripts/verify-pages.mjs",
+    "format:check": "prettier --check src server config evaluation tests .github *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs scripts/verify-pages.mjs",
+    "docs:research": "node scripts/generate-case-study-docs.mjs",
+    "server": "node --env-file-if-exists=.env server/index.ts",
+    "ledger:init": "node --env-file-if-exists=.env server/init-ledger.ts",
+    "eval:validate": "node evaluation/cli.ts validate",
+    "eval:prepare": "node evaluation/cli.ts prepare",
+    "eval:mock": "node evaluation/cli.ts mock",
+    "eval:check": "node evaluation/cli.ts check",
+    "build:pages": "tsc -b && vite build --mode pages && npm run verify:pages",
+    "verify:pages": "node scripts/verify-pages.mjs",
+    "preview:pages": "vite preview --mode pages --host 0.0.0.0 --port 3001",
+    "test:pages": "playwright test --config=playwright.pages.config.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.2.0",
+    "vitest": "^5.1.2"
   }
 }

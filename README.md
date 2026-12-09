@@ -1,217 +1,105 @@
-# Competitor Research Toolkit
+# MarketLens AI
 
-A template repository for systematic competitor research using AI-powered browser automation. Perfect for product teams, founders, and marketers who want to deeply understand their competitive landscape.
+**From competitive intelligence to actionable GTM strategy.**
 
-## ✨ What This Does
+### [Explore the live demo →](https://ishitasingh-art.github.io/competitive-intelligence-engine/)
 
-This toolkit helps you:
-- 🔍 **Systematically research** competitors with a structured methodology
-- 📸 **Capture screenshots** automatically using Playwright browser automation
-- 📊 **Generate detailed reports** analyzing pricing, features, messaging, and positioning
-- 📈 **Track progress** across multiple competitors with built-in status tracking
-- 🤖 **Leverage AI** (via Claude Code) to accelerate research and analysis
+An evidence-driven competitive intelligence and GTM strategy workspace for B2B product marketers. Turn competitor research into positioning hypotheses, sales conversations and testable marketing priorities—with the source and its limitations visible.
 
-## 🚀 Quick Start
+[Portfolio case study](docs/PORTFOLIO-CASE-STUDY.md) · [Interview guide](docs/INTERVIEW-GUIDE.md) · [Salesforce commerce study](docs/COMMERCE-CASE-STUDY.md)
 
-### 1. **Get the Prerequisites**
+**Public demo:** no login, API key or backend. Explore curated research and free, deterministic evidence simulation. The optional OpenAI integration is implemented for local use, disabled by default and **not live-validated**. The public site cannot run it.
 
-- [Claude Code CLI](https://github.com/anthropics/claude-code) - AI-powered development tool
-- [Playwright MCP](https://github.com/microsoft/playwright-mcp) - Browser automation for Claude
+## The product marketing problem
 
-### 2. **Customize the Template**
+Feature spreadsheets and vendor headlines rarely explain what to position, how to handle an objection or which buyer problem to validate next. MarketLens connects **source → observation → interpretation → hypothesis → proposed GTM experiment**, keeping missing information and uncertainty visible.
 
-Follow the **[SETUP-GUIDE.md](SETUP-GUIDE.md)** - it takes 5 minutes!
+| Audience                          | Use case                                                            |
+| --------------------------------- | ------------------------------------------------------------------- |
+| Product Marketing Managers        | Develop evidence-linked messaging and differentiation hypotheses    |
+| Competitive Intelligence Analysts | Compare capabilities and commercial terms; expose research gaps     |
+| GTM Strategy teams                | Prioritize proposed experiments and validation work                 |
+| Sales Enablement teams            | Prepare conditional battlecards, objections and discovery questions |
 
-Quick version:
-```bash
-# 1. Document your product
-cp our-products.template/your-product.template.md our-products/my-product.md
-# (then fill in the details)
+## Six core modules
 
-# 2. List your competitors
-cp competitors.template.json competitors.json
-# (then add your competitors)
+| Module                   | Marketing decision it supports                                            |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Market Overview          | Understand the landscape, threats and research coverage                   |
+| Competitor Benchmarking  | Compare features, pricing, audiences and proof without filling unknowns   |
+| Positioning & Messaging  | Examine value propositions and editorial positioning hypotheses           |
+| Opportunity Intelligence | Frame opportunities with assumptions and validation steps                 |
+| Sales Battlecards        | Discuss where to compete, when to qualify out and what to ask buyers      |
+| GTM Recommendations      | Turn findings into proposed messaging, content and enablement experiments |
 
-# 3. Create project context
-cp PROJECT-CONTEXT.template.md PROJECT-CONTEXT.md
-# (then customize)
+The separate **AI Research Workspace** accepts a product, up to three competitors and manual/JSON evidence. Run free simulation, inspect citations, save one local draft and export Markdown, JSON or a complete draft. URLs are references; the app does not collect websites.
+
+## Take a two-minute tour
+
+1. Open **Market Overview**, then **Competitor Benchmarking**.
+2. Select **B2B commerce · Public-source case study** to compare Salesforce Commerce Cloud, Shopify Plus, Adobe Commerce and BigCommerce.
+3. Open a source reference. Compare the excerpt with the strategic interpretation, then explore **Sales Battlecards** and **GTM Recommendations**.
+4. Select **AI Research Workspace** to create a project, add public or labelled synthetic evidence and export a simulated report.
+
+Module links use hashes, such as [Sales Battlecards](https://ishitasingh-art.github.io/competitive-intelligence-engine/#/battlecards). Refresh resets the curated selector to the synthetic project; reselect the commerce study when needed. Drafts restore in the same browser when storage is available.
+
+## Salesforce Commerce Cloud case study
+
+An independent portfolio study asks: **how could Salesforce make connected B2B buying relevant when competitors also describe credible procurement and commerce capabilities?** It compares one baseline product with three competitors using **16 evidence records from ten official pages**, retrieved **9 December 2026**.
+
+The proposed direction is to test an account-to-order-to-service workflow narrative, acknowledge overlapping competitor strengths and validate commercial/entitlement details. Three battlecards and four proposed GTM activities translate research into enablement and learning plans. These activities have not run; no customer adoption, revenue impact or campaign results are claimed.
+
+[Case study](docs/COMMERCE-CASE-STUDY.md) · [Source register](docs/COMMERCE-SOURCE-REGISTER.md) · [Positioning methodology](docs/COMMERCE-POSITIONING-METHODOLOGY.md) · [GTM rationale](docs/COMMERCE-GTM-RATIONALE.md)
+
+## Research and product decisions
+
+- **Evidence beside the claim:** researched records preserve source URLs, dates, exact excerpts, attribution and limitations. Vendor assertions remain vendor assertions, not independently tested facts.
+- **Unknowns stay unknown:** 34 of 40 commerce comparison fields have source support. **85% coverage is not 85% accuracy.** Missing detail does not prove a competitor lacks a feature.
+- **Separate fact from strategy:** positioning maps, opportunities and recommendations are editorial interpretations or hypotheses. Learning metrics are proposed targets, not achieved results.
+- **Separate data origins:** fictional companies and evidence are explicitly synthetic; the public-source study is a distinct workspace. No source is automatically human-verified.
+- **Accessible exploration before paid AI:** a static simulation makes the portfolio reviewable without credentials or billing. AI-assisted implementation follows the product owner's PMM direction, research requirements and scope decisions; it is not evidence of customer validation.
+
+[Research methodology](docs/COMMERCE-RESEARCH-METHODOLOGY.md) · [Product decisions and contributions](docs/PORTFOLIO-CASE-STUDY.md)
+
+## Application screenshots
+
+Curated research and simulation screens; none represents validated live AI output.
+
+![Salesforce commerce landscape and evidence coverage](docs/screenshots/phase3-overview-desktop.png)
+
+![Feature benchmarking with explicit unknowns and source references](docs/screenshots/phase3-benchmarking-desktop.png)
+
+![Public evidence simulation workspace](docs/screenshots/phase5-simulation-desktop.png)
+
+## Technical architecture
+
+**React + TypeScript + Vite**, plain CSS, Zod validation and hash navigation deliver a static application on GitHub Pages. Curated datasets and a deterministic simulator run locally in the browser. A source viewer and shared schemas check evidence references and trust states. Vitest and Playwright cover logic, desktop/mobile flows and configured accessibility checks.
+
+The Pages build replaces the live API client with a no-network stub and publishes only verified `dist/` files. The optional **Node.js/OpenAI adapter and SQLite cost ledger remain local-only source**, outside the public artifact. Keys stay server-side; paid execution remains disabled. [Deployment and safety details](docs/DEPLOYMENT.md) · [Optional AI architecture](docs/LIVE-AI-ARCHITECTURE.md)
+
+## Run locally
+
+Install Git and **Node.js 24 LTS, version 24.12+**; npm is included.
+
+```sh
+git clone https://github.com/ishitasingh-art/competitive-intelligence-engine.git
+cd competitive-intelligence-engine
+npm ci
+npm run dev
 ```
 
-### 3. **Start Researching**
+Open **http://localhost:3000/**. Stop with Ctrl+C. No `.env`, backend or key is required for simulation.
 
-Open in Claude Code and say:
-```
-"Research [Competitor Name] following the research template"
-```
+For the public build: `npm run build:pages`, then `npm run preview:pages`; open **http://localhost:3001/competitive-intelligence-engine/**. [Full verification and deployment instructions](docs/DEPLOYMENT.md) include browser setup. Run `npm run check`, `npm run format:check`, `npm run eval:validate` and browser suites before publishing.
 
-Or use the automation scripts (optional).
+## Current limitations
 
-## 📁 Directory Structure
+Research is a dated snapshot, not monitoring or independent product testing. Simulation uses fixed rules and misses semantic contradictions. The [offline evaluation framework](evaluation/README.md) prepares complete, limited and contradictory scenarios, a rubric and human review; genuine model quality and account compatibility remain untested. Valid citations alone do not prove reasoning quality.
 
-```
-.
-├── SETUP-GUIDE.md            # 👈 START HERE - Customization guide
-├── README.md                 # This file
-├── research-template.md      # Research methodology checklist
-│
-├── competitors.template.json # Template for your competitor list
-├── PROJECT-CONTEXT.template.md # Template for project briefing
-├── our-products.template/    # Template for documenting your product
-│
-├── competitors.json          # Your competitor list (create from template)
-├── PROJECT-CONTEXT.md        # Your project briefing (create from template)
-├── our-products/             # Your product docs (create from template)
-│
-├── screenshots/              # Auto-generated during research
-├── reports/                  # Generated research reports
-├── data/                     # Additional research data
-└── scripts/                  # Automation scripts (optional)
-```
+One current draft uses **unencrypted, origin-scoped browser storage**. Use only public or labelled synthetic data; no credentials or confidential information. There is no collaboration, automated collection, encrypted project library, CSV export or dedicated PDF generator. No customer interviews, usage outcomes, time savings or business performance are established. The optional backend is not a public multi-user service and is not deployed.
 
-## 🎯 What You'll Research
+## Original open-source attribution
 
-The template guides you through analyzing:
+Built on the methodology and templates of [bonus414/ai-competitor-toolkit](https://github.com/bonus414/ai-competitor-toolkit), originally designed around Claude Code and Playwright MCP.
 
-- **Pricing & Monetization** - Pricing models, tiers, free trials
-- **Product & Features** - Core capabilities and differentiators
-- **Messaging & Positioning** - Target audience, value props, tone
-- **Social Proof** - Customer testimonials, case studies, reviews
-- **Design & UX** - Website design, navigation, user experience
-- **Marketing & GTM** - Lead capture, content strategy, channels
-- **Support & Community** - Documentation, support options, resources
-
-Customize the research areas to fit your industry!
-
-## 📋 Three Ways to Research
-
-### Option 1: Interactive with Claude Code (Recommended)
-1. Open this repo in Claude Code
-2. Say: "Research [Competitor Name] following the research template"
-3. Claude will:
-   - Navigate to the competitor's website
-   - Take screenshots of key pages
-   - Analyze using the research template
-   - Generate a detailed report in `reports/`
-   - Update competitor status in `competitors.json`
-
-### Option 2: Using Scripts (Advanced)
-```bash
-# Research a single competitor
-node scripts/research-competitor.js "Competitor Name" "https://competitor-url.com"
-
-# Batch research all pending competitors
-node scripts/batch-research.js
-```
-
-### Option 3: Manual Research
-1. Open `research-template.md` as your guide
-2. Visit competitor websites
-3. Fill out the checklist manually
-4. Save notes to `reports/[competitor-name]-[date].md`
-
-## 📊 Output & Organization
-
-### Reports
-Generated reports are saved in `reports/` with this structure:
-```markdown
-# [Competitor Name] - Competitive Analysis
-Date: [YYYY-MM-DD]
-
-## Overview
-## Pricing
-## Features
-## Messaging
-## Strengths
-## Weaknesses
-## Key Takeaways
-## Screenshots
-```
-
-### Screenshots
-Automatically organized by competitor:
-```
-screenshots/
-  ├── competitor-a/
-  │   ├── homepage.png
-  │   ├── pricing.png
-  │   └── features.png
-  └── competitor-b/
-      ├── homepage.png
-      └── pricing.png
-```
-
-### Progress Tracking
-Update `competitors.json` as you complete research:
-- Mark `status: "completed"`
-- Add `researched_date: "2025-01-04"`
-- Add insights in `notes` field
-
-## 🎨 Customization
-
-This is a **template** - make it yours!
-
-### Customize Research Focus
-Edit `research-template.md` to add industry-specific sections:
-- **SaaS**: API quality, developer experience, uptime claims
-- **B2C**: Mobile app, onboarding flow, customer support
-- **E-commerce**: Checkout flow, shipping options, return policy
-- **Enterprise**: Security certs, compliance, SLAs
-
-### Organize Competitors Your Way
-Don't like the tier system? Change the structure in `competitors.json`:
-```json
-"competitors": {
-  "direct_competitors": [...],
-  "indirect_competitors": [...],
-  "emerging_threats": [...]
-}
-```
-
-### Add Custom Fields
-Track what matters to you:
-```json
-{
-  "name": "Competitor X",
-  "funding": "$50M Series B",
-  "employee_count": "500+",
-  "threat_level": "high"
-}
-```
-
-## 🛠️ Available Scripts (Optional)
-
-Scripts are in `scripts/` directory:
-- `research-competitor.js` - Single competitor research
-- `batch-research.js` - Batch research multiple competitors
-- `competitor-research.js` - Core research class
-- `test-playwright.js` - Test your Playwright setup
-
-**Note:** Scripts are optional - you can do everything interactively with Claude Code!
-
-## 💡 Tips for Success
-
-1. **Document your product first** - You can't compare without a baseline
-2. **Start with Tier 1** - Research your direct competitors before nice-to-haves
-3. **Take comprehensive screenshots** - Homepage, pricing, features, about
-4. **Look beyond features** - Analyze messaging, positioning, and target market
-5. **Update regularly** - Markets change, so should your research
-6. **Look for gaps** - Where are competitors weak? Where are they strong?
-7. **Track insights** - Use `PROJECT-CONTEXT.md` to summarize learnings
-
-## 📚 Additional Resources
-
-- **SETUP-GUIDE.md** - Detailed customization instructions
-- **research-template.md** - The research methodology
-- **PROJECT-CONTEXT.template.md** - Example project briefing structure
-- **our-products.template/** - Product documentation templates
-
-
-## ⭐ Acknowledgments
-
-Built with:
-- [Claude Code](https://github.com/anthropics/claude-code) - AI-powered development
-- [Playwright MCP](https://github.com/microsoft/playwright-mcp) - Browser automation
-
----
-
-**Ready to start?** → Read [SETUP-GUIDE.md](SETUP-GUIDE.md) to customize this template for your product!
+**MIT License — Copyright (c) 2025 bonus414.** The original [LICENSE](LICENSE), [upstream README](docs/UPSTREAM-README.md), templates, setup guide, examples and research scripts are preserved. MarketLens adds the PMM application, evidence/trust models, commerce case, simulator, optional disabled adapter, evaluation and static deployment. Attribution also appears in the app and exports. Legacy scripts are not part of the app or deployment; Claude Code and Playwright MCP are not required to use MarketLens.
