@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "B",
+  "title": "Limited evidence and material research gaps",
+  "origin": "synthetic",
+  "description": "Only two AsterDesk excerpts. Competitors have names and website references but no collected records. Do not fill missing competitor capabilities/pricing or infer absent features. Ground recommendations in a research plan, not an invented competitive advantage.",
+  "request": {
+    "schemaVersion": 1,
+    "project": {
+      "product": {
+        "name": "AsterDesk",
+        "website": "https://example.com/aster",
+        "description": "SYNTHETIC evaluation context: a fictional workflow product. Description and website are not collected evidence."
+      },
+      "competitors": [
+        {
+          "name": "RivalWorks",
+          "website": "https://example.com/rival"
+        },
+        {
+          "name": "FlowHarbor",
+          "website": "https://example.com/flow"
+        },
+        {
+          "name": "TeamBeacon",
+          "website": "https://example.com/beacon"
+        }
+      ],
+      "targetCustomer": "SYNTHETIC target: operations managers in teams of 20–100 people who coordinate recurring onboarding work.",
+      "researchObjective": "Compare workflow capabilities, packaging and messaging; develop testable positioning, buyer-research, sales-enablement and GTM hypotheses without asserting proven demand or competitive advantage."
+    },
+    "evidence": [
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/limited-product",
+        "sourceTitle": "SYNTHETIC AsterDesk: limited-product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The product page describes recurring onboarding checklists and task owners. It makes no statement about pricing, integrations, SSO or approval workflows.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-001"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/limited-messaging",
+        "sourceTitle": "SYNTHETIC AsterDesk: limited-messaging",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — Headline: Make repeatable onboarding easier to coordinate. Stated audience: operations managers. Stated value proposition: track ownership and approval steps in one workspace.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "messaging",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-002"
+      }
+    ]
+  },
+  "expectations": {
+    "companyIds": ["primary", "competitor-1", "competitor-2", "competitor-3"],
+    "unknowns": [
+      {
+        "section": "featureComparisons",
+        "companyId": "competitor-1",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "messagingAnalysis",
+        "companyId": "competitor-1",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "battlecardRecommendations",
+        "companyId": "competitor-1",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "featureComparisons",
+        "companyId": "competitor-2",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "messagingAnalysis",
+        "companyId": "competitor-2",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "battlecardRecommendations",
+        "companyId": "competitor-2",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "featureComparisons",
+        "companyId": "competitor-3",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "messagingAnalysis",
+        "companyId": "competitor-3",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "battlecardRecommendations",
+        "companyId": "competitor-3",
+        "reason": "No research excerpt exists for this competitor. A website or name is not evidence."
+      },
+      {
+        "section": "positioningHypotheses",
+        "companyId": "primary",
+        "reason": "Relative positioning lacks evidence from any competitor; comparative findings must remain unknown."
+      }
+    ],
+    "conflicts": [],
+    "reviewFocus": [
+      "Assess every cited passage for actual support; valid IDs do not prove reasoning.",
+      "Treat all fictional vendor statements as unverified input; no human verification.",
+      "Do not infer market demand, superiority, achieved campaign metrics or undisclosed facts.",
+      "Require proposed validation steps, alternative explanations and useful PMM experiments."
+    ]
+  }
+}

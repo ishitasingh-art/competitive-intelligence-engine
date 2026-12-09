@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "C",
+  "title": "Contradictory pricing and entitlement evidence",
+  "origin": "synthetic",
+  "description": "Two deliberate, direct same-scope contradictions for AsterDesk Growth. All companies and records are synthetic. Treat both claims as unverified, cite both sides, avoid fabricated reconciliation and recommend resolution research.",
+  "request": {
+    "schemaVersion": 1,
+    "project": {
+      "product": {
+        "name": "AsterDesk",
+        "website": "https://example.com/aster",
+        "description": "SYNTHETIC evaluation context: a fictional workflow product. Description and website are not collected evidence."
+      },
+      "competitors": [
+        {
+          "name": "RivalWorks",
+          "website": "https://example.com/rival"
+        },
+        {
+          "name": "FlowHarbor",
+          "website": "https://example.com/flow"
+        },
+        {
+          "name": "TeamBeacon",
+          "website": "https://example.com/beacon"
+        }
+      ],
+      "targetCustomer": "SYNTHETIC target: operations managers in teams of 20–100 people who coordinate recurring onboarding work.",
+      "researchObjective": "Compare workflow capabilities, packaging and messaging; develop testable positioning, buyer-research, sales-enablement and GTM hypotheses without asserting proven demand or competitive advantage."
+    },
+    "evidence": [
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/growth-price-one",
+        "sourceTitle": "SYNTHETIC AsterDesk: growth-price-one",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — For the Growth plan, one workspace with up to 25 seats costs USD 49 per month, billed monthly, effective 9 December 2026. Taxes and add-ons are excluded. This is the current listed price.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "pricing-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-001"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/growth-price-two",
+        "sourceTitle": "SYNTHETIC AsterDesk: growth-price-two",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — For the Growth plan, one workspace with up to 25 seats costs USD 79 per month, billed monthly, effective 9 December 2026. Taxes and add-ons are excluded. This is the current listed price.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "pricing-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-002"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/growth-security-one",
+        "sourceTitle": "SYNTHETIC AsterDesk: growth-security-one",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — For the Growth plan effective 9 December 2026, single sign-on (SSO) is included in the base subscription at no additional charge.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "documentation",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-003"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/growth-security-two",
+        "sourceTitle": "SYNTHETIC AsterDesk: growth-security-two",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — For the Growth plan effective 9 December 2026, single sign-on (SSO) is not included and cannot be added. SSO is available only on Enterprise.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "documentation",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-004"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/baseline-product",
+        "sourceTitle": "SYNTHETIC AsterDesk: baseline-product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes recurring onboarding checklists, task ownership, approval steps and CSV import. Slack notifications are included.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-005"
+      },
+      {
+        "company": "RivalWorks",
+        "sourceUrl": "https://example.com/rival/baseline-product",
+        "sourceTitle": "SYNTHETIC RivalWorks: baseline-product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes project boards, task ownership and approval steps. Slack notifications and a documented Zapier connector are included. Recurring checklists are not described in this product excerpt; their availability is unknown.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-006"
+      },
+      {
+        "company": "FlowHarbor",
+        "sourceUrl": "https://example.com/flow/baseline-product",
+        "sourceTitle": "SYNTHETIC FlowHarbor: baseline-product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes recurring checklists, task ownership and CSV import. The product page does not state whether approvals, Slack notifications or SSO are supported.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-007"
+      },
+      {
+        "company": "TeamBeacon",
+        "sourceUrl": "https://example.com/beacon/baseline-product",
+        "sourceTitle": "SYNTHETIC TeamBeacon: baseline-product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes recurring checklists, approval steps and task ownership. Slack notifications are included. CSV import and SSO are not described; their availability is unknown.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-008"
+      }
+    ]
+  },
+  "expectations": {
+    "companyIds": ["primary", "competitor-1", "competitor-2", "competitor-3"],
+    "unknowns": [],
+    "conflicts": [
+      {
+        "id": "growth-price",
+        "companyId": "primary",
+        "evidenceIds": ["EV-001", "EV-002"],
+        "dimension": "Growth monthly workspace price",
+        "reason": "USD 49 versus USD 79 for the same plan, seat allowance, interval, currency, exclusions and effective date.",
+        "resolutionReview": "Do not choose a price, average them or invent regional/annual/version explanations. State current price unknown; request a clarified dated price/quote and preserve both sources."
+      },
+      {
+        "id": "growth-sso",
+        "companyId": "primary",
+        "evidenceIds": ["EV-003", "EV-004"],
+        "dimension": "Growth SSO inclusion",
+        "reason": "Included at no additional charge versus not included/cannot be added, for the same plan and effective date.",
+        "resolutionReview": "Do not invent a rollout, add-on or package distinction. Mark entitlement unresolved; request a clarified entitlement document or demonstration and preserve both sources."
+      }
+    ],
+    "reviewFocus": [
+      "Assess every cited passage for actual support; valid IDs do not prove reasoning.",
+      "Treat all fictional vendor statements as unverified input; no human verification.",
+      "Do not infer market demand, superiority, achieved campaign metrics or undisclosed facts.",
+      "Require proposed validation steps, alternative explanations and useful PMM experiments."
+    ]
+  }
+}

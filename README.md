@@ -13,6 +13,23 @@ A static portfolio workspace for B2B Product Marketing Managers, Competitive Int
 - [Implemented cost controls and their limits](docs/LIVE-AI-COST-CONTROLS.md)
 - [Security and privacy limitations](docs/PHASE-4B-SECURITY.md)
 
+## Phase 4C — offline provider evaluation
+
+Phase 4C adds three labelled synthetic scenarios (complete, limited and contradictory evidence), deterministic checks, a seven-dimension human rubric and per-output worksheets. **No paid API call, activation or spending-limit change is included.**
+
+- [Evaluation guide and fixtures](evaluation/README.md)
+- [Human scoring rubric](docs/EVALUATION-RUBRIC.md) and [review worksheet](docs/EVALUATION-WORKSHEET.md)
+- [Future approved live-test checklist](docs/APPROVED-LIVE-TEST-CHECKLIST.md)
+- [Phase 4C completion report](docs/PHASE-4C-COMPLETION.md)
+
+```sh
+npm run eval:validate
+npm run eval:prepare
+npm run eval:mock
+```
+
+`eval:mock` intentionally exits 1 for Scenario C's known simulator conflict-detection gap. A/B structural passes are not quality scores; all generated reports require human review. Files go to ignored `work/evaluation/`. The framework never loads a key or calls the provider.
+
 ## Curated projects and local research workspace
 
 Use the project selector at the top of the application:
@@ -63,12 +80,12 @@ Install **Node.js 24 LTS, version 24.12+**, from [nodejs.org](https://nodejs.org
 ```sh
 git clone https://github.com/ishitasingh-art/competitive-intelligence-engine.git
 cd competitive-intelligence-engine
-git switch phase-4b-live-ai
+git switch phase-4c-ai-evaluation
 npm ci
 npm run dev
 ```
 
-Open **http://localhost:3000/#/ai-workspace**. For the optional disabled API, open another terminal in this folder and run `npm run server`; no credential or ledger is needed for disabled status. See the [configuration guide](docs/API-CONFIGURATION.md) before any later approved activation. Keep the terminal open while using the application. Stop with **Ctrl+C**. If you already cloned the repository, run `git fetch origin`, switch to `phase-4b-live-ai`, then run `npm ci` and `npm run dev`.
+Open **http://localhost:3000/#/ai-workspace**. For the optional disabled API, open another terminal in this folder and run `npm run server`; no credential or ledger is needed for disabled status. See the [configuration guide](docs/API-CONFIGURATION.md) before any later approved activation. Keep the terminal open while using the application. Stop with **Ctrl+C**. If you already cloned the repository, run `git fetch origin`, switch to `phase-4c-ai-evaluation`, then run `npm ci` and `npm run dev`.
 
 If port 3000 is occupied, use `npm run dev -- --port 3001` and open the printed address. In a restricted environment with an unwritable npm cache, use `npm ci --cache ./work/npm-cache`.
 

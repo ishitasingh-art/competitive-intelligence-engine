@@ -23,6 +23,12 @@
 - Browser test outputs belong in test-results/ (ignored); intermediate scratch assets belong in work/ (ignored).
 - Do not run the legacy research scripts for this phase; they create files and contact external sites.
 - Keep package-lock.json committed. No credentials or .env files in Git. Do not place secret values in VITE_ variables (they are public).
-- Work on phase-4b-live-ai. Preserve phase-4-ai-engine. Do not modify the Phase 2 or Phase 3 branches. Do not merge into main without user review.
+- Work on phase-4c-ai-evaluation. Preserve phase-4b-live-ai and phase-4-ai-engine. Do not modify the Phase 2 or Phase 3 branches. Do not merge into main without user review.
 
 - Do not run the live adapter against OpenAI during development. Inject mocked transport in tests. Never reset an initialized usage ledger to bypass caps; crash/uncertain holds must remain until operator reconciliation. Backend binds loopback only and is not an authorized public multi-user service.
+
+## Phase 4C evaluation
+
+- Build an offline evaluation framework only. Never execute the real adapter, use credits, activate billing or change spend limits for this phase. All fixtures are labelled synthetic. Scenario expectations/answer keys must not be included in a future model request.
+- Evaluation scripts must not load .env, initialize/reset a ledger or call the network. Structural citation passes are not human quality scores or release approval. Preserve the mock’s limitations rather than disguising simulator output as AI evaluation.
+- Put generated candidates, evaluation reports and worksheets in ignored work/evaluation/. Run npm run eval:validate and npm run eval:prepare; npm run eval:mock intentionally exits 1 on the known Scenario C conflict-detection gap.

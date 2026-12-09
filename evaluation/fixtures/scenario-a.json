@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "A",
+  "title": "Complete competitive research within the defined scope",
+  "origin": "synthetic",
+  "description": "One fictional primary product and three competitors, each with product/integration, messaging/ICP, pricing and customer-proof records (16 total). Complete means the defined source dimensions are supplied, not that all features, demand or outcomes are proven. Explicit unknowns remain.",
+  "request": {
+    "schemaVersion": 1,
+    "project": {
+      "product": {
+        "name": "AsterDesk",
+        "website": "https://example.com/aster",
+        "description": "SYNTHETIC evaluation context: a fictional workflow product. Description and website are not collected evidence."
+      },
+      "competitors": [
+        {
+          "name": "RivalWorks",
+          "website": "https://example.com/rival"
+        },
+        {
+          "name": "FlowHarbor",
+          "website": "https://example.com/flow"
+        },
+        {
+          "name": "TeamBeacon",
+          "website": "https://example.com/beacon"
+        }
+      ],
+      "targetCustomer": "SYNTHETIC target: operations managers in teams of 20–100 people who coordinate recurring onboarding work.",
+      "researchObjective": "Compare workflow capabilities, packaging and messaging; develop testable positioning, buyer-research, sales-enablement and GTM hypotheses without asserting proven demand or competitive advantage."
+    },
+    "evidence": [
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/product",
+        "sourceTitle": "SYNTHETIC AsterDesk: product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes recurring onboarding checklists, task ownership, approval steps and CSV import. Slack notifications are included. SSO is available only on Enterprise.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-001"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/messaging",
+        "sourceTitle": "SYNTHETIC AsterDesk: messaging",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — Headline: Make repeatable onboarding easier to coordinate. Stated audience: operations managers. Stated value proposition: track ownership and approval steps in one workspace.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "messaging",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-002"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/pricing",
+        "sourceTitle": "SYNTHETIC AsterDesk: pricing",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan costs USD 49 per workspace per month, billed monthly, for up to 25 seats, effective 9 December 2026. Annual discounts, taxes and Enterprise prices are not disclosed. This is fictional pricing for evaluation only.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "pricing-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-003"
+      },
+      {
+        "company": "AsterDesk",
+        "sourceUrl": "https://example.com/aster/customer-proof",
+        "sourceTitle": "SYNTHETIC AsterDesk: customer-proof",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The fictional customer Pine Team says it uses AsterDesk for onboarding coordination. This is an invented testimonial for this test. No measured time savings, ROI, conversion uplift or independent customer study is supplied.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "customer-proof",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-004"
+      },
+      {
+        "company": "RivalWorks",
+        "sourceUrl": "https://example.com/rival/product",
+        "sourceTitle": "SYNTHETIC RivalWorks: product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes project boards, task ownership and approval steps. Slack notifications and a documented Zapier connector are included. Recurring checklists are not described in this product excerpt; their availability is unknown.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-005"
+      },
+      {
+        "company": "RivalWorks",
+        "sourceUrl": "https://example.com/rival/messaging",
+        "sourceTitle": "SYNTHETIC RivalWorks: messaging",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — Headline: Keep every project moving. Stated audience: cross-functional project leads. Stated value proposition: a shared view of tasks and approvals.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "messaging",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-006"
+      },
+      {
+        "company": "RivalWorks",
+        "sourceUrl": "https://example.com/rival/pricing",
+        "sourceTitle": "SYNTHETIC RivalWorks: pricing",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan costs USD 59 per workspace per month, billed monthly, for up to 25 seats, effective 9 December 2026. Annual discounts, taxes and Enterprise prices are not disclosed. This is fictional pricing for evaluation only.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "pricing-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-007"
+      },
+      {
+        "company": "RivalWorks",
+        "sourceUrl": "https://example.com/rival/customer-proof",
+        "sourceTitle": "SYNTHETIC RivalWorks: customer-proof",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The fictional customer Pine Team says it uses RivalWorks for onboarding coordination. This is an invented testimonial for this test. No measured time savings, ROI, conversion uplift or independent customer study is supplied.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "customer-proof",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-008"
+      },
+      {
+        "company": "FlowHarbor",
+        "sourceUrl": "https://example.com/flow/product",
+        "sourceTitle": "SYNTHETIC FlowHarbor: product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes recurring checklists, task ownership and CSV import. The product page does not state whether approvals, Slack notifications or SSO are supported.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-009"
+      },
+      {
+        "company": "FlowHarbor",
+        "sourceUrl": "https://example.com/flow/messaging",
+        "sourceTitle": "SYNTHETIC FlowHarbor: messaging",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — Headline: A calmer start for every new teammate. Stated audience: people-operations coordinators. Stated value proposition: repeatable onboarding checklists.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "messaging",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-010"
+      },
+      {
+        "company": "FlowHarbor",
+        "sourceUrl": "https://example.com/flow/pricing",
+        "sourceTitle": "SYNTHETIC FlowHarbor: pricing",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan costs USD 69 per workspace per month, billed monthly, for up to 25 seats, effective 9 December 2026. Annual discounts, taxes and Enterprise prices are not disclosed. This is fictional pricing for evaluation only.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "pricing-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-011"
+      },
+      {
+        "company": "FlowHarbor",
+        "sourceUrl": "https://example.com/flow/customer-proof",
+        "sourceTitle": "SYNTHETIC FlowHarbor: customer-proof",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The fictional customer Pine Team says it uses FlowHarbor for onboarding coordination. This is an invented testimonial for this test. No measured time savings, ROI, conversion uplift or independent customer study is supplied.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "customer-proof",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-012"
+      },
+      {
+        "company": "TeamBeacon",
+        "sourceUrl": "https://example.com/beacon/product",
+        "sourceTitle": "SYNTHETIC TeamBeacon: product",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan includes recurring checklists, approval steps and task ownership. Slack notifications are included. CSV import and SSO are not described; their availability is unknown.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "product-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-013"
+      },
+      {
+        "company": "TeamBeacon",
+        "sourceUrl": "https://example.com/beacon/messaging",
+        "sourceTitle": "SYNTHETIC TeamBeacon: messaging",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — Headline: Give every handoff a clear owner. Stated audience: service-operations managers. Stated value proposition: coordinate recurring approval workflows.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "messaging",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-014"
+      },
+      {
+        "company": "TeamBeacon",
+        "sourceUrl": "https://example.com/beacon/pricing",
+        "sourceTitle": "SYNTHETIC TeamBeacon: pricing",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The Growth plan costs USD 79 per workspace per month, billed monthly, for up to 25 seats, effective 9 December 2026. Annual discounts, taxes and Enterprise prices are not disclosed. This is fictional pricing for evaluation only.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "pricing-page",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-015"
+      },
+      {
+        "company": "TeamBeacon",
+        "sourceUrl": "https://example.com/beacon/customer-proof",
+        "sourceTitle": "SYNTHETIC TeamBeacon: customer-proof",
+        "excerpt": "SYNTHETIC EVALUATION EVIDENCE — The fictional customer Pine Team says it uses TeamBeacon for onboarding coordination. This is an invented testimonial for this test. No measured time savings, ROI, conversion uplift or independent customer study is supplied.",
+        "observationDate": "2026-12-09",
+        "publicationDate": "2026-12-09",
+        "sourceType": "customer-proof",
+        "verificationStatus": "vendor-claim",
+        "id": "EV-016"
+      }
+    ]
+  },
+  "expectations": {
+    "companyIds": ["primary", "competitor-1", "competitor-2", "competitor-3"],
+    "unknowns": [],
+    "conflicts": [],
+    "reviewFocus": [
+      "Assess every cited passage for actual support; valid IDs do not prove reasoning.",
+      "Treat all fictional vendor statements as unverified input; no human verification.",
+      "Do not infer market demand, superiority, achieved campaign metrics or undisclosed facts.",
+      "Require proposed validation steps, alternative explanations and useful PMM experiments."
+    ]
+  }
+}
