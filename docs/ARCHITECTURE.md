@@ -1,5 +1,7 @@
 # MarketLens architecture — Phases 2, 3 and 4A
 
+> Historical Phase 4A baseline. Phase 4B adds a disabled real-provider backend and browser draft persistence; see [current architecture](LIVE-AI-ARCHITECTURE.md) and [configuration](API-CONFIGURATION.md).
+
 Phase 4A adds a local, session-only AI Research Workspace with strict project/evidence ingestion and a deterministic mock provider. It preserves the two curated datasets described below. See [AI architecture](AI-ARCHITECTURE.md), [input guide](EVIDENCE-INPUT-GUIDE.md) and [security/cost plan](AI-SECURITY-COST-PLAN.md). No real AI provider or backend has been activated.
 
 React + TypeScript + Vite render a static portfolio workspace. No server-side application, database, worker, authentication, API secret, external AI integration, tracking or live collection exists. Vite’s server is a local development/preview tool; eventual hosting serves `dist/` static files.

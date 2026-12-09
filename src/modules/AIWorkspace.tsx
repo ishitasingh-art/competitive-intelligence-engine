@@ -4,11 +4,14 @@ import {
   validateRequest,
   validationMessage,
   projectCompanies,
-  type ResearchProject,
   type UserEvidence,
 } from '../lib/ai/input';
 import { DeterministicMockProvider, runAnalysis } from '../lib/ai/provider';
-import { type AnalysisResult } from '../lib/ai/output';
+import { blankDraft, readLocalDraft, saveLocalDraft, type WorkspaceDraft } from '../lib/ai/draft';
+import { runRemoteAnalysis } from '../lib/ai/live';
+import type { BackendStatus } from '../lib/ai/live-contract';
+import DraftTools from '../components/ai/DraftTools';
+import AnalysisMode from '../components/ai/AnalysisMode';
 import { downloadText, exportAnalysisJson, exportAnalysisMarkdown } from '../lib/ai/export';
 import { Badge, Panel } from '../components/ui';
 import ProjectForm from '../components/ai/ProjectForm';
@@ -16,10 +19,31 @@ import EvidenceInput from '../components/ai/EvidenceInput';
 import EvidenceInspector from '../components/ai/EvidenceInspector';
 import AnalysisResults from '../components/ai/AnalysisResults';
 export default function AIWorkspace({ active }: { active: boolean }) {
-  const [project, setProject] = useState<ResearchProject | null>(null);
-  const [evidence, setEvidence] = useState<UserEvidence[]>([]);
-  const [result, setResult] = useState<AnalysisResult | null>(null);
-  const [step, setStep] = useState(0);
+  const [initial] = useState(readLocalDraft);
+  const [draft, setDraftState] = useState(initial.draft);
+  const draftRef = useRef(draft);
+  const storageBlocked = useRef(Boolean(initial.error));
+  const [storageError, setStorageError] = useState(initial.error);
+  const { project, evidence, result, step, mode } = draft;
+  const [backend, setBackend] = useState<BackendStatus | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [receipt, setReceipt] = useState<{
+    inputTokens: number;
+    outputTokens: number;
+    accountedUsd: number;
+  } | null>(null);
+  const live = mode === 'ai-generated';
+  const canRun = !live || (consent && backend?.available === true && evidence.length > 0);
+  function updateDraft(patch: Partial<WorkspaceDraft>, force = false) {
+    const next = { ...draftRef.current, ...patch };
+    draftRef.current = next;
+    setDraftState(next);
+    if (force) storageBlocked.current = false;
+    if (!storageBlocked.current) setStorageError(saveLocalDraft(next));
+  }
+  function setStep(step: number) {
+    updateDraft({ step });
+  }
   const [running, setRunning] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -32,16 +56,16 @@ export default function AIWorkspace({ active }: { active: boolean }) {
     if (active) heading.current?.focus({ preventScroll: true });
   }, [active, step]);
   function changeEvidence(records: UserEvidence[]) {
-    setEvidence(records);
-    setResult(null);
+    updateDraft({ evidence: records, result: null });
+    setReceipt(null);
     setError('');
-    setNotice('Evidence changed. Previous simulated analysis was cleared.');
+    setNotice('Evidence changed. Previous analysis was cleared.');
   }
   async function analyze() {
-    if (!project || running) return;
-    setStep(2);
+    if (!project || running || !canRun) return;
+    updateDraft({ step: 2, result: null });
+    setReceipt(null);
     setRunning(true);
-    setResult(null);
     setError('');
     setNotice('');
     const abort = new AbortController();
@@ -49,16 +73,28 @@ export default function AIWorkspace({ active }: { active: boolean }) {
     try {
       // UI-only yield lets loading/cancellation paint. The provider itself has no timer or clock.
       await new Promise((resolve) => window.setTimeout(resolve, 120));
-      const output = await runAnalysis(
-        new DeterministicMockProvider(),
-        { schemaVersion: 1, project, evidence },
-        { signal: abort.signal },
-      );
-      setResult(output);
-      setNotice('Simulated analysis complete. No AI model ran and no facts were verified.');
+      const request = { schemaVersion: 1, project, evidence };
+      if (live) {
+        const response = await runRemoteAnalysis(request, abort.signal);
+        updateDraft({ result: response.result });
+        setReceipt(response.usage);
+        setNotice(
+          'AI analysis complete. Model interpretations and supplied evidence remain unverified.',
+        );
+      } else {
+        const output = await runAnalysis(new DeterministicMockProvider(), request, {
+          signal: abort.signal,
+        });
+        updateDraft({ result: output });
+        setNotice('Simulated analysis complete. No AI model ran and no facts were verified.');
+      }
     } catch (error) {
       if (abort.signal.aborted)
-        setNotice('Simulation cancelled. You can edit evidence or run again.');
+        setNotice(
+          live
+            ? 'AI request stopped. Provider cancellation is best effort; usage reservations may remain. Check backend usage before retrying.'
+            : 'Simulation cancelled. You can edit evidence or run again.',
+        );
       else setError(validationMessage(error));
     } finally {
       setRunning(false);
@@ -70,14 +106,14 @@ export default function AIWorkspace({ active }: { active: boolean }) {
     try {
       const request = validateRequest({ schemaVersion: 1, project, evidence });
       downloadText(
-        `marketlens-simulated-analysis.${format}`,
+        `marketlens-${result.mode === 'simulated' ? 'simulated' : 'ai'}-analysis.${format}`,
         format === 'md'
           ? exportAnalysisMarkdown(request, result)
           : exportAnalysisJson(request, result),
         format === 'md' ? 'text/markdown;charset=utf-8' : 'application/json',
       );
       setNotice(
-        `Simulated ${format === 'md' ? 'Markdown' : 'JSON'} report downloaded. It contains untrusted supplied evidence; review before sharing.`,
+        `${result.mode === 'simulated' ? 'Simulated' : 'AI-generated'} ${format === 'md' ? 'Markdown' : 'JSON'} report downloaded. It contains untrusted supplied evidence; review before sharing.`,
       );
       setError('');
     } catch (error) {
@@ -86,14 +122,16 @@ export default function AIWorkspace({ active }: { active: boolean }) {
   }
   function reset() {
     controller.current?.abort();
-    setProject(null);
-    setEvidence([]);
-    setResult(null);
+    updateDraft(blankDraft(), true);
+    setReceipt(null);
+    setConsent(false);
     setInspect(null);
     setStep(0);
     setDiscard(false);
     setError('');
-    setNotice('Draft cleared. No data was saved to a server or browser storage.');
+    setNotice(
+      'Current draft cleared and removed from this browser. Downloaded copies are not deleted.',
+    );
   }
   return (
     <div hidden={!active} className="ai-workspace">
@@ -101,29 +139,65 @@ export default function AIWorkspace({ active }: { active: boolean }) {
         <FlaskConical size={22} />
         <div>
           <h2 ref={heading} tabIndex={-1}>
-            Your evidence. A transparent simulation.
+            Your evidence. Transparent analysis.
           </h2>
           <p>
-            Create a project, supply excerpts, and inspect structured mock output. This is not live
-            AI research. Drafts stay in memory and are cleared on refresh; export results to save
-            them.
+            Create a project, supply public or labelled synthetic excerpts, and choose local
+            simulation or a configured AI backend. Your current draft is saved in this browser. Do
+            not enter confidential information; browser storage is not encrypted private storage.
           </p>
         </div>
-        <Badge tone="purple">SIMULATED · No API</Badge>
+        <Badge tone="purple">{live ? 'AI MODE · Backend required' : 'SIMULATED · No API'}</Badge>
       </div>
+      <DraftTools
+        draft={draft}
+        storageError={storageError}
+        disabled={running}
+        onImport={(next) => {
+          updateDraft(next, true);
+          setInspect(null);
+          setReceipt(null);
+          setError('');
+          setNotice(
+            'Complete draft restored. Imported results remain untrusted; no provider call was made.',
+          );
+        }}
+        onDelete={reset}
+      />
+      {storageError && (
+        <p className="form-error" role="alert">
+          {storageError}
+        </p>
+      )}
+      <AnalysisMode
+        mode={mode}
+        onMode={(mode) => {
+          updateDraft({ mode, result: null });
+          setReceipt(null);
+          setError('');
+          setNotice('Analysis mode changed. Run again to generate a result in this mode.');
+        }}
+        disabled={running}
+        status={backend}
+        onStatus={setBackend}
+        consent={consent}
+        onConsent={setConsent}
+      />
       <nav className="workflow-steps" aria-label="Research workflow steps">
-        {['1. Create project', '2. Add & review evidence', '3. Simulated analysis'].map(
-          (label, index) => (
-            <button
-              key={label}
-              aria-current={step === index ? 'step' : undefined}
-              disabled={running || (index > 0 && !project)}
-              onClick={() => setStep(index)}
-            >
-              {label}
-            </button>
-          ),
-        )}
+        {[
+          '1. Create project',
+          '2. Add & review evidence',
+          live ? '3. AI-powered analysis' : '3. Simulated analysis',
+        ].map((label, index) => (
+          <button
+            key={label}
+            aria-current={step === index ? 'step' : undefined}
+            disabled={running || (index > 0 && !project)}
+            onClick={() => setStep(index)}
+          >
+            {label}
+          </button>
+        ))}
       </nav>
       {notice && (
         <p className="form-notice" role="status">
@@ -132,9 +206,13 @@ export default function AIWorkspace({ active }: { active: boolean }) {
       )}
       {error && (
         <div className="form-error" role="alert">
-          <strong>Simulation could not complete</strong>
+          <strong>Analysis could not complete</strong>
           <pre>{error}</pre>
-          <p>No external provider was contacted. Review the input and try again.</p>
+          <p>
+            {live
+              ? 'No automatic retry was made. Check usage before starting another paid request.'
+              : 'No external provider was contacted. Review the input and try again.'}
+          </p>
         </div>
       )}
       {project && (
@@ -176,8 +254,8 @@ export default function AIWorkspace({ active }: { active: boolean }) {
           {discard && (
             <div className="discard-draft">
               <p>
-                This clears the current project, {evidence.length} evidence record(s), and simulated
-                output from this session.
+                This clears the current project, {evidence.length} evidence record(s), and output
+                from this browser, including the locally saved draft.
               </p>
               <button className="button button-primary" onClick={reset}>
                 Discard current draft
@@ -193,8 +271,7 @@ export default function AIWorkspace({ active }: { active: boolean }) {
         (!project ? (
           <ProjectForm
             onCreate={(p) => {
-              setProject(p);
-              setStep(1);
+              updateDraft({ project: p, step: 1, evidence: [], result: null });
               setNotice(
                 'Project created. Website addresses are references only; no research was collected.',
               );
@@ -220,6 +297,8 @@ export default function AIWorkspace({ active }: { active: boolean }) {
           onChange={changeEvidence}
           onInspect={setInspect}
           onRun={analyze}
+          runLabel={live ? 'Run AI-powered analysis' : 'Run simulated analysis'}
+          runDisabled={!canRun}
         />
       )}
       {step === 2 && project && (
@@ -240,17 +319,27 @@ export default function AIWorkspace({ active }: { active: boolean }) {
                 onClick={() => exportResult('md')}
               >
                 <ArrowDownToLine size={15} />
-                Export simulated Markdown
+                {result?.mode === 'ai-generated'
+                  ? 'Export AI Markdown'
+                  : 'Export simulated Markdown'}
               </button>
               <button
                 className="button button-secondary"
                 disabled={!result || running}
                 onClick={() => exportResult('json')}
               >
-                Export simulated JSON
+                {result?.mode === 'ai-generated' ? 'Export AI JSON' : 'Export simulated JSON'}
               </button>
-              <button className="button button-primary" disabled={running} onClick={analyze}>
-                {result ? 'Run simulation again' : 'Run simulated analysis'}
+              <button
+                className="button button-primary"
+                disabled={running || !canRun}
+                onClick={analyze}
+              >
+                {live
+                  ? 'Run AI-powered analysis'
+                  : result
+                    ? 'Run simulation again'
+                    : 'Run simulated analysis'}
               </button>
             </div>
           </div>
@@ -258,29 +347,45 @@ export default function AIWorkspace({ active }: { active: boolean }) {
             <Panel>
               <div className="inline-empty" role="status">
                 <span className="loading-spinner" />
-                <h2>Running local simulation…</h2>
+                <h2>{live ? 'Running AI-powered analysis…' : 'Running local simulation…'}</h2>
                 <p>
-                  Validating inputs, applying fixed rules, and checking references. No network or
-                  model calls.
+                  {live
+                    ? 'The server reserves budget, counts input tokens, calls the model and validates evidence references. Cancellation may not prevent provider charges.'
+                    : 'Validating inputs, applying fixed rules, and checking references. No network or model calls.'}
                 </p>
                 <button
                   className="button button-secondary"
                   onClick={() => controller.current?.abort()}
                 >
-                  Cancel simulation
+                  {live ? 'Stop AI request' : 'Cancel simulation'}
                 </button>
               </div>
             </Panel>
           ) : result ? (
-            <AnalysisResults result={result} onInspect={setInspect} />
+            <>
+              {receipt && (
+                <p className="form-notice" role="status">
+                  Last run: {receipt.inputTokens.toLocaleString()} input tokens ·{' '}
+                  {receipt.outputTokens.toLocaleString()} output tokens · $
+                  {receipt.accountedUsd.toFixed(6)} conservatively accounted. Check backend usage
+                  for current totals.
+                </p>
+              )}
+              <AnalysisResults
+                result={result}
+                evidenceCount={evidence.length}
+                onInspect={setInspect}
+              />
+            </>
           ) : (
             <Panel>
               <div className="inline-empty">
                 <BookOpen size={26} />
-                <h2>No simulation result yet</h2>
+                <h2>{live ? 'No AI result yet' : 'No simulation result yet'}</h2>
                 <p>
-                  Run the mock provider to inspect outputs. Empty evidence yields explicit unknown
-                  states.
+                  {live
+                    ? 'Check backend availability and consent before running AI analysis. Add evidence first. Live calls remain disabled until the owner explicitly approves activation.'
+                    : 'Run the mock provider to inspect outputs. Empty evidence yields explicit unknown states.'}
                 </p>
               </div>
             </Panel>
@@ -288,7 +393,7 @@ export default function AIWorkspace({ active }: { active: boolean }) {
         </>
       )}
       <details className="workspace-guidance">
-        <summary>Evidence, simulation and session limits</summary>
+        <summary>Evidence, analysis and storage limits</summary>
         <ul className="content-list">
           <li>
             One product, up to three competitors; 40 evidence records and 40,000 excerpt characters.
@@ -308,12 +413,15 @@ export default function AIWorkspace({ active }: { active: boolean }) {
             quality.
           </li>
           <li>
-            Editing or deleting evidence clears previous output. Drafts are not persisted; switching
-            to another workspace retains the draft in memory, but refreshing the browser clears it.
+            Editing or deleting evidence clears previous output. The current draft is saved locally
+            and restored on refresh when browser storage is available. Complete draft JSON supports
+            backup and restoration. Local storage is not encrypted; clearing browser data deletes
+            the saved draft.
           </li>
           <li>
-            Exports include your supplied text. Review them before sharing. No external AI provider,
-            spending or paid service is activated.
+            Exports include your supplied text. Review them before sharing. Live requests require a
+            configured, explicitly approved server; simulation remains free. No paid service is
+            activated by this release.
           </li>
         </ul>
       </details>

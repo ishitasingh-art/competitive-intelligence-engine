@@ -61,3 +61,8 @@ output/
 # Portfolio screenshots are documentation assets, not private research captures
 !docs/screenshots/
 !docs/screenshots/**
+
+# Private local usage ledger and kill switch
+var/
+*.sqlite
+*.sqlite-*

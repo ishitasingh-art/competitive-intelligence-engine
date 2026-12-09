@@ -1,5 +1,5 @@
-import { validateRequest, type AnalysisRequest } from './input';
-import { analysisSections, validateAnalysis, type AnalysisResult } from './output';
+import { validateRequest, type AnalysisRequest } from './input.ts';
+import { analysisSections, validateAnalysis, type AnalysisResult } from './output.ts';
 export function escapeMarkdown(text: string) {
   return text.replace(/[\\`*_{}[\]<>#!|]/g, '\\$&').replace(/\r/g, '');
 }
@@ -10,15 +10,19 @@ const quote = (text: string) =>
     .join('\n');
 function checked(request: AnalysisRequest, result: AnalysisResult) {
   const input = validateRequest(request);
-  return { input, output: validateAnalysis(result, input, result.providerId, 'simulated') };
+  return { input, output: validateAnalysis(result, input, result.providerId, result.mode) };
 }
 export function exportAnalysisMarkdown(request: AnalysisRequest, result: AnalysisResult) {
   const { input, output } = checked(request, result);
   const p = input.project;
+  const simulated = output.mode === 'simulated';
+  const label = simulated ? 'SIMULATED' : 'AI-GENERATED · UNVERIFIED';
   return [
-    '# MarketLens AI — SIMULATED analysis',
-    '> Deterministic mock output. No AI model, API call, website collection, factual verification or human review was performed. Supplied evidence is untrusted. Proposed actions are hypotheses, not facts or validated demand.',
-    `Provider: ${output.providerId}\n\nMode: SIMULATED · Schema version: 1`,
+    `# MarketLens AI — ${label} analysis`,
+    simulated
+      ? '> Deterministic mock output. No AI model, API call, website collection, factual verification or human review was performed. Supplied evidence is untrusted. Proposed actions are hypotheses, not facts or validated demand.'
+      : '> Model-generated analysis from supplied untrusted evidence. No websites were collected and no factual verification or human review was performed. Interpretations and proposed actions are hypotheses, not validated facts or demand.',
+    `Provider: ${output.providerId}\n\nMode: ${label} · Schema version: 1`,
     '## User-defined project context — not collected research',
     `Product: ${escapeMarkdown(p.product.name)}\n\nWebsite reference only: ${escapeMarkdown(p.product.website)}\n\nDescription:\n${quote(p.product.description)}\n\nTarget customer:\n${quote(p.targetCustomer)}\n\nResearch objective:\n${quote(p.researchObjective)}`,
     ...p.competitors.map(
@@ -26,7 +30,7 @@ export function exportAnalysisMarkdown(request: AnalysisRequest, result: Analysi
         `Competitor: ${escapeMarkdown(c.name)} — website reference only: ${escapeMarkdown(c.website)}`,
     ),
     ...analysisSections.flatMap(([key, title]) => [
-      `## ${title} — SIMULATED`,
+      `## ${title} — ${label}`,
       ...(output[key].length
         ? output[key].map((item) =>
             [
@@ -69,11 +73,14 @@ export function exportAnalysisJson(request: AnalysisRequest, result: AnalysisRes
   const { input, output } = checked(request, result);
   return JSON.stringify(
     {
-      kind: 'marketlens-simulated-analysis',
+      kind:
+        output.mode === 'simulated' ? 'marketlens-simulated-analysis' : 'marketlens-ai-analysis',
       schemaVersion: 1,
-      simulated: true,
+      simulated: output.mode === 'simulated',
       notice:
-        'Untrusted user evidence and deterministic mock analysis. No sources were collected, no model ran and no facts were verified.',
+        output.mode === 'simulated'
+          ? 'Untrusted user evidence and deterministic mock analysis. No sources were collected, no model ran and no facts were verified.'
+          : 'Model-generated analysis from supplied untrusted evidence. No sources were collected and no facts were verified. Interpretations require review.',
       request: input,
       analysis: output,
     },

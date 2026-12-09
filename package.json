@@ -6,7 +6,7 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.12.0"
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
@@ -18,9 +18,11 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
-    "format": "prettier --write src tests *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs",
-    "format:check": "prettier --check src tests *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs",
-    "docs:research": "node scripts/generate-case-study-docs.mjs"
+    "format": "prettier --write src server tests *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs",
+    "format:check": "prettier --check src server tests *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs",
+    "docs:research": "node scripts/generate-case-study-docs.mjs",
+    "server": "node --env-file-if-exists=.env server/index.ts",
+    "ledger:init": "node --env-file-if-exists=.env server/init-ledger.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

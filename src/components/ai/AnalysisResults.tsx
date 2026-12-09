@@ -5,9 +5,11 @@ import { Badge, Panel } from '../ui';
 export default function AnalysisResults({
   result,
   onInspect,
+  evidenceCount = 0,
 }: {
   result: AnalysisResult;
   onInspect: (id: string) => void;
+  evidenceCount?: number;
 }) {
   const [section, setSection] = useState<(typeof analysisSections)[number][0]>('observations');
   const items = analysisSections.flatMap<AnalysisItem>(([key]) => result[key]);
@@ -28,7 +30,7 @@ export default function AnalysisResults({
           <span>Automatically verified facts</span>
         </Panel>
       </div>
-      <div className="analysis-navigation" aria-label="Simulated analysis categories">
+      <div className="analysis-navigation" aria-label="Analysis categories">
         {analysisSections.map(([key, label]) => (
           <button key={key} aria-pressed={section === key} onClick={() => setSection(key)}>
             {label}
@@ -38,7 +40,9 @@ export default function AnalysisResults({
       </div>
       <div className="section-heading">
         <h2>{title}</h2>
-        <Badge tone="purple">SIMULATED · Fixed rules</Badge>
+        <Badge tone="purple">
+          {result.mode === 'simulated' ? 'SIMULATED · Fixed rules' : 'AI-GENERATED · Unverified'}
+        </Badge>
       </div>
       {!result[section].length ? (
         <Panel>
@@ -47,12 +51,14 @@ export default function AnalysisResults({
             <h3>
               {section === 'battlecardRecommendations'
                 ? 'No competitors added'
-                : 'No supplied observations'}
+                : evidenceCount > 0
+                  ? 'No observations returned'
+                  : 'No supplied observations'}
             </h3>
             <p>
               {section === 'battlecardRecommendations'
                 ? 'Battlecards require a named competitor. Start a new project to change the competitor list.'
-                : 'No excerpts were provided. The other categories retain explicit unknown states rather than inferred facts.'}
+                : 'This result contains no observation items. Inspect source records and category-specific unknown states; missing information is not proof of absence.'}
             </p>
           </div>
         </Panel>
@@ -61,7 +67,14 @@ export default function AnalysisResults({
           {result[section].map((item) => (
             <Panel className="analysis-item" key={item.id}>
               <div className="inline-heading">
-                <Badge tone="purple">Simulated</Badge>
+                <Badge tone="purple">
+                  {item.simulated
+                    ? 'Simulated'
+                    : item.classification === 'ai-interpretation' ||
+                        item.classification === 'strategic-hypothesis'
+                      ? 'Model-generated interpretation'
+                      : 'AI-generated'}
+                </Badge>
                 <Badge tone={item.status === 'unknown' ? 'amber' : 'neutral'}>
                   {item.classification} · {item.status}
                 </Badge>

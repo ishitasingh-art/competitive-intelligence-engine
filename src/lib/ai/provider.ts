@@ -4,8 +4,8 @@ import {
   InputError,
   type AnalysisRequest,
   type UserEvidence,
-} from './input';
-import { validateAnalysis, type AnalysisItem, type AnalysisResult } from './output';
+} from './input.ts';
+import { validateAnalysis, type AnalysisItem, type AnalysisResult } from './output.ts';
 
 export interface AnalysisProvider {
   readonly id: string;

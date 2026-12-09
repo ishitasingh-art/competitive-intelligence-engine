@@ -1,5 +1,7 @@
 # Deterministic mock provider
 
+> Historical Phase 4A baseline. Phase 4B adds a disabled real-provider backend and browser draft persistence; see [current architecture](LIVE-AI-ARCHITECTURE.md) and [configuration](API-CONFIGURATION.md).
+
 ## What it is
 
 `DeterministicMockProvider` is a local, rule-based implementation of `AnalysisProvider`. It returns a schema-validated simulated result without an LLM, API key, fetch, tool execution, clock or randomness. Identical validated inputs produce identical structured output. The UI adds a short loading yield; that is not model execution or a network request.

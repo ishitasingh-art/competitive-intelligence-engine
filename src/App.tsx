@@ -47,8 +47,8 @@ const modules: ModuleConfig[] = [
     id: 'ai-workspace',
     title: 'AI Research Workspace',
     icon: Sparkles,
-    eyebrow: 'EVIDENCE INTO SIMULATED ANALYSIS',
-    subtitle: 'Supply evidence. Inspect the reasoning structure. Keep unknowns visible.',
+    eyebrow: 'EVIDENCE INTO STRUCTURED ANALYSIS',
+    subtitle: 'Supply evidence. Choose a mode. Keep reasoning and unknowns visible.',
   },
   {
     id: 'overview',
@@ -237,7 +237,7 @@ export default function App() {
               </strong>
               <span>
                 {isAI
-                  ? 'Local simulation · Session only'
+                  ? 'Simulation or configured AI'
                   : workspace === 'demo'
                     ? 'Synthetic demo'
                     : workspace === 'research'
@@ -269,14 +269,14 @@ export default function App() {
               <strong>A workspace you can explore.</strong>
               <p>
                 {isAI
-                  ? 'Your supplied evidence. Local fixed rules. No source collection or model calls.'
+                  ? 'Your supplied evidence. Traceable analysis. No automatic source collection.'
                   : synthetic
                     ? 'Fictional companies. Real strategic thinking. No API key required.'
                     : 'Curated public evidence. Strategic hypotheses. No live collection or API key.'}
               </p>
               <Badge tone="purple">
                 <span className="status-dot" />{' '}
-                {isAI ? 'Simulated analysis' : synthetic ? 'Demo mode' : 'Static research snapshot'}
+                {isAI ? 'Evidence analysis' : synthetic ? 'Demo mode' : 'Static research snapshot'}
               </Badge>
             </div>
             <button
@@ -337,7 +337,7 @@ export default function App() {
                   }}
                 >
                   {[
-                    ['ai', 'AI Research Workspace · Local simulation'],
+                    ['ai', 'AI Research Workspace · Evidence analysis'],
                     ['demo', 'Commerce platform landscape'],
                     ['empty', 'New workspace · empty'],
                     ['research', 'B2B commerce · Public-source case study'],
@@ -353,7 +353,7 @@ export default function App() {
               <Badge tone="purple">
                 <span className="status-dot" />{' '}
                 {isAI
-                  ? 'Simulated workspace'
+                  ? 'Research workspace'
                   : synthetic
                     ? 'Demo workspace'
                     : 'Researched workspace'}
@@ -397,7 +397,7 @@ export default function App() {
               <p>
                 <strong>
                   {isAI
-                    ? 'SIMULATED analysis · No AI provider connected'
+                    ? 'Evidence analysis · No automatic verification'
                     : synthetic
                       ? 'Synthetic demonstration'
                       : 'Public-source research · Independent portfolio case study'}
@@ -405,7 +405,7 @@ export default function App() {
                 <span>
                   {' '}
                   {isAI
-                    ? 'Evidence is user-supplied and untrusted. No pages are fetched and no facts are verified. All processing is local.'
+                    ? 'Choose free simulation or an explicitly configured AI backend below. Supplied evidence and generated interpretations remain unverified.'
                     : synthetic
                       ? 'All companies, claims, sources, dates, and analysis are fictional. Live research is disabled.'
                       : 'Vendor-described capabilities, not independent validation. Strategy is interpretation; no human verification or vendor endorsement. Live collection is disabled.'}
@@ -413,7 +413,7 @@ export default function App() {
               </p>
               <button onClick={() => setGuideOpen(true)}>
                 {isAI
-                  ? 'Simulation & trust'
+                  ? 'Analysis & trust'
                   : synthetic
                     ? 'How to read this demo'
                     : 'Methodology & trust'}
@@ -539,7 +539,7 @@ export default function App() {
                 <span>From competitive intelligence to actionable GTM strategy.</span>
               </div>
               {isAI ? (
-                <Badge>Simulated · User-provided evidence</Badge>
+                <Badge>User-provided evidence · Unverified</Badge>
               ) : synthetic ? (
                 <SyntheticLabel compact />
               ) : (

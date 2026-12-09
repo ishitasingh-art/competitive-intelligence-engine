@@ -1,5 +1,7 @@
 # Security and cost-control plan
 
+> Historical Phase 4A baseline. Phase 4B adds a disabled real-provider backend and browser draft persistence; see [current architecture](LIVE-AI-ARCHITECTURE.md) and [configuration](API-CONFIGURATION.md).
+
 ## Active controls in Phase 4A
 
 - Local processing only. No AI API, scraping, crawler, backend endpoint, API key field or paid service is activated.

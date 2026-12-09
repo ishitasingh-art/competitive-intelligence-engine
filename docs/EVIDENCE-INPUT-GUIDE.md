@@ -1,5 +1,7 @@
 # Evidence input guide
 
+> Historical Phase 4A baseline. Phase 4B adds a disabled real-provider backend and browser draft persistence; see [current architecture](LIVE-AI-ARCHITECTURE.md) and [configuration](API-CONFIGURATION.md).
+
 ## Start a project
 
 Run MarketLens AI and choose **AI Research Workspace · Local simulation** from the project selector, or **AI Research Workspace** in the sidebar.

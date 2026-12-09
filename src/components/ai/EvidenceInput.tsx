@@ -32,6 +32,8 @@ export default function EvidenceInput({
   onChange,
   onInspect,
   onRun,
+  runLabel = 'Run simulated analysis',
+  runDisabled = false,
 }: {
   project: ResearchProject;
   records: UserEvidence[];
@@ -39,6 +41,8 @@ export default function EvidenceInput({
   onChange: (records: UserEvidence[]) => void;
   onInspect: (id: string) => void;
   onRun: () => void;
+  runLabel?: string;
+  runDisabled?: boolean;
 }) {
   const [draft, setDraft] = useState(() => emptyDraft(project.product.name));
   const [json, setJson] = useState('');
@@ -369,13 +373,17 @@ export default function EvidenceInput({
           </div>
         )}
         <div className="simulation-launch">
-          <h3>Ready to inspect a simulated analysis?</h3>
+          <h3>Ready to inspect an analysis?</h3>
           <p>
-            Fixed rules will quote your excerpts and propose review steps. No AI model runs, and no
-            company facts are verified.
+            Your selected mode controls processing. Simulation is local and free; AI mode requires a
+            configured backend and sends evidence to OpenAI. Neither mode verifies company facts.
           </p>
-          <button className="button button-primary" disabled={disabled} onClick={onRun}>
-            Run simulated analysis
+          <button
+            className="button button-primary"
+            disabled={disabled || runDisabled}
+            onClick={onRun}
+          >
+            {runLabel}
           </button>
         </div>
       </Panel>

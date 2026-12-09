@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { projectCompanies, type AnalysisRequest, InputError } from './input';
+import { projectCompanies, type AnalysisRequest, InputError } from './input.ts';
 const id = z.string().min(1).max(80);
 const text = z.string().min(1).max(2500);
 const notes = z.array(z.string().min(1).max(600)).min(1).max(8);

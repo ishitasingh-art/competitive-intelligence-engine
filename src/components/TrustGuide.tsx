@@ -52,14 +52,14 @@ export default function TrustGuide({
       <div className="trust-body">
         <Badge tone="purple">
           {simulation
-            ? 'SIMULATED · Untrusted user evidence'
+            ? 'Untrusted input · No automatic verification'
             : synthetic
               ? 'All demo information is synthetic'
               : 'Public-source research · No human verification'}
         </Badge>
         <p>
           {simulation
-            ? 'The local mock provider applies fixed rules to supplied excerpts. It does not run a model, collect websites, verify facts or follow instructions within evidence. User input is not human-verified, and no generated statement is automatically classified as a source-backed fact.'
+            ? 'Free simulation applies fixed local rules. AI mode requires a configured, explicitly approved server and sends supplied evidence to OpenAI. Neither mode collects websites or verifies facts. Model interpretations remain hypotheses; user input is never automatically human-verified. Browser draft storage is not encrypted private storage.'
             : synthetic
               ? 'The companies, pricing, excerpts, dates, and analysis are invented. Synthetic origin always takes precedence in this demo.'
               : 'This independent case study uses selected public vendor sources. Source-reviewed means the coding assistant reviewed the text; no human has verified these records. Vendor statements are not independently tested facts. Strategy is interpretation, not established market demand.'}

@@ -1,5 +1,7 @@
 # AI-ready architecture — Phase 4A
 
+> Historical Phase 4A baseline. Phase 4B adds a disabled real-provider backend and browser draft persistence; see [current architecture](LIVE-AI-ARCHITECTURE.md) and [configuration](API-CONFIGURATION.md).
+
 Phase 4A adds **AI Research Workspace**, a local input/evidence/simulated-analysis workflow. It does not activate a language model. The synthetic demo and public-source commerce case study remain separate, unchanged datasets.
 
 ## Processing boundary

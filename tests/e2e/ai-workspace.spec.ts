@@ -219,7 +219,7 @@ test('exports simulated results with input, confidence, limitations and evidence
   }
 });
 
-test('draft survives workspace navigation in memory and clears on refresh', async ({ page }) => {
+test('draft survives workspace navigation and refresh in local storage', async ({ page }) => {
   await createProject(page);
   await addEvidence(page);
   await page.getByRole('combobox', { name: 'Select project' }).selectOption('research');
@@ -228,10 +228,9 @@ test('draft survives workspace navigation in memory and clears on refresh', asyn
   await page.getByRole('combobox', { name: 'Select project' }).selectOption('ai');
   await expect(page.getByRole('button', { name: 'Review EV-001', exact: true })).toBeVisible();
   await page.reload();
-  await expect(
-    page.getByRole('button', { name: 'Create research project', exact: true }),
-  ).toBeVisible();
-  await expect(page.getByLabel('Product name', { exact: true })).toHaveValue('');
+  await expect(page.getByRole('button', { name: 'Review EV-001', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Review EV-001', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText(passage);
 });
 
 test('reset is explicit and prompt-like HTML remains inert literal evidence', async ({ page }) => {
