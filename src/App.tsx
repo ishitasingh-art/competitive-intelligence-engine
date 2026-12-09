@@ -1,3 +1,4 @@
+import { PUBLIC_PORTFOLIO } from './lib/deployment';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
@@ -237,7 +238,9 @@ export default function App() {
               </strong>
               <span>
                 {isAI
-                  ? 'Simulation or configured AI'
+                  ? PUBLIC_PORTFOLIO
+                    ? 'Free local simulation'
+                    : 'Simulation or configured AI'
                   : workspace === 'demo'
                     ? 'Synthetic demo'
                     : workspace === 'research'
@@ -405,7 +408,9 @@ export default function App() {
                 <span>
                   {' '}
                   {isAI
-                    ? 'Choose free simulation or an explicitly configured AI backend below. Supplied evidence and generated interpretations remain unverified.'
+                    ? PUBLIC_PORTFOLIO
+                      ? 'Free local simulation only. Live AI is unavailable. Supplied evidence and generated interpretations remain unverified.'
+                      : 'Choose free simulation or an explicitly configured AI backend below. Supplied evidence and generated interpretations remain unverified.'
                     : synthetic
                       ? 'All companies, claims, sources, dates, and analysis are fictional. Live research is disabled.'
                       : 'Vendor-described capabilities, not independent validation. Strategy is interpretation; no human verification or vendor endorsement. Live collection is disabled.'}

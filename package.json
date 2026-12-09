@@ -18,15 +18,19 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
-    "format": "prettier --write src server evaluation tests *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs",
-    "format:check": "prettier --check src server evaluation tests *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs",
+    "format": "prettier --write src server config evaluation tests .github *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs scripts/verify-pages.mjs",
+    "format:check": "prettier --check src server config evaluation tests .github *.ts *.js *.json index.html AGENTS.md README.md docs/*.md scripts/generate-case-study-docs.mjs scripts/verify-pages.mjs",
     "docs:research": "node scripts/generate-case-study-docs.mjs",
     "server": "node --env-file-if-exists=.env server/index.ts",
     "ledger:init": "node --env-file-if-exists=.env server/init-ledger.ts",
     "eval:validate": "node evaluation/cli.ts validate",
     "eval:prepare": "node evaluation/cli.ts prepare",
     "eval:mock": "node evaluation/cli.ts mock",
-    "eval:check": "node evaluation/cli.ts check"
+    "eval:check": "node evaluation/cli.ts check",
+    "build:pages": "tsc -b && vite build --mode pages && npm run verify:pages",
+    "verify:pages": "node scripts/verify-pages.mjs",
+    "preview:pages": "vite preview --mode pages --host 0.0.0.0 --port 3001",
+    "test:pages": "playwright test --config=playwright.pages.config.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

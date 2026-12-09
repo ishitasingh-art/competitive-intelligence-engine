@@ -1,3 +1,4 @@
+import { PUBLIC_PORTFOLIO } from '../../lib/deployment';
 import { useRef, useState } from 'react';
 import { BookOpen, Plus, Trash2 } from 'lucide-react';
 import {
@@ -375,8 +376,9 @@ export default function EvidenceInput({
         <div className="simulation-launch">
           <h3>Ready to inspect an analysis?</h3>
           <p>
-            Your selected mode controls processing. Simulation is local and free; AI mode requires a
-            configured backend and sends evidence to OpenAI. Neither mode verifies company facts.
+            {PUBLIC_PORTFOLIO
+              ? 'Fixed local rules quote your supplied evidence and propose review steps. This is a free simulation; no model, backend or verified company facts.'
+              : 'Your selected mode controls processing. Simulation is local and free; AI mode requires a configured backend and sends evidence to OpenAI. Neither mode verifies company facts.'}
           </p>
           <button
             className="button button-primary"

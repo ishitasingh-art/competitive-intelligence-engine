@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { PUBLIC_PORTFOLIO } from '../lib/deployment';
+import { restrictDraftToSimulation } from '../lib/ai/public-draft';
 import { ArrowDownToLine, ArrowLeft, BookOpen, FlaskConical } from 'lucide-react';
 import {
   validateRequest,
@@ -8,7 +10,7 @@ import {
 } from '../lib/ai/input';
 import { DeterministicMockProvider, runAnalysis } from '../lib/ai/provider';
 import { blankDraft, readLocalDraft, saveLocalDraft, type WorkspaceDraft } from '../lib/ai/draft';
-import { runRemoteAnalysis } from '../lib/ai/live';
+import { runRemoteAnalysis } from '@marketlens/analysis-client';
 import type { BackendStatus } from '../lib/ai/live-contract';
 import DraftTools from '../components/ai/DraftTools';
 import AnalysisMode from '../components/ai/AnalysisMode';
@@ -19,7 +21,10 @@ import EvidenceInput from '../components/ai/EvidenceInput';
 import EvidenceInspector from '../components/ai/EvidenceInspector';
 import AnalysisResults from '../components/ai/AnalysisResults';
 export default function AIWorkspace({ active }: { active: boolean }) {
-  const [initial] = useState(readLocalDraft);
+  const [initial] = useState(() => {
+    const loaded = readLocalDraft();
+    return { ...loaded, draft: restrictDraftToSimulation(loaded.draft, PUBLIC_PORTFOLIO) };
+  });
   const [draft, setDraftState] = useState(initial.draft);
   const draftRef = useRef(draft);
   const storageBlocked = useRef(Boolean(initial.error));
@@ -32,10 +37,10 @@ export default function AIWorkspace({ active }: { active: boolean }) {
     outputTokens: number;
     accountedUsd: number;
   } | null>(null);
-  const live = mode === 'ai-generated';
+  const live = !PUBLIC_PORTFOLIO && mode === 'ai-generated';
   const canRun = !live || (consent && backend?.available === true && evidence.length > 0);
   function updateDraft(patch: Partial<WorkspaceDraft>, force = false) {
-    const next = { ...draftRef.current, ...patch };
+    const next = restrictDraftToSimulation({ ...draftRef.current, ...patch }, PUBLIC_PORTFOLIO);
     draftRef.current = next;
     setDraftState(next);
     if (force) storageBlocked.current = false;
@@ -142,9 +147,11 @@ export default function AIWorkspace({ active }: { active: boolean }) {
             Your evidence. Transparent analysis.
           </h2>
           <p>
-            Create a project, supply public or labelled synthetic excerpts, and choose local
-            simulation or a configured AI backend. Your current draft is saved in this browser. Do
-            not enter confidential information; browser storage is not encrypted private storage.
+            {PUBLIC_PORTFOLIO
+              ? 'Create a project, supply public or labelled synthetic excerpts, and explore a free local simulation. Live AI is unavailable in this public demo.'
+              : 'Create a project, supply public or labelled synthetic excerpts, and choose local simulation or a configured AI backend.'}{' '}
+            Your created project is saved in this browser. Do not enter confidential information;
+            browser storage is not encrypted private storage.
           </p>
         </div>
         <Badge tone="purple">{live ? 'AI MODE · Backend required' : 'SIMULATED · No API'}</Badge>
@@ -159,7 +166,10 @@ export default function AIWorkspace({ active }: { active: boolean }) {
           setReceipt(null);
           setError('');
           setNotice(
-            'Complete draft restored. Imported results remain untrusted; no provider call was made.',
+            PUBLIC_PORTFOLIO &&
+              (next.mode === 'ai-generated' || next.result?.mode === 'ai-generated')
+              ? 'Complete draft restored in simulation mode. Imported AI output was cleared; supplied evidence is preserved. No provider call was made.'
+              : 'Complete draft restored. Imported results remain untrusted; no provider call was made.',
           );
         }}
         onDelete={reset}
@@ -419,9 +429,10 @@ export default function AIWorkspace({ active }: { active: boolean }) {
             the saved draft.
           </li>
           <li>
-            Exports include your supplied text. Review them before sharing. Live requests require a
-            configured, explicitly approved server; simulation remains free. No paid service is
-            activated by this release.
+            Exports include your supplied text. Review them before sharing.{' '}
+            {PUBLIC_PORTFOLIO
+              ? 'Live AI is unavailable in this public demo; processing is local simulation only.'
+              : 'Live requests require a configured, explicitly approved server; simulation remains free. No paid service is activated by this release.'}
           </li>
         </ul>
       </details>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { fetchBackendStatus } from '../../lib/ai/live';
+import { PUBLIC_PORTFOLIO } from '../../lib/deployment';
+import { fetchBackendStatus } from '@marketlens/analysis-client';
 import type { BackendStatus } from '../../lib/ai/live-contract';
 export default function AnalysisMode({
   mode,
@@ -32,6 +33,25 @@ export default function AnalysisMode({
       setChecking(false);
     }
   }
+  if (PUBLIC_PORTFOLIO)
+    return (
+      <section className="analysis-mode panel" aria-labelledby="analysis-mode-title">
+        <h2 id="analysis-mode-title">Free portfolio simulation</h2>
+        <label>
+          Current analysis mode
+          <select value="simulated" onChange={() => undefined} disabled={disabled}>
+            <option value="simulated">Simulated analysis — free, offline</option>
+            <option value="ai-generated" disabled>
+              Live AI — unavailable in this public demo
+            </option>
+          </select>
+        </label>
+        <p>
+          This public demonstration runs fixed local rules. Live AI is disabled, no backend is
+          deployed, and no API key or account is needed. Genuine AI analysis has not been validated.
+        </p>
+      </section>
+    );
   return (
     <section className="analysis-mode panel" aria-labelledby="analysis-mode-title">
       <h2 id="analysis-mode-title">Choose analysis mode</h2>

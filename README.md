@@ -2,178 +2,141 @@
 
 **From competitive intelligence to actionable GTM strategy.**
 
-A static portfolio workspace for B2B Product Marketing Managers, Competitive Intelligence Analysts, GTM Strategy teams and Sales Enablement professionals.
+An evidence-led competitive intelligence workspace for B2B SaaS Product Marketing Managers, Competitive Intelligence Analysts, GTM Strategy teams and Sales Enablement professionals.
 
-**Phase 4B adds a genuine OpenAI adapter and local server, server-enforced usage controls, and local draft saving. Live AI remains disabled pending explicit billing approval.** Simulation and both curated projects still need no key, account or paid service. No billable API call, scraping, deployment or merge into `main` was performed.
+Competitive research is useful when it changes a decision: what to position, which buyer problem to validate, how to prepare sales and what to test next. MarketLens connects competitor observations to positioning hypotheses, battlecards and proposed GTM experiments, while keeping source limits and unknowns visible.
 
-- [Phase 4B completion report](docs/PHASE-4B-COMPLETION.md)
-- [Real AI architecture](docs/LIVE-AI-ARCHITECTURE.md)
-- [Model choice, official pricing and cost examples](docs/MODEL-PRICING-ASSESSMENT.md)
-- [Beginner API configuration guide](docs/API-CONFIGURATION.md)
-- [Implemented cost controls and their limits](docs/LIVE-AI-COST-CONTROLS.md)
-- [Security and privacy limitations](docs/PHASE-4B-SECURITY.md)
+[Portfolio case study](docs/PORTFOLIO-CASE-STUDY.md) · [Repository](https://github.com/ishitasingh-art/competitive-intelligence-engine) · [Deployment guide](docs/DEPLOYMENT.md)
 
-## Phase 4C — offline provider evaluation
+## Try the Live Demo
 
-Phase 4C adds three labelled synthetic scenarios (complete, limited and contradictory evidence), deterministic checks, a seven-dimension human rubric and per-output worksheets. **No paid API call, activation or spending-limit change is included.**
+**[Open the GitHub Pages demo](https://ishitasingh-art.github.io/competitive-intelligence-engine/)**
 
-- [Evaluation guide and fixtures](evaluation/README.md)
-- [Human scoring rubric](docs/EVALUATION-RUBRIC.md) and [review worksheet](docs/EVALUATION-WORKSHEET.md)
-- [Future approved live-test checklist](docs/APPROVED-LIVE-TEST-CHECKLIST.md)
-- [Phase 4C completion report](docs/PHASE-4C-COMPLETION.md)
+Deployment is pending Pages enablement and successful workflow/live-site verification. The link above is the intended project URL; see the [actual Phase 5 status](docs/PHASE-5-COMPLETION.md). No deployment success is claimed yet.
 
-```sh
-npm run eval:validate
-npm run eval:prepare
-npm run eval:mock
-```
+The public build needs **no account, API key or backend**. It offers the synthetic demo, public-source commerce case study and free local evidence simulation. **Live AI is unavailable in the public demo; genuine AI analysis has not been validated.**
 
-`eval:mock` intentionally exits 1 for Scenario C's known simulator conflict-detection gap. A/B structural passes are not quality scores; all generated reports require human review. Files go to ignored `work/evaluation/`. The framework never loads a key or calls the provider.
+Suggested tour:
 
-## Curated projects and local research workspace
+1. Explore **Market Overview**, then **Competitor Benchmarking**.
+2. Select **B2B commerce · Public-source case study** to inspect vendor evidence, messaging, battlecards and GTM hypotheses.
+3. Open source references and compare the interpretation with the actual excerpt and its limitations.
+4. Select **AI Research Workspace**, create a project, add public or labelled synthetic evidence, run simulation and export a report.
 
-Use the project selector at the top of the application:
+Direct module links use hashes, for example [Sales Battlecards](https://ishitasingh-art.github.io/competitive-intelligence-engine/#/battlecards). On refresh the curated selector resets to the synthetic project; select the researched project again when needed. Local drafts restore in the same browser when storage is available.
 
-| Project                                   | Contents                                                                                                                                                | Trust boundary                                                                                     |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Commerce platform landscape               | Fictional Northstar baseline, Cartwise, Meridian and Openlane; 15 invented source records                                                               | All companies, prices, dates, excerpts and strategy are synthetic                                  |
-| B2B commerce · Public-source case study   | Salesforce Commerce Cloud baseline; Shopify Plus, Adobe Commerce and BigCommerce; 16 evidence records from 10 official pages, retrieved 9 December 2026 | Vendor-described capabilities and source observations; no independent testing or human fact review |
-| AI Research Workspace · Evidence analysis | User-created project and public or labelled synthetic excerpts                                                                                          | Untrusted input; simulation or explicitly configured AI; no automatic verification                 |
-| New workspace · empty                     | Intentional empty state                                                                                                                                 | Curated workspace editing is not implemented; use AI Research Workspace for local creation         |
+## Six PMM intelligence modules
 
-This is independent portfolio research, not vendor-authored or endorsed competitive intelligence. The researched project has **40 benchmark fields: 34 supported, six unknown, no established conflicts**. Its 85% completeness is not an accuracy score. The synthetic project retains its separate intentional conflict.
+| Module                   | Decision it supports                                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Market Overview          | Interpret the landscape, research coverage, competitive threats and possible differentiation                            |
+| Competitor Benchmarking  | Compare features, pricing/packaging, ICP, integrations, AI capabilities and customer proof, with sources and unknowns   |
+| Positioning & Messaging  | Compare value propositions, audiences and editorial themes; inspect an illustrative positioning map and its methodology |
+| Opportunity Intelligence | Frame evidence-linked hypotheses, assumptions and validation work without claiming proven demand                        |
+| Sales Battlecards        | Prepare conditional win/loss discussions, objections, discovery questions and supporting evidence                       |
+| GTM Recommendations      | Prioritize proposed messaging, content, enablement and research experiments with learning metrics                       |
 
-## AI Research Workspace — beginner walkthrough
+The evidence viewer exposes supporting excerpts, exact public URLs for researched records, dates and trust labels. Curated Markdown exports include all six modules and their source register. The separate AI Research Workspace supports project creation, manual/JSON evidence input, seven structured simulation categories, source inspection, local saving and Markdown/JSON/complete-draft exports.
 
-1. Select **AI Research Workspace · Evidence analysis** in the project selector or sidebar.
-2. Enter a product, its HTTPS website/description, up to three competitors, the target customer and research objective. Website addresses are references only; they are never fetched or treated as collected evidence.
-3. Add source titles, exact URLs, excerpts, observation dates, source types and untrusted verification labels, or import the documented JSON format.
-4. Inspect source records, then choose **Run simulated analysis**. No model or API runs. With no evidence, outputs remain unknown.
-5. Explore seven structured categories, inspect evidence references, and export Markdown or JSON with the correct simulation/AI labels.
-6. Optional: choose AI-powered mode and check backend availability/usage. Live calls require a configured, explicitly approved server, evidence and acknowledgement of off-device processing. This release leaves live mode disabled.
+## Three ways to explore
 
-One current created project is automatically saved in this browser and restored on refresh. Use **Local draft saving and complete backup** to export/import a complete draft or delete it. Browser storage is not encrypted private storage: use public or labelled synthetic material, never credentials or confidential information. Adding/removing evidence or changing mode clears stale output. Complete draft JSON, evidence JSON and report JSON are different formats. Imports replace the current draft; export first. Storage failures are clearly marked session-only.
+| Workspace                               | What it contains                                                                                                                           | Trust boundary                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Commerce platform landscape             | Fictional Northstar baseline, Cartwise, Meridian and Openlane; 15 invented source records                                                  | Companies, pricing, excerpts, dates and strategy are synthetic                                    |
+| B2B commerce · Public-source case study | Salesforce Commerce Cloud with Shopify Plus, Adobe Commerce and BigCommerce; 16 records from ten official pages, retrieved 9 December 2026 | Vendor-described capabilities and source observations; not independently tested or human-verified |
+| AI Research Workspace                   | Your supplied public/labelled synthetic evidence and deterministic simulated output                                                        | URLs are references only; no website collection, real AI execution or factual verification        |
 
-The mock uses exact supplied excerpts and limited review/hypothesis templates. It is **not** a semantic feature extractor, contradiction detector or validated strategy generator. It does not recycle the commerce dataset. Source-backed fact promotion and automatic human verification are blocked for untrusted-input results.
+One current created draft is saved in **unencrypted browser localStorage**. Do not enter credentials or confidential/personal information. Complete draft JSON supports backup, restoration and deletion; import replaces the current draft. Evidence changes clear stale output. Storage failures are marked session-only. The public build opens imported/restored AI-mode drafts in simulation and clears model-generated output while preserving supplied evidence.
 
-- [AI architecture](docs/AI-ARCHITECTURE.md)
-- [Evidence input guide and JSON format](docs/EVIDENCE-INPUT-GUIDE.md)
-- [Mock provider behavior and limits](docs/MOCK-PROVIDER.md)
-- [Future security and cost-control plan — no paid integration activated](docs/AI-SECURITY-COST-PLAN.md)
-- [Phase 4A completion report](docs/PHASE-4A-COMPLETION.md)
+## Research methodology and strategy
 
-## Six curated intelligence modules
+The commerce case is a finite snapshot of selected official vendor material. Records preserve URLs, observation/publication dates, excerpts, supported claims and limitations. **34 of 40 comparison fields have support; 85% coverage is not 85% accuracy.** The six unknowns are retained, and no genuine conflict is invented for that case.
 
-- **Market Overview:** executive interpretation, competitor cards, research coverage, threats and opportunity hypotheses.
-- **Competitor Benchmarking:** features, pricing/packaging, ICP, integration, customer proof and AI comparison; category and evidence-gap filters.
-- **Positioning & Messaging:** vendor headlines or invented demo headlines, audience descriptions, editorial themes and an illustrative positioning map with a researched methodology.
-- **Opportunity Intelligence:** three hypotheses with evidence caveats, assumptions and validation plans. These are not validated demand.
-- **Sales Battlecards:** one per competitor, acknowledging strengths, fit limitations, conditional differentiation, objections, discovery and evidence.
-- **GTM Recommendations:** four prioritized actions per project, with rationale, proposed experiments and metrics. Researched actions include target audiences.
+Vendor assertions and testimonials are not independent proof. Missing information does not establish a competitor weakness. Pricing terms/currencies are not normalized into an invented total-cost ranking. Positioning, market opportunities and GTM actions are interpretations or hypotheses; metrics are proposed learning targets, not campaign results.
 
-The evidence viewer supports source-specific inspection, search, exact public links for real sources, dates, supporting excerpts, verification labels and limitations. Mock `.example` demo URLs remain non-clickable identifiers. Markdown export includes the selected project’s six modules and source register; projects cannot leak into each other’s report. Native dialogs, responsive navigation, visible focus and explicit loading/empty/error states support the shared interface.
+- [Recruiter-facing portfolio story](docs/PORTFOLIO-CASE-STUDY.md)
+- [Detailed commerce case study](docs/COMMERCE-CASE-STUDY.md)
+- [Research methodology](docs/COMMERCE-RESEARCH-METHODOLOGY.md) and [source register](docs/COMMERCE-SOURCE-REGISTER.md)
+- [Positioning methodology](docs/COMMERCE-POSITIONING-METHODOLOGY.md), [GTM rationale](docs/COMMERCE-GTM-RATIONALE.md) and [full report](docs/COMMERCE-RESEARCH-REPORT.md)
+
+## Screenshots
+
+Screens show the portfolio research/simulation experience; no screen represents validated live AI.
+
+![Public-source commerce overview](docs/screenshots/phase3-overview-desktop.png)
+
+![Competitive benchmarking](docs/screenshots/phase3-benchmarking-desktop.png)
+
+![Evidence-driven simulation workspace](docs/screenshots/phase5-simulation-desktop.png)
+
+[More screenshots and verification](docs/PHASE-5-COMPLETION.md).
 
 ## Run locally — beginner instructions
 
-Install **Node.js 24 LTS, version 24.12+**, from [nodejs.org](https://nodejs.org/). npm is included. Open Terminal or PowerShell, then run:
+Install Git and **Node.js 24 LTS, version 24.12+**, from [nodejs.org](https://nodejs.org/). npm is included.
 
 ```sh
 git clone https://github.com/ishitasingh-art/competitive-intelligence-engine.git
 cd competitive-intelligence-engine
-git switch phase-4c-ai-evaluation
+git switch phase-5-portfolio-launch
 npm ci
 npm run dev
 ```
 
-Open **http://localhost:3000/#/ai-workspace**. For the optional disabled API, open another terminal in this folder and run `npm run server`; no credential or ledger is needed for disabled status. See the [configuration guide](docs/API-CONFIGURATION.md) before any later approved activation. Keep the terminal open while using the application. Stop with **Ctrl+C**. If you already cloned the repository, run `git fetch origin`, switch to `phase-4c-ai-evaluation`, then run `npm ci` and `npm run dev`.
+Open **http://localhost:3000/**. Keep the terminal open; stop with Ctrl+C. For an existing clone, run `git fetch origin` and switch branches before `npm ci`. If the npm cache is unwritable, use `npm ci --cache ./work/npm-cache`.
 
-If port 3000 is occupied, use `npm run dev -- --port 3001` and open the printed address. In a restricted environment with an unwritable npm cache, use `npm ci --cache ./work/npm-cache`.
-
-For a production-build preview, stop the development server and run:
+To build and preview the exact static portfolio under its project path:
 
 ```sh
-npm run build
-npm run preview
+npm run build:pages
+npm run preview:pages
 ```
 
-The static website is generated in `dist/`. Preview serves that build locally; it is not a production hosting server. Static free-tier hosting is compatible, subject to provider terms. Nothing deploys automatically.
+Open **http://localhost:3001/competitive-intelligence-engine/**. Publishing requires GitHub Pages settings and a successful deployment workflow; [beginner setup steps](docs/DEPLOYMENT.md) are provided. Do not deploy the repository root or an ordinary local build.
 
-## Read the case study
+## Architecture and safety
 
-- [Recruiter-friendly commerce case study](docs/COMMERCE-CASE-STUDY.md)
-- [Research methodology and limitations](docs/COMMERCE-RESEARCH-METHODOLOGY.md)
-- [Evidence/source register](docs/COMMERCE-SOURCE-REGISTER.md)
-- [Positioning methodology](docs/COMMERCE-POSITIONING-METHODOLOGY.md)
-- [GTM rationale](docs/COMMERCE-GTM-RATIONALE.md)
-- [Full researched Markdown report](docs/COMMERCE-RESEARCH-REPORT.md)
-- [Phase 3 completion report](docs/PHASE-3-COMPLETION.md)
-- [Phase 2 historical completion report](docs/PHASE-2-COMPLETION.md)
-
-Run `npm run docs:research` to regenerate the register and full report from the validated local records. That script renders local data only; it does not fetch sources or perform research. Add evidence only after actual source review, then run the validator and tests. See [AGENTS.md](AGENTS.md).
-
-## Technology and data architecture
-
-React, TypeScript and Vite produce a static client application; an optional local Node server supplies the AI boundary and a built-in SQLite usage ledger. Plain CSS and shared React components provide the interface; Lucide supplies local SVG icons. Zod validates records at load time. Vitest, Playwright and axe-core cover integrity, interaction and configured accessibility checks. No external fonts or trackers are loaded.
+React, TypeScript and Vite deliver a static app with plain CSS, local Lucide SVGs, Zod schemas and hash routes. No trackers or remote fonts are loaded. Shared validators preserve source ownership, exact quotes, uncertainty and origin/trust boundaries. Unit tests use Vitest; desktop/mobile browser tests use Playwright and axe-core.
 
 ```text
-src/App.tsx                 Project selection, shell, routes and export
-src/components/             Shared UI, evidence and methodology dialogs
-src/modules/                Six curated views and the new AIWorkspace workflow
-src/components/ai/          Guided project, evidence and simulation interfaces
-src/lib/ai/                 Shared schemas, mock, backend client, local draft validation and exports
-server/                     OpenAI transport, API, durable budget ledger and disabled configuration
-src/data/demo.ts            Original synthetic dataset
-src/data/commerce.ts        Curated public-source case study
-src/lib/models.ts           Origin-discriminated schemas and integrity checks
-src/lib/analysis.ts         Completeness, source search and selected-project report
-src/lib/project-context.ts  Synthetic/researched presentation context
-scripts/generate-case-study-docs.mjs  Local documentation rendering only
+src/App.tsx                Shell, project selection, hash navigation and curated exports
+src/modules/               Six PMM views and local evidence workflow
+src/components/            Shared design system, sources, drafts and result interfaces
+src/data/                  Separate synthetic and public-source curated datasets
+src/lib/                   Schemas, provenance checks, simulation, drafts and exports
+config/deployment.ts       Exact GitHub Pages base-path policy
+server/                    Optional local-only, disabled genuine AI adapter and usage ledger
+evaluation/               Offline scenarios, integrity checks and human review artifacts
+.github/workflows/pages.yml  Verify and publish dist/ only
 ```
 
-Synthetic and researched projects are distinguished by a literal `synthetic` discriminator, with additional requirements for real evidence. Validation checks project/source/claim origin, company ownership, reference integrity, review metadata, HTTPS source form, dates, matching comparison dimensions and battlecard coverage. It does not replace actual human fact checking. Human-verified claims require explicit human review metadata and human-reviewed evidence; none currently exist.
+Pages mode **replaces the live client with a no-network stub** and disables AI selection; no backend, credentials, usage ledger, source maps or scratch files are published. Artifact allowlist/marker checks and built-site acceptance tests run before upload. The optional Node/OpenAI backend remains source-only for transparency and separately approved local evaluation, with server-side keys and durable cost controls. No paid activation or validated real-model quality is claimed. See [deployment](docs/DEPLOYMENT.md), [AI architecture](docs/LIVE-AI-ARCHITECTURE.md), [security limits](docs/PHASE-4B-SECURITY.md) and [cost controls](docs/LIVE-AI-COST-CONTROLS.md).
 
-Hash routes work on static hosts without rewrites. Curated selection/filters remain in memory. The AI workspace auto-saves one current draft locally; switching to curated workspaces does not clear it. The optional local backend persists only usage accounting, not raw evidence. All enabled backend processes must share one durable ledger; public multi-user hosting is not implemented. Vite production preview/static hosting offers simulation and saved drafts; its development-only API proxy is not a production backend.
-
-## Verification
+## Verification and AI evaluation
 
 ```sh
 npm run check
 npm run format:check
-```
-
-`check` runs linting, TypeScript, unit tests and the production build. Individual commands: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
-
-For desktop/mobile browser and automated accessibility tests:
-
-```sh
 npx playwright install chromium
 npm run test:e2e
+npm run build:pages
+npm run test:pages -- --workers=2
 ```
 
-A minimal Linux system may need the OS libraries reported by Playwright. An existing compatible browser can instead be used:
+Run builds sequentially: ordinary `check` writes `dist/`; rebuild with `build:pages` before public tests/deployment. On Linux an installed browser can be used with `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium`. Automated accessibility scans are not a full manual audit.
 
-```sh
-PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium npm run test:e2e -- --workers=2
-```
+The [offline evaluation framework](evaluation/README.md) includes complete, limited and contradictory synthetic scenarios, deterministic integrity checks, a [1–5 rubric](docs/EVALUATION-RUBRIC.md), [human worksheet](docs/EVALUATION-WORKSHEET.md) and [future approved live-test checklist](docs/APPROVED-LIVE-TEST-CHECKLIST.md). Valid citations do not prove reasoning quality. `npm run eval:mock` intentionally exits 1 because the existing simulator misses both Scenario C conflicts; no human quality scores or real-model results are fabricated.
 
-On Windows PowerShell, set `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to your installed browser path first, or use Playwright’s managed browser command above. Stop a production preview on port 3000 before running browser tests: the test suite starts a development server and tests local module loading/error recovery.
+## Current limitations
 
-Tests preserve the synthetic workflows and add researched source validation, origin separation, switching, evidence metadata/links, unknown and conflict handling, selected-project exports, and accessibility checks. Automated accessibility scans are not a full manual audit. No external vendor pages are fetched by tests; public link destinations are checked as attributes.
+Research is a snapshot, not monitoring. Simulation uses fixed rules, not semantic AI. No real provider pilot, interviews, campaign outcomes or verified competitive advantage are claimed. One unencrypted browser draft is supported; no project library, collaboration, encrypted storage, automatic collection, CSV export or dedicated PDF generator. The local backend is not an authenticated public service and is not deployed. Static hosting can be free within GitHub terms/limits; no plan or domain has been purchased.
 
-## Research boundaries
-
-Official materials were reviewed as a finite public-source snapshot. Capabilities and testimonials remain vendor claims. No employee-count segmentation, market share, comparative ROI, implementation speed advantage or undisclosed price is invented. Shopify served an INR price; terms require confirmation. Adobe packages are distinguished, and its unresolved customer fragment is not filled with a fabricated outcome. Salesforce purchase-approval detail and all implementation costs remain unknown in this source set.
-
-Strategic themes, map placement, opportunities and recommendations are interpretations. Metrics are proposed learning targets, not achieved campaign results. No current record is human-verified; a coding assistant reading a passage is not human review.
-
-Manual/local JSON evidence ingestion and locally saved project creation are available in AI Research Workspace. Automatic collection, activated live AI, public API authentication, editable curated datasets, multi-project storage/history, scheduled monitoring, CSV export and a dedicated PDF generator are not implemented. A disabled genuine provider adapter, local backend, single browser draft and complete draft restore are implemented. Browser print styles apply to the current module. Secrets must never be committed or placed in `VITE_` variables, which are public browser code.
-
-The complete original demo/researched-project regression suite remains in place. Phase 4B extends project/input/provider/export checks with mocked OpenAI responses, safe failures, token/cost/rate/concurrency/kill controls, local draft restoration and desktop/mobile accessibility checks. No npm dependencies or paid services were added. API account access, real model quality and billed behavior require a separately approved live smoke test.
+Completion history: [Phase 5](docs/PHASE-5-COMPLETION.md), [4C evaluation](docs/PHASE-4C-COMPLETION.md), [4B adapter](docs/PHASE-4B-COMPLETION.md), [4A mock workflow](docs/PHASE-4A-COMPLETION.md), [3 researched study](docs/PHASE-3-COMPLETION.md), [2 foundation](docs/PHASE-2-COMPLETION.md).
 
 ## Original toolkit and MIT attribution
 
-MarketLens AI builds on the research methodology and templates of [bonus414/ai-competitor-toolkit](https://github.com/bonus414/ai-competitor-toolkit), originally designed around Claude Code and Playwright MCP.
+MarketLens AI builds on the methodology and templates of [bonus414/ai-competitor-toolkit](https://github.com/bonus414/ai-competitor-toolkit), originally designed around Claude Code and Playwright MCP.
 
-**MIT License — Copyright (c) 2025 bonus414.** The original [LICENSE](LICENSE), templates, setup guide, examples and four research scripts are preserved. The [original README](docs/UPSTREAM-README.md) is retained exactly. The application and exported reports visibly credit upstream.
+**MIT License — Copyright (c) 2025 bonus414.** The original [LICENSE](LICENSE), templates, setup guide, examples and four research scripts are preserved. The [upstream README](docs/UPSTREAM-README.md) remains unchanged. The new PMM product experience, data/trust architecture, researched case, simulation, optional disabled adapter, evaluation framework and Pages configuration are project additions. Attribution appears in the app and exported reports.
 
-Legacy instructions describe the original toolkit, not this application. Legacy scripts may contact websites and create files; they are not invoked by the app or its checks. A nested `scripts/package.json` retains their CommonJS behavior, while the new documentation-rendering script is an ES module. Neither Claude Code nor Playwright MCP is required to explore MarketLens AI.
+Legacy scripts may contact websites and create files; they are not used by the app, checks or deployment. Neither Claude Code nor Playwright MCP is required to explore MarketLens AI.

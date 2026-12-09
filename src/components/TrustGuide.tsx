@@ -1,3 +1,4 @@
+import { PUBLIC_PORTFOLIO } from '../lib/deployment';
 import { useContext, useEffect, useRef } from 'react';
 import { ShieldCheck, X } from 'lucide-react';
 import { trustKinds, trustLabels } from '../lib/models';
@@ -59,7 +60,9 @@ export default function TrustGuide({
         </Badge>
         <p>
           {simulation
-            ? 'Free simulation applies fixed local rules. AI mode requires a configured, explicitly approved server and sends supplied evidence to OpenAI. Neither mode collects websites or verifies facts. Model interpretations remain hypotheses; user input is never automatically human-verified. Browser draft storage is not encrypted private storage.'
+            ? PUBLIC_PORTFOLIO
+              ? 'This public demo uses free fixed local rules. Live AI is unavailable and no backend is deployed. No sources are collected or facts verified. Supplied input is never automatically human-verified. Browser draft storage is not encrypted private storage.'
+              : 'Free simulation applies fixed local rules. AI mode requires a configured, explicitly approved server and sends supplied evidence to OpenAI. Neither mode collects websites or verifies facts. Model interpretations remain hypotheses; user input is never automatically human-verified. Browser draft storage is not encrypted private storage.'
             : synthetic
               ? 'The companies, pricing, excerpts, dates, and analysis are invented. Synthetic origin always takes precedence in this demo.'
               : 'This independent case study uses selected public vendor sources. Source-reviewed means the coding assistant reviewed the text; no human has verified these records. Vendor statements are not independently tested facts. Strategy is interpretation, not established market demand.'}
