@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ArrowDown, FlaskConical, Lightbulb } from 'lucide-react';
-import type { DemoProject } from '../lib/models';
+import type { Project } from '../lib/models';
 import { Badge, Panel, Sources } from '../components/ui';
 
 export default function Opportunities({
   project,
   onEvidence,
 }: {
-  project: DemoProject;
+  project: Project;
   onEvidence: (ids: string[]) => void;
 }) {
   const [filter, setFilter] = useState('All hypotheses');
@@ -21,8 +21,12 @@ export default function Opportunities({
         <div>
           <strong>Signals to investigate. Demand to validate.</strong>
           <p>
-            These are synthetic strategic hypotheses. Confidence describes the demo evidence, not
-            market attractiveness or proven buyer demand.
+            These are{' '}
+            {project.synthetic
+              ? 'synthetic strategic hypotheses'
+              : 'strategic interpretations of public-source research'}
+            . Confidence describes the {project.synthetic ? 'demo ' : ''}evidence, not market
+            attractiveness or proven buyer demand.
           </p>
         </div>
       </div>

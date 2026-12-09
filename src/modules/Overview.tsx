@@ -8,7 +8,7 @@ import {
   Target,
   TriangleAlert,
 } from 'lucide-react';
-import type { DemoProject } from '../lib/models';
+import type { Project } from '../lib/models';
 import { completeness, formatDate } from '../lib/analysis';
 import {
   Badge,
@@ -25,7 +25,7 @@ export default function Overview({
   onEvidence,
   navigate,
 }: {
-  project: DemoProject;
+  project: Project;
   onEvidence: (ids: string[]) => void;
   navigate: (route: string) => void;
 }) {
@@ -35,14 +35,16 @@ export default function Overview({
     {
       label: 'Competitors in focus',
       value: competitors.length,
-      note: 'Plus Northstar, our product baseline',
+      note: `Plus ${project.competitors.find((c) => c.role === 'baseline')!.name}, our baseline`,
       icon: Layers3,
       tone: 'purple',
     },
     {
-      label: 'Demo evidence records',
+      label: project.synthetic ? 'Demo evidence records' : 'Public-source records',
       value: project.evidence.length,
-      note: 'Invented excerpts, fully traceable',
+      note: project.synthetic
+        ? 'Invented excerpts, fully traceable'
+        : 'Vendor materials · Not human-verified',
       icon: FileCheck2,
       tone: 'teal',
     },
@@ -84,10 +86,15 @@ export default function Overview({
         <div className="executive-copy">
           <div className="inline-heading">
             <h2>The landscape, at a glance</h2>
-            <Badge tone="purple">Synthetic interpretation</Badge>
+            <Badge tone="purple">
+              {project.synthetic ? 'Synthetic interpretation' : 'Strategic interpretation'}
+            </Badge>
           </div>
           <p>{project.summary}</p>
-          <Sources ids={['NS-01', 'CW-01', 'MD-01', 'OL-01']} onOpen={onEvidence} />
+          <Sources
+            ids={project.summaryEvidenceIds || ['NS-01', 'CW-01', 'MD-01', 'OL-01']}
+            onOpen={onEvidence}
+          />
         </div>
       </Panel>
       <SectionTitle
@@ -95,7 +102,9 @@ export default function Overview({
         title="Three approaches. One clearer perspective."
         action={<TextLink onClick={() => navigate('benchmarking')}>Compare platforms</TextLink>}
       >
-        A fictional commerce landscape, viewed through a product marketing lens.
+        {project.synthetic
+          ? 'A fictional commerce landscape, viewed through a product marketing lens.'
+          : 'Public vendor positioning and documented workflows; no independent product ranking.'}
       </SectionTitle>
       <div className="competitor-grid">
         {competitors.map((c) => {
@@ -114,7 +123,11 @@ export default function Overview({
                   <p>{c.claims.find((claim) => claim.label === 'Primary ICP')?.value}</p>
                 </div>
                 <div>
-                  <span>ILLUSTRATIVE ENTRY PRICE</span>
+                  <span>
+                    {project.synthetic
+                      ? 'ILLUSTRATIVE ENTRY PRICE'
+                      : 'PUBLIC COMMERCIAL INFORMATION'}
+                  </span>
                   <p>{c.claims.find((claim) => claim.label === 'Starting price')?.value}</p>
                 </div>
               </div>
@@ -122,7 +135,10 @@ export default function Overview({
                 <span>Evidence coverage</span>
                 <strong>{progress.percent}%</strong>
               </div>
-              <Progress value={progress.percent} label={`${c.name} demo evidence coverage`} />
+              <Progress
+                value={progress.percent}
+                label={`${c.name} ${project.synthetic ? 'demo ' : ''}evidence coverage`}
+              />
               <div className="card-footer">
                 <Sources ids={c.evidenceIds} onOpen={onEvidence} />
                 <button
@@ -147,28 +163,44 @@ export default function Overview({
               </span>
             }
           />
-          <div className="insight-item">
-            <span className="insight-dot dot-amber" />
-            <div>
-              <h3>Enterprise depth is a real evaluation question</h3>
-              <p>
-                Meridian’s demo includes quote approvals. Northstar’s support is unknown—confirm fit
-                before promising parity.
-              </p>
-              <Sources ids={['MD-01', 'NS-01']} onOpen={onEvidence} />
-            </div>
-          </div>
-          <div className="insight-item">
-            <span className="insight-dot dot-rose" />
-            <div>
-              <h3>Headline prices hide different cost structures</h3>
-              <p>
-                Annual billing, apps, usage, and implementation make entry prices unsuitable as a
-                total-cost ranking.
-              </p>
-              <Sources ids={['NS-02', 'CW-02', 'MD-02', 'OL-02']} onOpen={onEvidence} />
-            </div>
-          </div>
+          {project.synthetic ? (
+            <>
+              {' '}
+              <div className="insight-item">
+                <span className="insight-dot dot-amber" />
+                <div>
+                  <h3>Enterprise depth is a real evaluation question</h3>
+                  <p>
+                    Meridian’s demo includes quote approvals. Northstar’s support is unknown—confirm
+                    fit before promising parity.
+                  </p>
+                  <Sources ids={['MD-01', 'NS-01']} onOpen={onEvidence} />
+                </div>
+              </div>
+              <div className="insight-item">
+                <span className="insight-dot dot-rose" />
+                <div>
+                  <h3>Headline prices hide different cost structures</h3>
+                  <p>
+                    Annual billing, apps, usage, and implementation make entry prices unsuitable as
+                    a total-cost ranking.
+                  </p>
+                  <Sources ids={['NS-02', 'CW-02', 'MD-02', 'OL-02']} onOpen={onEvidence} />
+                </div>
+              </div>
+            </>
+          ) : (
+            project.overviewInsights?.map((insight) => (
+              <div className="insight-item" key={insight.title}>
+                <span className="insight-dot dot-amber" />
+                <div>
+                  <h3>{insight.title}</h3>
+                  <p>{insight.body}</p>
+                  <Sources ids={insight.evidenceIds} onOpen={onEvidence} />
+                </div>
+              </div>
+            ))
+          )}
         </Panel>
         <Panel>
           <SectionTitle
@@ -181,10 +213,15 @@ export default function Overview({
           />
           <div className="opportunity-highlight">
             <Badge tone="purple">Positioning hypothesis</Badge>
-            <h3>Own the practical middle ground.</h3>
+            <h3>
+              {project.synthetic
+                ? 'Own the practical middle ground.'
+                : project.opportunities[0].title}
+            </h3>
             <p>
-              Test whether growing distributors value flexible B2B commerce without a fully custom
-              build.
+              {project.synthetic
+                ? 'Test whether growing distributors value flexible B2B commerce without a fully custom build.'
+                : project.opportunities[0].description}
             </p>
             <div className="mini-note">
               <Lightbulb size={15} /> Buyer interviews needed to establish demand.
@@ -195,6 +232,16 @@ export default function Overview({
           </div>
         </Panel>
       </div>
+      {!project.synthetic && (
+        <Panel>
+          <SectionTitle title="Research boundaries" />
+          <ul className="content-list">
+            {project.researchLimitations?.map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
+        </Panel>
+      )}
       <Panel className="research-strip">
         <div>
           <FileCheck2 size={20} />
@@ -202,7 +249,8 @@ export default function Overview({
             <h3>A useful picture. With visible gaps.</h3>
             <p>
               {coverage.unknown} unknown fields · {coverage.conflicting} conflicting field ·
-              Fictional snapshot {formatDate(project.snapshotDate)}
+              {project.synthetic ? 'Fictional snapshot' : 'Retrieved'}{' '}
+              {formatDate(project.snapshotDate)}
             </p>
           </div>
         </div>

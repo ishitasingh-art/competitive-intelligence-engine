@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ArrowUpRight, FlaskConical, Target } from 'lucide-react';
-import type { DemoProject } from '../lib/models';
+import type { Project } from '../lib/models';
 import { Badge, Panel, Sources } from '../components/ui';
 
 export default function Recommendations({
   project,
   onEvidence,
 }: {
-  project: DemoProject;
+  project: Project;
   onEvidence: (ids: string[]) => void;
 }) {
   const [category, setCategory] = useState('All actions');
@@ -23,11 +23,16 @@ export default function Recommendations({
         <div>
           <h2>Turn the landscape into your next move.</h2>
           <p>
-            Prioritized experiments for the demo baseline. Every action includes its rationale,
-            supporting evidence, and a proposed way to measure learning.
+            Prioritized experiments for{' '}
+            {project.synthetic ? 'the demo baseline' : 'Salesforce Commerce Cloud'}. Every action
+            includes its rationale, supporting evidence, and a proposed way to measure learning.
           </p>
         </div>
-        <Badge tone="purple">Synthetic recommendations</Badge>
+        <Badge tone="purple">
+          {project.synthetic
+            ? 'Synthetic recommendations'
+            : 'Strategic recommendations · For validation'}
+        </Badge>
       </div>
       <div className="toolbar">
         <div className="segmented wrapping" aria-label="Recommendation category">
@@ -53,6 +58,11 @@ export default function Recommendations({
             </div>
             <h2>{r.title}</h2>
             <p className="recommendation-rationale">{r.rationale}</p>
+            {r.targetAudience && (
+              <p className="footnote">
+                <strong>Target audience:</strong> {r.targetAudience}
+              </p>
+            )}
             <div className="action-detail">
               <span className="eyebrow">RECOMMENDED ACTION</span>
               <p>{r.action}</p>

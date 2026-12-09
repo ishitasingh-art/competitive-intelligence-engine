@@ -1,55 +1,35 @@
-# Phase 2 architecture and trust model
+# MarketLens architecture — Phases 2 and 3
 
-## Static by design
+React + TypeScript + Vite render a static portfolio workspace. No server-side application, database, worker, authentication, API secret, external AI integration, tracking or live collection exists. Vite’s server is a local development/preview tool; eventual hosting serves `dist/` static files.
 
-The browser loads a React application and a local synthetic dataset. There is no server-side application, database, background process, authentication, tracking, or API connection. Vite's development server is only a development tool. A production build emits static assets in `dist/`.
+## Project boundaries
 
-All source records are local. React escapes strings before display. No competitor content is inserted as raw HTML. No `.example` mock source is navigated to or fetched. There are no stored browser credentials or local-storage requirements.
+`Project` is an origin-discriminated union of `DemoProject` (`synthetic: true`) and `ResearchedProject` (`synthetic: false`). Shared company, claim, battlecard, opportunity and recommendation concepts drive both. A baseline product is a company-shaped record with `role: baseline`.
 
-Hash routes isolate navigation from the hosting server. Changing a module preserves a shareable route; a refresh reloads the same module. Individual filters, project selection and battlecard tabs reset on refresh (except a competitor explicitly passed in the battlecard hash query).
+The original demo fixture remains unchanged. The new commerce fixture contains curated source excerpts and dated claims. Shared schemas enforce consistent comparison dimensions, unique records, baseline and battlecard coverage, source ownership and reference integrity. Synthetic flags must match throughout each project. Research needs additional metadata, HTTPS public-source form, company attribution, claim support, limitations, source type and explicit verification state. No source is labelled human-verified by default; human verification requires review metadata and corresponding reviewed evidence. The validator cannot prove the truthfulness of supplied review metadata.
 
-## Data model
+`source-reviewed` means the coding assistant reviewed the text. It does not mean a human reviewed it, that a configured product was tested, or that vendor outcomes are independently established. “Supported” counts adequate source support within the selected material, not independent truth.
 
-`DemoProject` owns:
+## UI and navigation
 
-- A baseline product (a competitor-shaped record with `role: baseline`) and three competitor records.
-- Structured comparison claims with an evidence list, claim kind, support status, and explicit synthetic origin.
-- Evidence records containing a company owner, mock source URL, supporting excerpt, fictional research date, optional publication date, source category, and caveats.
-- Positioning data, narratives, and qualitative assessments.
-- Opportunity hypotheses with assumptions, confidence rationales and validation plans.
-- Battlecards that explicitly acknowledge where the baseline may lose or evidence is insufficient.
-- GTM recommendations with editorial priority and effort, rationale, action, experiment, proposed metric and source references.
+A project selector chooses which local dataset supplies all six modules, evidence inspection and export. A lightweight context supplies origin-sensitive source labels. Module data remains an explicit prop; there is no backend state or third-party state library. Battlecard and evidence-viewer components reset when project IDs change to prevent stale selections leaking across origins.
 
-`validateProject` checks structure, synthetic flags, reserved mock domains, unique IDs, baseline ownership, source ownership, dates, references and battlecard coverage. A supported field cannot have an empty source list. A synthetic field cannot be human verified. Unknown and conflicting states cannot be silently relabelled as supported.
+Hash routes support direct static-host links without rewrite rules. The module route persists through refresh; project selection and filters do not. Desktop navigation persists in a sidebar, with a mobile drawer. Modal dialogs handle focus, Escape and scrollable evidence details. The comparison table contains its own horizontal scroll region. Shared CSS supplies responsive, focus, contrast, reduced-motion and print rules.
 
-The same validated project powers the interface and Markdown export so their evidence references remain consistent.
+Imported local data is validated at load time. Loading/import errors and unexpected render errors have explicit recovery states. Empty projects do not fabricate records.
 
-## Completeness and confidence
+## Sources, exports and documentation
 
-Coverage is supported benchmark fields divided by total benchmark fields. Here that is 23/28 = 82%. Unknown and conflicting fields are excluded from the numerator. Evidence coverage does not measure factual accuracy, independent verification, implementation quality, or market attractiveness.
+Real source URLs are public links with a new-tab indicator; mock `.example` demo URLs are plain identifiers. Source retrieval does not occur in the app. Excerpts are React text, not raw HTML.
 
-An editorial confidence label is accompanied by an explanation of what evidence exists and what is missing. No probability or statistically estimated market size is implied. Positioning coordinates are subjective illustrations and are explicitly labelled accordingly.
+`projectReport` emits origin-aware Markdown containing all six modules, field trust states, references, methodology, source metadata, research limitations and attribution. A local Blob implements download without a service. The `demoReport` name remains as a backward-compatible alias.
 
-## Future real-world research boundary
+`scripts/generate-case-study-docs.mjs` loads the local validated fixture using Vite’s module loader and renders the source register and full report. It does not discover or fetch websites. Research scratch pages stay in ignored `work/`; only selected short excerpts are distributed.
 
-The demo schema deliberately requires `synthetic: true`; it cannot accidentally accept live facts under synthetic labels or claim synthetic information is verified. Do not simply change this flag to introduce real data.
+## Interpretation and future changes
 
-A later, approved phase should introduce an origin-discriminated union such as `DemoProject | ResearchedProject`, reusing the company, claim, opportunity and recommendation concepts. The researched-project validator must require actual retrieval timestamps, exact public URLs, excerpts, source attribution, and review metadata for human verification. Live records need security controls for collection, provenance validation, stale evidence, conflicting claims, unknowns, and access restrictions.
+Coverage is supported fields / total fields: 23/28 (82%) for the synthetic project; 34/40 (85%) for researched commerce. Unknowns and conflicts are excluded from the numerator. Map coordinates, confidence, priority and effort remain editorial interpretations with visible methodology and rationales.
 
-An initial real-world case study could be manually researched from public sources and bundled statically, retaining zero runtime API cost. That would not require a database or worker. Add a backend only when a separately approved live-research feature requires protected API credentials and controlled URL fetching.
+Phase 3 research methodology, evidence caveats and future review requirements are documented in [COMMERCE-RESEARCH-METHODOLOGY.md](COMMERCE-RESEARCH-METHODOLOGY.md). The public case study is static and finite, not a complete vendor documentation search.
 
-The future commerce workspace currently contains company names only: Salesforce Commerce Cloud, Shopify Plus, Adobe Commerce, BigCommerce. No factual analysis of them has been performed.
-
-## Visual and interaction design
-
-The application uses a light neutral workspace, navy text, indigo actions, restrained borders, shared cards and badges, and local system fonts. The sidebar persists on desktop and becomes a toggled navigation drawer on mobile. Comparison tables scroll within their own region rather than widening the page. The evidence and trust viewers use native modal dialogs for focus containment, Escape handling, and focus restoration.
-
-Loading and import-error states handle unavailable application assets. A reload-based retry recovers a failed dynamic import (which browsers otherwise cache as rejected). A render-error boundary provides a fallback for unexpected view errors. Empty datasets are represented as explicit project states rather than fabricated records.
-
-The Markdown export is a local Blob download, prefixed with a prominent synthetic disclaimer and including every module plus an evidence appendix. It never contacts a service.
-
-## Deployment and cost
-
-The demo has no usage-based API costs or infrastructure dependencies. It can be served from a static host with a free tier, subject to host terms and limits. Vite uses relative asset paths, and hash navigation avoids route rewrite configuration. Subpath hosting is compatible with the generated assets. No public deployment is performed in Phase 2.
-
-The development server binds to `0.0.0.0` to support Cloud previews. It is not a hardened production server. Use static build output for eventual public deployment.
+A later live-research phase would require separate authorization and a design for URL-fetch security, protected API credentials, usage/spending limits and stale/conflicting evidence. It is unnecessary for curated public case studies and has not been implemented.

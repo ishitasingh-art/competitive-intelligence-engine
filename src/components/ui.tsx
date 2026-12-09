@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { SyntheticContext } from '../lib/project-context';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, BookOpen, ChevronRight, CircleHelp } from 'lucide-react';
 import type { Competitor } from '../lib/models';
@@ -33,6 +35,7 @@ export function Sources({
   onOpen: (ids: string[]) => void;
   label?: string;
 }) {
+  const synthetic = useContext(SyntheticContext);
   if (!ids.length)
     return (
       <span className="no-source">
@@ -43,10 +46,10 @@ export function Sources({
     <button
       className="source-button"
       onClick={() => onOpen(ids)}
-      aria-label={label || `View ${ids.length} demo evidence references`}
+      aria-label={label || `View ${ids.length} ${synthetic ? 'demo ' : ''}evidence references`}
     >
       <BookOpen size={14} />
-      <span>{label || `${ids.length} demo sources`}</span>
+      <span>{label || `${ids.length} ${synthetic ? 'demo ' : ''}sources`}</span>
       <ArrowUpRight size={13} />
     </button>
   );

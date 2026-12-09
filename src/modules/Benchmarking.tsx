@@ -1,21 +1,27 @@
 import { useState } from 'react';
 import { Info, SlidersHorizontal } from 'lucide-react';
-import type { DemoProject } from '../lib/models';
+import type { Project } from '../lib/models';
 import { Badge, CompanyMark, Panel, Sources } from '../components/ui';
 
 export default function Benchmarking({
   project,
   onEvidence,
 }: {
-  project: DemoProject;
+  project: Project;
   onEvidence: (ids: string[]) => void;
 }) {
   const [filter, setFilter] = useState('all');
   const [onlyGaps, setOnlyGaps] = useState(false);
   const groups: Record<string, string[]> = {
     all: [],
-    commercial: ['Starting price', 'Primary ICP'],
-    product: ['Storefront approach', 'Account pricing', 'Approval workflows', 'Integrations'],
+    commercial: ['Starting price', 'Primary ICP', 'Packaging', 'Implementation cost'],
+    product: [
+      'Storefront approach',
+      'Account pricing',
+      'Approval workflows',
+      'Integrations',
+      'AI capabilities',
+    ],
     proof: ['Customer proof'],
   };
   const labels = project.competitors[0].claims
@@ -57,18 +63,23 @@ export default function Benchmarking({
           className="table-scroll"
           tabIndex={0}
           role="region"
-          aria-label="Synthetic competitor comparison, scroll horizontally on small screens"
+          aria-label={`${project.synthetic ? 'Synthetic' : 'Researched'} competitor comparison, scroll horizontally on small screens`}
         >
           <table className="benchmark-table">
             <caption className="sr-only">
-              Synthetic feature, pricing, audience and proof comparison. All amounts and claims are
-              fictional.
+              {project.synthetic
+                ? 'Synthetic feature, pricing, audience and proof comparison. All amounts and claims are fictional.'
+                : 'Public-source feature, pricing, AI, audience and proof comparison. Capabilities are vendor-described; not independently validated.'}
             </caption>
             <thead>
               <tr>
                 <th scope="col">
                   Comparison dimension
-                  <span className="table-subtitle">All information is synthetic</span>
+                  <span className="table-subtitle">
+                    {project.synthetic
+                      ? 'All information is synthetic'
+                      : 'Vendor-described · Source-backed'}
+                  </span>
                 </th>
                 {project.competitors.map((c) => (
                   <th
@@ -101,7 +112,11 @@ export default function Benchmarking({
                             {claim.status === 'conflicting' ? 'Conflicting' : 'Unknown'}
                           </Badge>
                         )}
-                        {claim.kind === 'vendor-claim' && <Badge>Vendor claim · synthetic</Badge>}
+                        {claim.kind === 'vendor-claim' && (
+                          <Badge>
+                            {project.synthetic ? 'Vendor claim · synthetic' : 'Vendor claim'}
+                          </Badge>
+                        )}
                         <Sources
                           ids={claim.evidenceIds}
                           onOpen={onEvidence}
@@ -138,9 +153,12 @@ export default function Benchmarking({
       <div className="info-note">
         <Info size={18} />
         <p>
-          <strong>Compare the conditions, not just the number.</strong> Demo prices use different
-          billing terms and exclude different costs. “Unknown” means no support in the reviewed demo
-          evidence; it does not establish that a capability is absent.
+          <strong>Compare the conditions, not just the number.</strong>{' '}
+          {project.synthetic
+            ? 'Demo prices use different billing terms and exclude different costs.'
+            : 'Public pricing uses different models and terms. Shopify returned INR pricing; compare scoped quotes before inferring total cost.'}{' '}
+          “Unknown” means no support in the reviewed evidence; it does not establish that a
+          capability is absent.
         </p>
       </div>
     </>

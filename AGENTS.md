@@ -2,9 +2,9 @@
 
 ## Scope and trust
 
-- Phase 2 is a static synthetic demonstration. Do not add scraping, AI API calls, credentials, authentication, paid services, or live research without explicit approval.
+- Phase 3 adds a curated public-source commerce case study while preserving the synthetic demonstration. The user authorized selected public-source research only; no automated scraping, crawling, private systems, or paid APIs. Do not add scraping, AI API calls, credentials, authentication, paid services, or live research without explicit approval.
 - All demonstration claims, sources, dates, metrics and recommendations are invented. Label them in the UI and exports. Never label synthetic information as human verified.
-- Future real claims must reference source records with an exact URL, retrieval date and supporting excerpt. Vendor assertions are not independently verified facts. Missing evidence is not proof that a feature is absent.
+- Researched claims must reference source records with an exact URL, retrieval date and supporting excerpt. Vendor assertions are not independently verified facts. Missing evidence is not proof that a feature is absent.
 - Keep observations, interpretations, recommendations, conflicts and unknowns distinct. Opportunity hypotheses need assumptions and validation steps.
 - Preserve LICENSE and the original copyright notice. Keep upstream attribution in README and the UI.
 
@@ -23,4 +23,4 @@
 - Browser test outputs belong in test-results/ (ignored); intermediate scratch assets belong in work/ (ignored).
 - Do not run the legacy research scripts for this phase; they create files and contact external sites.
 - Keep package-lock.json committed. No credentials or .env files in Git. Do not place secret values in VITE_ variables (they are public).
-- Work on phase-2-foundation. Do not merge into main without user review.
+- Work on phase-3-commerce-research. Do not merge into main without user review.

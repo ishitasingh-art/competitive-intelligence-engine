@@ -21,7 +21,8 @@ import {
   X,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import type { DemoProject } from './lib/models';
+import { SyntheticContext } from './lib/project-context';
+import type { Project } from './lib/models';
 import { completeness, demoReport, formatDate } from './lib/analysis';
 import { Badge, Progress, SyntheticLabel } from './components/ui';
 import EvidenceViewer from './components/EvidenceViewer';
@@ -89,10 +90,12 @@ function readRoute() {
 }
 
 export default function App() {
-  const [project, setProject] = useState<DemoProject | null>(null);
+  const [projects, setProjects] = useState<{ demo: Project; research: Project } | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [route, setRoute] = useState(readRoute);
   const [workspace, setWorkspace] = useState('demo');
+  const project = projects ? (workspace === 'research' ? projects.research : projects.demo) : null;
+  const synthetic = workspace !== 'research';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [evidenceSelection, setEvidenceSelection] = useState<string[] | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -103,9 +106,9 @@ export default function App() {
   const current = modules.find((m) => m.id === routeName);
   useEffect(() => {
     let active = true;
-    import('./data/demo')
-      .then(({ demoProject }) => {
-        if (active) setProject(demoProject);
+    Promise.all([import('./data/demo'), import('./data/commerce')])
+      .then(([{ demoProject }, { commerceProject }]) => {
+        if (active) setProjects({ demo: demoProject, research: commerceProject });
       })
       .catch(() => {
         if (active) setLoadError(true);
@@ -165,341 +168,376 @@ export default function App() {
     );
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'marketlens-synthetic-demo-report.md';
+    anchor.download = project.synthetic
+      ? 'marketlens-synthetic-demo-report.md'
+      : 'marketlens-commerce-case-study.md';
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setToast(
-      'Synthetic demo report downloaded. All six modules and evidence references are included.',
+      project.synthetic
+        ? 'Synthetic demo report downloaded. All six modules and evidence references are included.'
+        : 'Researched case study downloaded. Vendor claims, limitations and source register are included.',
     );
   }
   const coverage = project ? completeness(project.competitors) : null;
   return (
-    <div className="app-shell">
-      <a
-        className="skip-link"
-        href="#main-content"
-        onClick={(event) => {
-          event.preventDefault();
-          main.current?.focus();
-        }}
-      >
-        Skip to content
-      </a>
-      <aside
-        className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}
-        aria-label="Workspace navigation"
-      >
+    <SyntheticContext.Provider value={synthetic}>
+      <div className="app-shell">
         <a
-          className="brand"
-          href="#/overview"
-          onClick={() => setMobileOpen(false)}
-          aria-label="MarketLens AI home"
-        >
-          <span className="brand-symbol">
-            <Search size={21} strokeWidth={2.5} />
-            <span />
-          </span>
-          <span>
-            MarketLens<span className="brand-ai">AI</span>
-          </span>
-        </a>
-        <div className="sidebar-label">YOUR WORKSPACE</div>
-        <div className="workspace-card">
-          <span className="workspace-icon">N</span>
-          <div>
-            <strong>
-              {workspace === 'demo'
-                ? 'Northstar Commerce'
-                : workspace === 'future'
-                  ? 'Commerce case study'
-                  : 'New workspace'}
-            </strong>
-            <span>{workspace === 'demo' ? 'Demo project' : 'Not researched'}</span>
-          </div>
-        </div>
-        <div className="sidebar-label nav-label">INTELLIGENCE</div>
-        <nav className="module-nav">
-          {modules.map((m) => (
-            <a
-              href={`#/${m.id}`}
-              key={m.id}
-              aria-current={routeName === m.id ? 'page' : undefined}
-              onClick={() => setMobileOpen(false)}
-            >
-              <m.icon size={18} strokeWidth={1.8} />
-              <span>{m.title}</span>
-              {routeName === m.id && <span className="active-dot" />}
-            </a>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="demo-card">
-            <span className="demo-card-icon">
-              <FlaskConical size={18} />
-            </span>
-            <strong>A workspace you can explore.</strong>
-            <p>Fictional companies. Real strategic thinking. No API key required.</p>
-            <Badge tone="purple">
-              <span className="status-dot" /> Demo mode
-            </Badge>
-          </div>
-          <button
-            className="sidebar-help"
-            onClick={() => {
-              setMobileOpen(false);
-              setGuideOpen(true);
-            }}
-          >
-            <CircleHelp size={17} /> Methodology & trust
-            <ArrowUpRight size={14} />
-          </button>
-          <div className="profile">
-            <span className="avatar">PM</span>
-            <div>
-              <strong>Portfolio workspace</strong>
-              <span>Built for product marketers</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-      {mobileOpen && (
-        <button
-          className="sidebar-backdrop"
-          aria-label="Close navigation"
-          onClick={() => {
-            setMobileOpen(false);
-            menuButton.current?.focus();
+          className="skip-link"
+          href="#main-content"
+          onClick={(event) => {
+            event.preventDefault();
+            main.current?.focus();
           }}
-        />
-      )}
-      <div className="app-body">
-        <header className="topbar">
-          <div className="breadcrumb">
-            <button
-              ref={menuButton}
-              className="icon-button menu-toggle"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X size={21} /> : <Menu size={21} />}
-            </button>
-            <span className="breadcrumb-root">Workspace</span>
-            <ChevronRight size={14} />
-            <label className="project-selector">
-              <span className="sr-only">Select project</span>
-              <select
-                value={workspace}
-                onChange={(event) => {
-                  setWorkspace(event.target.value);
-                  setEvidenceSelection(null);
-                  setMobileOpen(false);
-                }}
-              >
-                {[
-                  ['demo', 'Commerce platform landscape'],
-                  ['empty', 'New workspace · empty'],
-                  ['future', 'Real-world commerce · not researched'],
-                ].map(([id, label]) => (
-                  <option key={id} value={id}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="topbar-actions">
-            <Badge tone="purple">
-              <span className="status-dot" /> Demo workspace
-            </Badge>
-            <span className="topbar-divider" />
-            <span className="avatar small-avatar" title="Portfolio workspace">
-              PM
+        >
+          Skip to content
+        </a>
+        <aside
+          className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}
+          aria-label="Workspace navigation"
+        >
+          <a
+            className="brand"
+            href="#/overview"
+            onClick={() => setMobileOpen(false)}
+            aria-label="MarketLens AI home"
+          >
+            <span className="brand-symbol">
+              <Search size={21} strokeWidth={2.5} />
+              <span />
             </span>
-          </div>
-        </header>
-        <main id="main-content" ref={main} tabIndex={-1}>
-          <div className="page-heading">
+            <span>
+              MarketLens<span className="brand-ai">AI</span>
+            </span>
+          </a>
+          <div className="sidebar-label">YOUR WORKSPACE</div>
+          <div className="workspace-card">
+            <span className="workspace-icon">{synthetic ? 'N' : 'SF'}</span>
             <div>
-              <span className="eyebrow">{current?.eyebrow || 'WORKSPACE'}</span>
-              <h1>{current?.title || 'Page not found'}</h1>
-              <p>{current?.subtitle || 'This module does not exist in the demo workspace.'}</p>
-            </div>
-            <div className="page-actions">
-              <button
-                className="button button-secondary"
-                onClick={() => setEvidenceSelection([])}
-                disabled={!project || workspace !== 'demo'}
-              >
-                <BookOpen size={16} />
-                <span>Evidence library</span>
-              </button>
-              <button
-                className="button button-primary"
-                onClick={exportReport}
-                disabled={!project || workspace !== 'demo'}
-              >
-                <ArrowDownToLine size={16} />
-                <span>Export demo</span>
-              </button>
+              <strong>
+                {workspace === 'demo'
+                  ? 'Northstar Commerce'
+                  : workspace === 'research'
+                    ? 'Salesforce · B2B commerce'
+                    : 'New workspace'}
+              </strong>
+              <span>
+                {workspace === 'demo'
+                  ? 'Synthetic demo'
+                  : workspace === 'research'
+                    ? 'Public-source case study'
+                    : 'Empty workspace'}
+              </span>
             </div>
           </div>
-          <div className="demo-banner">
-            <span className="demo-banner-icon">
-              <FlaskConical size={18} />
-            </span>
-            <p>
-              <strong>Synthetic demonstration</strong>
-              <span>
-                {' '}
-                All companies, claims, sources, dates, and analysis are fictional. Live research is
-                disabled.
+          <div className="sidebar-label nav-label">INTELLIGENCE</div>
+          <nav className="module-nav">
+            {modules.map((m) => (
+              <a
+                href={`#/${m.id}`}
+                key={m.id}
+                aria-current={routeName === m.id ? 'page' : undefined}
+                onClick={() => setMobileOpen(false)}
+              >
+                <m.icon size={18} strokeWidth={1.8} />
+                <span>{m.title}</span>
+                {routeName === m.id && <span className="active-dot" />}
+              </a>
+            ))}
+          </nav>
+          <div className="sidebar-bottom">
+            <div className="demo-card">
+              <span className="demo-card-icon">
+                <FlaskConical size={18} />
               </span>
-            </p>
-            <button onClick={() => setGuideOpen(true)}>
-              How to read this demo
+              <strong>A workspace you can explore.</strong>
+              <p>
+                {synthetic
+                  ? 'Fictional companies. Real strategic thinking. No API key required.'
+                  : 'Curated public evidence. Strategic hypotheses. No live collection or API key.'}
+              </p>
+              <Badge tone="purple">
+                <span className="status-dot" />{' '}
+                {synthetic ? 'Demo mode' : 'Static research snapshot'}
+              </Badge>
+            </div>
+            <button
+              className="sidebar-help"
+              onClick={() => {
+                setMobileOpen(false);
+                setGuideOpen(true);
+              }}
+            >
+              <CircleHelp size={17} /> Methodology & trust
               <ArrowUpRight size={14} />
             </button>
+            <div className="profile">
+              <span className="avatar">PM</span>
+              <div>
+                <strong>Portfolio workspace</strong>
+                <span>Built for product marketers</span>
+              </div>
+            </div>
           </div>
-          {loadError ? (
-            <section className="state-panel" role="alert">
-              <ShieldCheck size={32} />
-              <h2>We couldn’t load the demo</h2>
-              <p>
-                The dataset or application asset could not be loaded. No live requests will be made.
-              </p>
-              <button className="button button-primary" onClick={() => window.location.reload()}>
-                Retry loading demo
-              </button>
-            </section>
-          ) : !project ? (
-            <div className="loading-state" role="status">
-              <span className="loading-spinner" />
-              <h2>Preparing your demo workspace…</h2>
-              <p>Loading local synthetic data. No external services are needed.</p>
-              <div className="skeleton-grid">
-                {[1, 2, 3, 4].map((i) => (
-                  <span key={i} />
-                ))}
-              </div>
-            </div>
-          ) : workspace !== 'demo' ? (
-            <section className="state-panel">
-              <FolderOpen size={35} />
-              <Badge tone="purple">No research performed</Badge>
-              <h2>
-                {workspace === 'future'
-                  ? 'A real-world case study starts with real evidence.'
-                  : 'A clear workspace. A fresh perspective.'}
-              </h2>
-              <p>
-                {workspace === 'future'
-                  ? 'Salesforce Commerce Cloud, Shopify Plus, Adobe Commerce, and BigCommerce are planned research subjects. No pricing, capabilities, statistics, or sources have been added for these companies.'
-                  : 'Project creation and live research are outside this phase. Explore the complete fictional commerce project to see every module in action.'}
-              </p>
-              <button className="button button-primary" onClick={loadDemo}>
-                Explore synthetic demo
-                <ArrowUpRight size={16} />
-              </button>
-              <span className="muted">Live collection and AI services are not connected.</span>
-            </section>
-          ) : !current ? (
-            <section className="state-panel">
-              <Compass size={32} />
-              <h2>This module isn’t here</h2>
-              <p>Use the workspace navigation to explore the six demo modules.</p>
-              <button className="button button-primary" onClick={() => navigate('overview')}>
-                <ArrowLeft size={16} /> Back to Market Overview
-              </button>
-            </section>
-          ) : (
-            <>
-              <div className="research-meta">
-                <div>
-                  <span className="subtle-dot" />
-                  <span>Demo snapshot: {formatDate(project.snapshotDate)}</span>
-                  <span className="meta-divider">/</span>
-                  <span>{project.competitors.length - 1} competitors + our baseline</span>
-                </div>
-                <div>
-                  <span>{coverage?.percent}% benchmark coverage</span>
-                  <Progress
-                    value={coverage?.percent || 0}
-                    label="Overall synthetic benchmark coverage"
-                  />
-                </div>
-              </div>
-              {routeName === 'overview' && (
-                <Overview project={project} onEvidence={setEvidenceSelection} navigate={navigate} />
-              )}
-              {routeName === 'benchmarking' && (
-                <Benchmarking project={project} onEvidence={setEvidenceSelection} />
-              )}
-              {routeName === 'positioning' && (
-                <Positioning project={project} onEvidence={setEvidenceSelection} />
-              )}
-              {routeName === 'opportunities' && (
-                <Opportunities project={project} onEvidence={setEvidenceSelection} />
-              )}
-              {routeName === 'battlecards' && (
-                <Battlecards
-                  key={route}
-                  project={project}
-                  onEvidence={setEvidenceSelection}
-                  initialCompetitor={new URLSearchParams(query).get('competitor') || undefined}
-                />
-              )}
-              {routeName === 'recommendations' && (
-                <Recommendations project={project} onEvidence={setEvidenceSelection} />
-              )}
-            </>
-          )}
-          <footer className="page-footer">
-            <div>
-              <span className="footer-brand">
-                <Sparkles size={13} /> MarketLens AI
-              </span>
-              <span>From competitive intelligence to actionable GTM strategy.</span>
-            </div>
-            <SyntheticLabel compact />
-            <span className="upstream-credit">
-              Inspired by{' '}
-              <a
-                href="https://github.com/bonus414/ai-competitor-toolkit"
-                target="_blank"
-                rel="noreferrer"
-              >
-                ai-competitor-toolkit
-              </a>{' '}
-              · MIT
-            </span>
-          </footer>
-        </main>
-      </div>
-      {project && (
-        <EvidenceViewer
-          project={project}
-          selection={evidenceSelection}
-          onClose={() => setEvidenceSelection(null)}
-        />
-      )}
-      <TrustGuide open={guideOpen} onClose={() => setGuideOpen(false)} />
-      {toast && (
-        <div className="toast" role="status">
-          <FileCheckIcon />
-          {toast}
+        </aside>
+        {mobileOpen && (
           <button
-            className="icon-button"
-            onClick={() => setToast('')}
-            aria-label="Dismiss download notification"
-          >
-            <X size={17} />
-          </button>
+            className="sidebar-backdrop"
+            aria-label="Close navigation"
+            onClick={() => {
+              setMobileOpen(false);
+              menuButton.current?.focus();
+            }}
+          />
+        )}
+        <div className="app-body">
+          <header className="topbar">
+            <div className="breadcrumb">
+              <button
+                ref={menuButton}
+                className="icon-button menu-toggle"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+                aria-expanded={mobileOpen}
+              >
+                {mobileOpen ? <X size={21} /> : <Menu size={21} />}
+              </button>
+              <span className="breadcrumb-root">Workspace</span>
+              <ChevronRight size={14} />
+              <label className="project-selector">
+                <span className="sr-only">Select project</span>
+                <select
+                  value={workspace}
+                  onChange={(event) => {
+                    setWorkspace(event.target.value);
+                    setEvidenceSelection(null);
+                    setMobileOpen(false);
+                  }}
+                >
+                  {[
+                    ['demo', 'Commerce platform landscape'],
+                    ['empty', 'New workspace · empty'],
+                    ['research', 'B2B commerce · Public-source case study'],
+                  ].map(([id, label]) => (
+                    <option key={id} value={id}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className="topbar-actions">
+              <Badge tone="purple">
+                <span className="status-dot" />{' '}
+                {synthetic ? 'Demo workspace' : 'Researched workspace'}
+              </Badge>
+              <span className="topbar-divider" />
+              <span className="avatar small-avatar" title="Portfolio workspace">
+                PM
+              </span>
+            </div>
+          </header>
+          <main id="main-content" ref={main} tabIndex={-1}>
+            <div className="page-heading">
+              <div>
+                <span className="eyebrow">{current?.eyebrow || 'WORKSPACE'}</span>
+                <h1>{current?.title || 'Page not found'}</h1>
+                <p>{current?.subtitle || 'This module does not exist in the demo workspace.'}</p>
+              </div>
+              <div className="page-actions">
+                <button
+                  className="button button-secondary"
+                  onClick={() => setEvidenceSelection([])}
+                  disabled={!project || workspace === 'empty'}
+                >
+                  <BookOpen size={16} />
+                  <span>Evidence library</span>
+                </button>
+                <button
+                  className="button button-primary"
+                  onClick={exportReport}
+                  disabled={!project || workspace === 'empty'}
+                >
+                  <ArrowDownToLine size={16} />
+                  <span>{synthetic ? 'Export demo' : 'Export case study'}</span>
+                </button>
+              </div>
+            </div>
+            <div className="demo-banner">
+              <span className="demo-banner-icon">
+                <FlaskConical size={18} />
+              </span>
+              <p>
+                <strong>
+                  {synthetic
+                    ? 'Synthetic demonstration'
+                    : 'Public-source research · Independent portfolio case study'}
+                </strong>
+                <span>
+                  {' '}
+                  {synthetic
+                    ? 'All companies, claims, sources, dates, and analysis are fictional. Live research is disabled.'
+                    : 'Vendor-described capabilities, not independent validation. Strategy is interpretation; no human verification or vendor endorsement. Live collection is disabled.'}
+                </span>
+              </p>
+              <button onClick={() => setGuideOpen(true)}>
+                {synthetic ? 'How to read this demo' : 'Methodology & trust'}
+                <ArrowUpRight size={14} />
+              </button>
+            </div>
+            {loadError ? (
+              <section className="state-panel" role="alert">
+                <ShieldCheck size={32} />
+                <h2>We couldn’t load the demo</h2>
+                <p>
+                  The dataset or application asset could not be loaded. No live requests will be
+                  made.
+                </p>
+                <button className="button button-primary" onClick={() => window.location.reload()}>
+                  Retry loading demo
+                </button>
+              </section>
+            ) : !project ? (
+              <div className="loading-state" role="status">
+                <span className="loading-spinner" />
+                <h2>Preparing your demo workspace…</h2>
+                <p>Loading local synthetic data. No external services are needed.</p>
+                <div className="skeleton-grid">
+                  {[1, 2, 3, 4].map((i) => (
+                    <span key={i} />
+                  ))}
+                </div>
+              </div>
+            ) : workspace === 'empty' ? (
+              <section className="state-panel">
+                <FolderOpen size={35} />
+                <Badge tone="purple">No research performed</Badge>
+                <h2>A clear workspace. A fresh perspective.</h2>
+                <p>
+                  Project creation and live research are outside this phase. Explore the synthetic
+                  demo or select the separate public-source commerce case study.
+                </p>
+                <button className="button button-primary" onClick={loadDemo}>
+                  Explore synthetic demo
+                  <ArrowUpRight size={16} />
+                </button>
+                <span className="muted">Live collection and AI services are not connected.</span>
+              </section>
+            ) : !current ? (
+              <section className="state-panel">
+                <Compass size={32} />
+                <h2>This module isn’t here</h2>
+                <p>Use the workspace navigation to explore the six demo modules.</p>
+                <button className="button button-primary" onClick={() => navigate('overview')}>
+                  <ArrowLeft size={16} /> Back to Market Overview
+                </button>
+              </section>
+            ) : (
+              <>
+                <div className="research-meta">
+                  <div>
+                    <span className="subtle-dot" />
+                    <span>
+                      {project.synthetic ? 'Demo snapshot' : 'Research retrieved'}:{' '}
+                      {formatDate(project.snapshotDate)}
+                    </span>
+                    <span className="meta-divider">/</span>
+                    <span>{project.competitors.length - 1} competitors + our baseline</span>
+                  </div>
+                  <div>
+                    <span>{coverage?.percent}% benchmark coverage</span>
+                    <Progress
+                      value={coverage?.percent || 0}
+                      label={
+                        project.synthetic
+                          ? 'Overall synthetic benchmark coverage'
+                          : 'Researched benchmark coverage'
+                      }
+                    />
+                  </div>
+                </div>
+                {routeName === 'overview' && (
+                  <Overview
+                    project={project}
+                    onEvidence={setEvidenceSelection}
+                    navigate={navigate}
+                  />
+                )}
+                {routeName === 'benchmarking' && (
+                  <Benchmarking project={project} onEvidence={setEvidenceSelection} />
+                )}
+                {routeName === 'positioning' && (
+                  <Positioning project={project} onEvidence={setEvidenceSelection} />
+                )}
+                {routeName === 'opportunities' && (
+                  <Opportunities project={project} onEvidence={setEvidenceSelection} />
+                )}
+                {routeName === 'battlecards' && (
+                  <Battlecards
+                    key={`${project.id}-${route}`}
+                    project={project}
+                    onEvidence={setEvidenceSelection}
+                    initialCompetitor={new URLSearchParams(query).get('competitor') || undefined}
+                  />
+                )}
+                {routeName === 'recommendations' && (
+                  <Recommendations project={project} onEvidence={setEvidenceSelection} />
+                )}
+              </>
+            )}
+            <footer className="page-footer">
+              <div>
+                <span className="footer-brand">
+                  <Sparkles size={13} /> MarketLens AI
+                </span>
+                <span>From competitive intelligence to actionable GTM strategy.</span>
+              </div>
+              {synthetic ? (
+                <SyntheticLabel compact />
+              ) : (
+                <Badge>Public-source research · Not human-verified</Badge>
+              )}
+              <span className="upstream-credit">
+                Inspired by{' '}
+                <a
+                  href="https://github.com/bonus414/ai-competitor-toolkit"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  ai-competitor-toolkit
+                </a>{' '}
+                · MIT
+              </span>
+            </footer>
+          </main>
         </div>
-      )}
-    </div>
+        {project && (
+          <EvidenceViewer
+            key={project.id}
+            project={project}
+            selection={evidenceSelection}
+            onClose={() => setEvidenceSelection(null)}
+          />
+        )}
+        <TrustGuide open={guideOpen} onClose={() => setGuideOpen(false)} />
+        {toast && (
+          <div className="toast" role="status">
+            <FileCheckIcon />
+            {toast}
+            <button
+              className="icon-button"
+              onClick={() => setToast('')}
+              aria-label="Dismiss download notification"
+            >
+              <X size={17} />
+            </button>
+          </div>
+        )}
+      </div>
+    </SyntheticContext.Provider>
   );
 }
 function FileCheckIcon() {

@@ -750,22 +750,22 @@ main {
 }
 .mark-indigo {
   background: #efebfa;
-  color: #7961ba;
+  color: #6550a0;
   border: 1px solid #e7def5;
 }
 .mark-teal {
   background: #eaf4f0;
-  color: #4b8d78;
+  color: #2f6e58;
   border: 1px solid #dfeee6;
 }
 .mark-amber {
   background: #fbf3e7;
-  color: #b28b46;
+  color: #8a632b;
   border: 1px solid #f2e6cf;
 }
 .mark-rose {
   background: #f7ecef;
-  color: #b8768e;
+  color: #8f4d65;
   border: 1px solid #f1e0e6;
 }
 .competitor-card h3 {
@@ -2642,5 +2642,16 @@ main {
 @media (max-width: 700px) {
   .demo-banner p {
     min-width: calc(100% - 35px);
+  }
+}
+
+@media (max-width: 360px) {
+  .page-actions .button {
+    min-width: 0;
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+  .page-actions .button span {
+    white-space: normal;
   }
 }

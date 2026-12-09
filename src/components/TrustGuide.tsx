@@ -1,16 +1,17 @@
-import { useEffect, useRef } from 'react';
+import { useContext, useEffect, useRef } from 'react';
 import { ShieldCheck, X } from 'lucide-react';
 import { trustKinds, trustLabels } from '../lib/models';
+import { SyntheticContext } from '../lib/project-context';
 import { Badge } from './ui';
 const explanations: Record<(typeof trustKinds)[number], string> = {
   'source-backed':
     'An observation supported by a specific passage. Support does not prove independent truth.',
   'human-verified':
-    'A reviewer checked that evidence supports the factual statement. No demo records have this status.',
+    'A human reviewer checked the evidence and recorded review metadata. No current project records have this status.',
   'vendor-claim':
     'An assertion made by the company itself; independent confirmation is not established.',
   'ai-interpretation':
-    'Analysis inferred from evidence. In this demo, interpretations are prewritten and synthetic; no model runs.',
+    'Analysis inferred from evidence. Synthetic interpretations are fictional; researched interpretations draw on cited vendor materials. No model runs inside the application.',
   recommendation:
     'A suggested strategic action or hypothesis. It is not a fact or a validated market opportunity.',
   unknown: 'No adequate evidence is available. This is not proof that a capability is absent.',
@@ -18,6 +19,7 @@ const explanations: Record<(typeof trustKinds)[number], string> = {
     'Available statements disagree. Resolve the discrepancy before making a factual claim.',
 };
 export default function TrustGuide({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const synthetic = useContext(SyntheticContext);
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (open && !ref.current?.open) ref.current?.showModal();
@@ -40,11 +42,15 @@ export default function TrustGuide({ open, onClose }: { open: boolean; onClose: 
         </button>
       </header>
       <div className="trust-body">
-        <Badge tone="purple">All demo information is synthetic</Badge>
+        <Badge tone="purple">
+          {synthetic
+            ? 'All demo information is synthetic'
+            : 'Public-source research · No human verification'}
+        </Badge>
         <p>
-          The companies, pricing, excerpts, dates, and analysis are invented. Labels below describe
-          how future research will be classified; synthetic origin always takes precedence in this
-          demo.
+          {synthetic
+            ? 'The companies, pricing, excerpts, dates, and analysis are invented. Synthetic origin always takes precedence in this demo.'
+            : 'This independent case study uses selected public vendor sources. Source-reviewed means the coding assistant reviewed the text; no human has verified these records. Vendor statements are not independently tested facts. Strategy is interpretation, not established market demand.'}
         </p>
         {trustKinds.map((kind) => (
           <div className="trust-row" key={kind}>

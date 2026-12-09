@@ -133,18 +133,19 @@ test('opportunities filter and recommendations filter operate on the dataset', a
   ).not.toBeVisible();
 });
 
-test('empty and future workspaces never invent real-company research', async ({ page }) => {
+test('empty and researched workspaces remain distinct', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('combobox', { name: 'Select project' }).selectOption('empty');
   await expect(
     page.getByRole('heading', { name: 'A clear workspace. A fresh perspective.' }),
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Export demo', exact: true })).toBeDisabled();
-  await page.getByRole('combobox', { name: 'Select project' }).selectOption('future');
+  await page.getByRole('combobox', { name: 'Select project' }).selectOption('research');
   await expect(
-    page.getByRole('heading', { name: 'A real-world case study starts with real evidence.' }),
+    page.getByText('Public-source research · Independent portfolio case study', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText(/Salesforce Commerce Cloud, Shopify Plus/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Shopify Plus', exact: true })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Select project' }).selectOption('empty');
   await page.getByRole('button', { name: 'Explore synthetic demo' }).click();
   await expect(page.getByRole('heading', { name: 'The landscape, at a glance' })).toBeVisible();
 });
@@ -242,7 +243,7 @@ test('loading state is visible while local data arrives', async ({ page }) => {
 });
 
 test('all modules fit narrow phone, tablet and laptop widths', async ({ page }) => {
-  test.setTimeout(60000);
+  test.setTimeout(90000);
   for (const width of [320, 768, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [route] of routes) {
@@ -250,9 +251,18 @@ test('all modules fit narrow phone, tablet and laptop widths', async ({ page }) 
       await expect(
         page.getByRole('button', { name: 'Evidence library', exact: true }),
       ).toBeEnabled();
-      expect(
-        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-      ).toBe(true);
+      for (const project of ['demo', 'research']) {
+        await page.getByRole('combobox', { name: 'Select project' }).selectOption(project);
+        await expect(
+          page.getByRole('button', {
+            name: project === 'demo' ? 'Export demo' : 'Export case study',
+            exact: true,
+          }),
+        ).toBeEnabled();
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        ).toBe(true);
+      }
     }
   }
 });

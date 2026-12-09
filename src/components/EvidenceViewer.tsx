@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, CalendarDays, ChevronRight, FileText, Search, X } from 'lucide-react';
-import type { DemoProject } from '../lib/models';
+import type { Project } from '../lib/models';
 import { filterEvidence, formatDate } from '../lib/analysis';
 import { Badge, CompanyMark } from './ui';
 
@@ -9,7 +9,7 @@ export default function EvidenceViewer({
   selection,
   onClose,
 }: {
-  project: DemoProject;
+  project: Project;
   selection: string[] | null;
   onClose: () => void;
 }) {
@@ -55,10 +55,13 @@ export default function EvidenceViewer({
           </button>
         </header>
         <div className="evidence-disclaimer">
-          <Badge tone="purple">Entirely synthetic</Badge>
+          <Badge tone="purple">
+            {project.synthetic ? 'Entirely synthetic' : 'Public source · Not human-verified'}
+          </Badge>
           <p>
-            These excerpts, URLs, and dates are invented. No pages were fetched and no facts were
-            verified.
+            {project.synthetic
+              ? 'These excerpts, URLs, and dates are invented. No pages were fetched and no facts were verified.'
+              : 'Selected official public materials were reviewed by the coding assistant. Vendor statements are not independent verification; interpretations and recommendations are separate.'}
           </p>
         </div>
         <label className="search-field">
@@ -66,15 +69,22 @@ export default function EvidenceViewer({
           <input
             ref={inputRef}
             autoFocus
-            placeholder="Search demo evidence…"
-            aria-label="Search demo evidence"
+            placeholder={
+              project.synthetic ? 'Search demo evidence…' : 'Search researched evidence…'
+            }
+            aria-label={project.synthetic ? 'Search demo evidence' : 'Search researched evidence'}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
         <div className="evidence-layout">
-          <nav className="evidence-list" aria-label="Demo source records">
-            <span className="eyebrow">{matching.length} DEMO RECORDS</span>
+          <nav
+            className="evidence-list"
+            aria-label={project.synthetic ? 'Demo source records' : 'Researched source records'}
+          >
+            <span className="eyebrow">
+              {matching.length} {project.synthetic ? 'DEMO RECORDS' : 'SOURCE RECORDS'}
+            </span>
             {matching.map((e) => (
               <button
                 key={e.id}
@@ -100,12 +110,25 @@ export default function EvidenceViewer({
                 </div>
               </div>
               <div className="source-url">
-                <span className="eyebrow">MOCK SOURCE IDENTIFIER · NOT A LIVE LINK</span>
-                <code>{selected.url}</code>
+                <span className="eyebrow">
+                  {project.synthetic
+                    ? 'MOCK SOURCE IDENTIFIER · NOT A LIVE LINK'
+                    : 'PUBLIC SOURCE URL · OPENS IN A NEW TAB'}
+                </span>
+                <code>
+                  {project.synthetic ? (
+                    selected.url
+                  ) : (
+                    <a href={selected.url} target="_blank" rel="noreferrer">
+                      {selected.url}
+                    </a>
+                  )}
+                </code>
               </div>
               <div className="source-dates">
                 <span>
-                  <CalendarDays size={15} /> Fictional research date:{' '}
+                  <CalendarDays size={15} />{' '}
+                  {project.synthetic ? 'Fictional research date:' : 'Retrieval date:'}{' '}
                   {formatDate(selected.researchDate)}
                 </span>
                 <span>
@@ -113,13 +136,34 @@ export default function EvidenceViewer({
                   {selected.publishedDate ? formatDate(selected.publishedDate) : 'Not provided'}
                 </span>
               </div>
-              <span className="eyebrow">INVENTED SUPPORTING EXCERPT</span>
+              {!project.synthetic && (
+                <div className="source-note">
+                  <p>
+                    <strong>Company:</strong> {selected.company}
+                    <br />
+                    <strong>Supports:</strong> {selected.claimSupported}
+                    <br />
+                    <strong>Verification:</strong> {selected.verificationStatus} · No human review
+                    <br />
+                    <strong>Source type:</strong> {selected.sourceType}
+                  </p>
+                </div>
+              )}
+              <span className="eyebrow">
+                {project.synthetic
+                  ? 'INVENTED SUPPORTING EXCERPT'
+                  : 'SUPPORTING EXCERPT · ELLIPSES OMIT INTERVENING TEXT'}
+              </span>
               <blockquote>{selected.excerpt}</blockquote>
               <div className="source-note">
                 <FileText size={18} />
                 <p>{selected.note}</p>
               </div>
-              <h4>Where this demo evidence is used</h4>
+              <h4>
+                {project.synthetic
+                  ? 'Where this demo evidence is used'
+                  : 'Where this evidence is used'}
+              </h4>
               <ul className="usage-list">
                 {project.competitors
                   .flatMap((c) => c.claims)
@@ -128,7 +172,13 @@ export default function EvidenceViewer({
                     <li key={c.id}>
                       {c.label}
                       <Badge tone={c.status === 'conflicting' ? 'rose' : 'neutral'}>
-                        {c.status === 'conflicting' ? 'Conflicting' : 'Synthetic'}
+                        {c.status === 'conflicting'
+                          ? 'Conflicting'
+                          : project.synthetic
+                            ? 'Synthetic'
+                            : c.kind === 'vendor-claim'
+                              ? 'Vendor claim'
+                              : 'Source-backed'}
                       </Badge>
                     </li>
                   ))}

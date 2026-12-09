@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, MessageSquare, Shield, TriangleAlert } from 'lucide-react';
-import type { DemoProject } from '../lib/models';
+import type { Project } from '../lib/models';
 import { Badge, CompanyMark, Panel, SectionTitle, Sources } from '../components/ui';
 
 export default function Battlecards({
@@ -8,7 +8,7 @@ export default function Battlecards({
   onEvidence,
   initialCompetitor,
 }: {
-  project: DemoProject;
+  project: Project;
   onEvidence: (ids: string[]) => void;
   initialCompetitor?: string;
 }) {
@@ -33,7 +33,11 @@ export default function Battlecards({
         <div>
           <div className="inline-heading">
             <h2>{company.name}</h2>
-            <Badge tone="purple">Synthetic battlecard</Badge>
+            <Badge tone="purple">
+              {project.synthetic
+                ? 'Synthetic battlecard'
+                : 'Researched battlecard · Strategic interpretation'}
+            </Badge>
           </div>
           <p>{card.summary}</p>
         </div>
@@ -91,8 +95,10 @@ export default function Battlecards({
       <div className="info-note">
         <Shield size={18} />
         <p>
-          Suggested sales language is synthetic strategy, not a verified competitive claim. Confirm
-          current capabilities and customer fit before using it in a real sales conversation.
+          Suggested sales language is{' '}
+          {project.synthetic ? 'synthetic strategy' : 'strategic interpretation'}, not a verified
+          competitive claim. Confirm current capabilities and customer fit before using it in a real
+          sales conversation.
         </p>
       </div>
     </>

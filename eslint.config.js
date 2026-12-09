@@ -12,7 +12,10 @@ export default tseslint.config(
       'output/**',
       'test-results/**',
       'playwright-report/**',
-      'scripts/**',
+      'scripts/batch-research.js',
+      'scripts/competitor-research.js',
+      'scripts/research-competitor.js',
+      'scripts/test-playwright.js',
     ],
   },
   js.configs.recommended,
@@ -26,5 +29,5 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
-  { files: ['*.js'], languageOptions: { globals: globals.node } },
+  { files: ['*.js', 'scripts/*.mjs'], languageOptions: { globals: globals.node } },
 );
