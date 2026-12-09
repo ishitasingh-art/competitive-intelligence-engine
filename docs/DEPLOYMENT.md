@@ -4,7 +4,7 @@ Repository: [ishitasingh-art/competitive-intelligence-engine](https://github.com
 
 Intended URL: **https://ishitasingh-art.github.io/competitive-intelligence-engine/**.
 
-**Verified status, 9 December 2026:** [Actions run #2](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587) completed its build/tests/artifact upload successfully. Deployment failed at Pages configuration because Pages is not enabled (`has_pages:false`, API/public URL HTTP 404). Follow the owner setup steps below, then re-run the failed deployment job. See the [completion report](PHASE-5-COMPLETION.md). No public deployment success is claimed.
+**Verified status, 9 December 2026:** [Actions run #2](https://github.com/ishitasingh-art/competitive-intelligence-engine/actions/runs/48365169587) succeeded after repository Pages setup. The public URL returns HTTP 200. The [completion report](PHASE-5-COMPLETION.md) records the earlier launch attempt; the runtime maintenance review below covers the subsequent action updates.
 
 ## What is published
 
@@ -49,7 +49,7 @@ Build job:
 4. `npm run build:pages` including artifact verification, then desktop/mobile checks against the built subdirectory app.
 5. Official `actions/upload-pages-artifact`, **path `dist` only**.
 
-Deploy job depends on successful build, does not run for pull requests, and uses official `actions/configure-pages@v5` and `actions/deploy-pages@v5`. Permissions are limited to read contents for build and `pages:write`/`id-token:write` for deployment. GitHub's built-in workflow token/OIDC is used; no user API secret or OpenAI key is required. Production deployments serialize and are not cancelled mid-deploy. Public repository Pages and standard hosted Actions are compatible with free usage, subject to GitHub limits/terms; no plan, domain or paid feature is purchased.
+Deploy job depends on successful build, does not run for pull requests, and uses official `actions/configure-pages@v6.0.0` and `actions/deploy-pages@v5`. Permissions are limited to read contents for build and `pages:write`/`id-token:write` for deployment. GitHub's built-in workflow token/OIDC is used; no user API secret or OpenAI key is required. Production deployments serialize and are not cancelled mid-deploy. Public repository Pages and standard hosted Actions are compatible with free usage, subject to GitHub limits/terms; no plan, domain or paid feature is purchased.
 
 The workflow deliberately uses **`enablement:false`**: it does not automatically change repository Pages settings. If Pages is missing, deployment can fail after all build/tests pass. Repository policy, environment approval or missing workflow permission can also block it; inspect the actual Actions logs.
 
@@ -75,3 +75,19 @@ A reviewed commit pushed to an allowed deployment branch rebuilds and deploys on
 No tracking, remote fonts or runtime research collection is included. Browser localStorage is not encrypted/private storage; public or labelled synthetic evidence only. It is scoped to the origin, not this app's path, so other code on the same GitHub Pages origin may access it. Do not enter confidential data or credentials. Exports/downloads are additional copies. Clearing browser data deletes the saved draft; changing from localhost to the public site does not migrate it automatically.
 
 The artifact scan and tests reduce deployment mistakes; they do not establish factual accuracy or a full manual security/accessibility audit. Genuine AI has not been validated. The [evaluation framework](../evaluation/README.md) and [portfolio case study](PORTFOLIO-CASE-STUDY.md) document the intended boundaries.
+
+## Action runtime maintenance — 9 December 2026
+
+Official stable release and tagged `action.yml` metadata were checked for every action in this workflow. Action runtimes are separate from the Node version installed for application commands.
+
+| Workflow action                 | Runtime review                                                                                                                                                                 | Decision           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| `actions/configure-pages`       | Stable [v6.0.0](https://github.com/actions/configure-pages/releases/tag/v6.0.0) declares `node24`                                                                              | Update v5 → v6.0.0 |
+| `actions/upload-pages-artifact` | v3 invokes Node 20 `upload-artifact@v4`; stable [v5.0.0](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0) invokes pinned Node 24 `upload-artifact@v7.0.0` | Update v3 → v5.0.0 |
+| `actions/checkout@v7`           | Official tagged metadata declares `node24`; latest stable v7.0.1 remains in the existing major                                                                                 | Keep               |
+| `actions/setup-node@v7`         | Official tagged metadata declares `node24`; latest stable v7.2.0 remains in the existing major                                                                                 | Keep               |
+| `actions/deploy-pages@v5`       | Official tagged metadata declares `node24`; latest stable v5.0.1 remains in the existing major                                                                                 | Keep               |
+
+The updated actions retain the used inputs: `enablement:false` and `path:dist`. Artifact name (`github-pages`) and one-day retention defaults are unchanged. The v5 uploader excludes hidden files by default; the verified six-file static artifact contains no hidden files, so published contents are unchanged. Workflow triggers, permissions/OIDC, environment, concurrency, verification commands, Pages base path, backend exclusion and simulation-only controls are unchanged. No runtime override or unsupported workaround is used. The hosted `ubuntu-latest` runner supports the Node 24 action runtime.
+
+Official metadata: [configure v6.0.0](https://github.com/actions/configure-pages/blob/v6.0.0/action.yml), [Pages uploader v5.0.0](https://github.com/actions/upload-pages-artifact/blob/v5.0.0/action.yml), [pinned uploader runtime](https://github.com/actions/upload-artifact/blob/bbbca2ddaa5d8feaa63e36b76fdaad77386f024f/action.yml), [checkout v7](https://github.com/actions/checkout/blob/v7/action.yml), [setup-node v7](https://github.com/actions/setup-node/blob/v7/action.yml), [deploy-pages v5](https://github.com/actions/deploy-pages/blob/v5/action.yml).
