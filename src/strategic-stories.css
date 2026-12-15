@@ -11,9 +11,7 @@
   padding: 12px 0;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 8;
+  position: static;
   background: var(--paper);
 }
 .reading-toolbar > span {
@@ -582,8 +580,8 @@
 /* On phones, let the selected strategic headline lead instead of repeating
    desktop introductory headings. Research warnings and confidence text stay. */
 @media (max-width: 600px) {
-  .app-shell:has(.reading-frame) .page-heading > div:first-child > .eyebrow,
-  .app-shell:has(.reading-frame) .page-heading > div:first-child > p,
+  .strategy-page .page-heading > div:first-child > .eyebrow,
+  .strategy-page .page-heading > div:first-child > p,
   .reading-frame .strategy-edition,
   .reading-frame .story-introduction h2 {
     display: none;
@@ -625,4 +623,20 @@
 .story-pagination .button > span {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* Controls stay in document flow so they cannot obscure text at scroll or zoom.
+   The matching end control and Escape provide an exit from long reading views. */
+.reading-end-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 0;
+  border-top: 1px solid var(--ink);
+}
+.reading-end-controls > span {
+  color: var(--muted);
+  font-size: 12px;
 }

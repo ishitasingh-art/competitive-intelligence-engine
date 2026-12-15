@@ -149,9 +149,9 @@ export default function App() {
   useEffect(() => {
     if (!mobileOpen) return;
     const focusFrame = window.requestAnimationFrame(() => {
-      document
-        .querySelector<HTMLElement>('.module-nav a[aria-current]')
-        ?.focus({ preventScroll: true });
+      const currentLink = document.querySelector<HTMLElement>('.module-nav a[aria-current]');
+      currentLink?.focus({ preventScroll: true });
+      currentLink?.scrollIntoView({ block: 'nearest' });
     });
     const closeMenu = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -373,7 +373,13 @@ export default function App() {
             id="main-content"
             ref={main}
             tabIndex={-1}
-            className={routeName === 'overview' ? 'briefing-page' : undefined}
+            className={
+              routeName === 'overview'
+                ? 'briefing-page'
+                : ['opportunities', 'recommendations'].includes(routeName)
+                  ? 'strategy-page'
+                  : undefined
+            }
           >
             <div className="page-heading">
               <div>
@@ -554,6 +560,9 @@ export default function App() {
                       project={project}
                       onEvidence={setEvidenceSelection}
                       initialCompetitor={new URLSearchParams(query).get('competitor') || undefined}
+                      onSelectionChange={(ids) => {
+                        if (evidenceSelection !== null) setEvidenceSelection(ids);
+                      }}
                     />
                   )}
                   {routeName === 'recommendations' && (

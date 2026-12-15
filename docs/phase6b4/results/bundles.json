@@ -1,0 +1,88 @@
+[
+  {
+    "label": "before",
+    "raw": 583191,
+    "gzip9": 167148,
+    "files": [
+      {
+        "file": "assets/commerce-MnMQwmLr.js",
+        "raw": 32701,
+        "gzip9": 10519,
+        "sha256": "6dabd7153ea5738fe02b65140ecde02e86f9efc9f060a011a1198b11b77d26d2"
+      },
+      {
+        "file": "assets/demo-Bgx-EoNN.js",
+        "raw": 17552,
+        "gzip9": 5884,
+        "sha256": "e36edb6c2fe9069a4f7534643b3562abbff838edf9206678ec669720fa167e1c"
+      },
+      {
+        "file": "assets/index-BVJ2_8-8.js",
+        "raw": 452940,
+        "gzip9": 134722,
+        "sha256": "ae5331c40feed7493054240a6425cc79db520987a45e4f4a9c6d150fc7062cab"
+      },
+      {
+        "file": "assets/index-GEzGswjx.css",
+        "raw": 78831,
+        "gzip9": 15341,
+        "sha256": "3d18563c47e2ea551c90031cb98ffa0e67509f0f6b2f2a9e58615ae3bee3d1e3"
+      },
+      {
+        "file": "favicon.svg",
+        "raw": 295,
+        "gzip9": 212,
+        "sha256": "3e7641cbca71702eeada120237b55fac406bf2114e6a8247e30d81c21b190d20"
+      },
+      {
+        "file": "index.html",
+        "raw": 872,
+        "gzip9": 470,
+        "sha256": "dcbbe6f7251a453dea9d362e172360484855de5220b8298637e9250b3108c7a9"
+      }
+    ]
+  },
+  {
+    "label": "after",
+    "raw": 590303,
+    "gzip9": 168131,
+    "files": [
+      {
+        "file": "assets/commerce-n8NAjNG2.js",
+        "raw": 32701,
+        "gzip9": 10518,
+        "sha256": "fafb2a0edd18526b28d8ecd6b09538bf458dd7b95cac5f1656784ff3ce7f40e3"
+      },
+      {
+        "file": "assets/demo-BIpsONjp.js",
+        "raw": 17552,
+        "gzip9": 5882,
+        "sha256": "c3df0d82b36d8643ab60f8e6ddfb64b170b5519595e17ccf0e983ff6efc17fa0"
+      },
+      {
+        "file": "assets/index-ChIWF66h.js",
+        "raw": 453700,
+        "gzip9": 134959,
+        "sha256": "adcd73b85a09fde6c17ffa40f692d9835fc329132cf3710aa6dc45c7efb16f6c"
+      },
+      {
+        "file": "assets/index-IfUy9deK.css",
+        "raw": 85183,
+        "gzip9": 16092,
+        "sha256": "094c044154dc5cb142c7bb141922a8e6d97de2f215cfe9dca230e925d378adf1"
+      },
+      {
+        "file": "favicon.svg",
+        "raw": 295,
+        "gzip9": 212,
+        "sha256": "3e7641cbca71702eeada120237b55fac406bf2114e6a8247e30d81c21b190d20"
+      },
+      {
+        "file": "index.html",
+        "raw": 872,
+        "gzip9": 468,
+        "sha256": "e574bf6e79508bf52260fa5bed62b411d629fcf07730fadd5b544cec5f245d45"
+      }
+    ]
+  }
+]

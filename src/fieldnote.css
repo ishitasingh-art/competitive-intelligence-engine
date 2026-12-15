@@ -206,8 +206,7 @@ main {
   background: var(--surface);
   border-color: var(--border);
 }
-.segmented button[aria-pressed='true'],
-.company-tabs button[aria-pressed='true'] {
+.segmented button[aria-pressed='true'] {
   background: var(--ink);
   color: #fff;
   border-color: var(--ink);
@@ -223,7 +222,7 @@ main {
   display: none;
 }
 .briefing-page .page-heading h1 {
-  font-size: 24px;
+  font-size: 26px;
   letter-spacing: -0.5px;
 }
 .briefing-page .page-heading p {
@@ -976,7 +975,398 @@ main {
   font-size: 12px;
 }
 
-/* Discovery text remains legible on the shared warm surface. */
-.discovery-list {
+/* Phase 6B.4: shared route rhythm and purposeful sales/research structures. */
+.page-heading h1 {
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+.page-heading .eyebrow {
   color: var(--muted);
+}
+.content-list,
+.footnote {
+  color: var(--muted);
+}
+.info-note {
+  background: var(--context-wash);
+  border-color: var(--border);
+  color: var(--muted);
+  border-radius: 3px;
+}
+.info-note strong {
+  color: var(--ink);
+}
+.source-button,
+.icon-button,
+.segmented button {
+  min-height: 44px;
+}
+.icon-button {
+  min-width: 44px;
+}
+.project-selector {
+  min-width: 0;
+}
+.project-selector select {
+  min-height: 44px;
+  width: 360px;
+  max-width: 100%;
+}
+/* Keep the loading footer below the initial viewport; show real loading text
+   immediately rather than centering it in the reserved space. */
+.loading-state {
+  min-height: 100vh;
+  min-height: 100svh;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  padding: 28px 0;
+  background: var(--paper);
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+.loading-state h2,
+.state-panel h2 {
+  font:
+    30px/1.2 Georgia,
+    serif;
+  color: var(--ink);
+}
+.loading-state .skeleton-grid {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: 1fr;
+}
+.loading-state .skeleton-grid > span {
+  height: 48px;
+  border-radius: 2px;
+}
+.state-panel {
+  background: var(--surface);
+  border-radius: 3px;
+  color: var(--muted);
+}
+.company-tabs {
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.company-tabs button {
+  min-height: 52px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.company-tabs button:hover {
+  background: var(--context-wash);
+}
+.company-tabs button[aria-pressed='true'] {
+  background: var(--accent-wash);
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.battlecard-summary {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+  border-radius: 0;
+}
+.battlecard-summary h2 {
+  font:
+    38px/1.15 Georgia,
+    serif;
+  letter-spacing: -0.7px;
+}
+.battlecard-summary p {
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 70ch;
+}
+.battlecard-fit {
+  gap: 0;
+}
+.battlecard-fit > .panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 22px 24px 22px 0;
+}
+.battlecard-fit > .panel + .panel {
+  border-left: 1px solid var(--border);
+  padding-left: 24px;
+  padding-right: 0;
+}
+.battlecard-fit h2,
+.battle-details h2 {
+  font:
+    24px/1.3 Georgia,
+    serif;
+}
+.battle-details {
+  gap: 24px;
+}
+.battle-details > .panel {
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 22px 0;
+  background: transparent;
+}
+.objection summary {
+  min-height: 44px;
+}
+.objection p {
+  font-size: 14px;
+}
+.position-statement {
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+}
+.position-statement p {
+  font:
+    22px/1.5 Georgia,
+    serif;
+}
+.workflow-intro {
+  padding: 24px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  gap: 18px;
+}
+.workflow-intro h2 {
+  font:
+    32px/1.2 Georgia,
+    serif;
+  letter-spacing: -0.5px;
+}
+.workflow-intro p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 76ch;
+  line-height: 1.8;
+}
+.workflow-intro > svg {
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.workflow-steps {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.workflow-steps button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  min-height: 52px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+.workflow-steps button[aria-current] {
+  border-bottom-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+.ai-workspace .workspace-guidance {
+  background: var(--surface);
+  border-radius: 3px;
+  border-color: var(--border);
+}
+.workspace-guidance summary,
+.local-project-context summary,
+.json-import summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--accent);
+}
+.research-form > div:first-child h2,
+.research-evidence-layout h2 {
+  font:
+    27px/1.25 Georgia,
+    serif;
+}
+.research-form input,
+.research-form select,
+.research-search input {
+  min-height: 44px;
+  border-radius: 3px;
+}
+.research-form textarea,
+.json-label textarea {
+  border-radius: 3px;
+}
+.research-form label,
+.research-search,
+.json-label {
+  font-size: 13px;
+}
+.research-form label > span {
+  color: var(--muted);
+}
+.research-form .footnote {
+  font-size: 13px;
+}
+.research-evidence-layout {
+  gap: 24px;
+}
+.local-project-context {
+  border-left: 3px solid var(--accent);
+}
+.simulation-stats {
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+}
+.simulation-stats .panel {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  padding: 20px;
+}
+.simulation-stats .panel:last-child {
+  border-right: 0;
+}
+.simulation-stats strong {
+  font:
+    32px/1.2 Georgia,
+    serif;
+}
+.simulation-stats span {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.analysis-navigation {
+  gap: 8px;
+}
+.analysis-navigation button {
+  min-height: 44px;
+  border-radius: 3px;
+  color: var(--ink);
+}
+.analysis-navigation button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.analysis-item {
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 24px;
+}
+.analysis-item h3 {
+  font:
+    25px/1.3 Georgia,
+    serif;
+}
+.analysis-statement {
+  font-size: 15px;
+}
+.analysis-confidence {
+  border-radius: 3px;
+}
+.analysis-detail summary {
+  min-height: 44px;
+}
+.user-evidence-dialog {
+  background: var(--surface);
+  border-radius: 3px;
+}
+.user-evidence-dialog .evidence-header {
+  background: var(--surface);
+}
+.user-evidence-dialog .evidence-header h2 {
+  min-width: 0;
+  font:
+    26px/1.25 Georgia,
+    serif;
+}
+.user-evidence-dialog .evidence-header h2 > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+@media (max-width: 1099px) {
+  .sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform var(--motion-panel);
+  }
+  .sidebar-open {
+    transform: none;
+    visibility: visible;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #17272366;
+    z-index: 25;
+  }
+  .app-body {
+    margin-left: 0;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .project-selector select {
+    width: clamp(150px, calc(100vw - 310px), 400px);
+  }
+  .toast {
+    left: 24px;
+  }
+  .battlecard-fit > .panel + .panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+  }
+  .battlecard-fit > .panel {
+    padding-right: 0;
+  }
+}
+@media (max-width: 700px) {
+  .project-selector select {
+    width: clamp(100px, calc(100vw - 235px), 360px);
+  }
+  .battlecard-summary h2 {
+    font-size: 32px;
+  }
+  .battlecard-summary p {
+    font-size: 14px;
+  }
+  .workflow-intro h2 {
+    font-size: 28px;
+  }
+  .workflow-intro {
+    padding: 20px 0;
+  }
+  .workflow-intro > div {
+    flex-basis: calc(100% - 50px);
+  }
+  .workflow-steps {
+    border: 0;
+    gap: 6px;
+  }
+  .workflow-steps button {
+    border: 1px solid var(--border);
+    border-left: 3px solid transparent;
+  }
+  .workflow-steps button[aria-current] {
+    border-left-color: var(--accent);
+    border-bottom-color: var(--border);
+  }
+  .simulation-stats .panel {
+    padding: 14px 10px;
+  }
+  .analysis-item {
+    padding: 20px 16px;
+  }
+  .user-evidence-dialog .evidence-header h2 {
+    font-size: 22px;
+  }
 }

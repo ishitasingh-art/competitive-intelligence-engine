@@ -1,0 +1,76 @@
+{
+  "profile": {
+    "route": "recommendations",
+    "viewport": "390x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2240,
+      "cls": 0.36512820512820515,
+      "longTasks": [189, 83, 68, 143],
+      "fcp": 1652,
+      "sourcePaintMs": 119.79999999701977,
+      "interaction": null
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2188,
+      "cls": 0,
+      "longTasks": [166, 81, 57, 149],
+      "fcp": 1640,
+      "sourcePaintMs": 267.09999999403954,
+      "interaction": null
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2516,
+      "cls": 0,
+      "longTasks": [264, 128, 64, 235],
+      "fcp": 1764,
+      "sourcePaintMs": 172.89999999850988,
+      "interaction": null
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2120,
+      "cls": 0.36512820512820515,
+      "longTasks": [194, 97, 57, 119],
+      "fcp": 1608,
+      "sourcePaintMs": 153.5,
+      "interaction": null
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2292,
+      "cls": 0.36512820512820515,
+      "longTasks": [221, 123, 123],
+      "fcp": 1780,
+      "sourcePaintMs": 210.10000000149012,
+      "interaction": null
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2348,
+      "cls": 0,
+      "longTasks": [212, 106, 78, 143],
+      "fcp": 1648,
+      "sourcePaintMs": 212.5,
+      "interaction": null
+    }
+  ]
+}

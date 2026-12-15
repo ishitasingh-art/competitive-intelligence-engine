@@ -1028,21 +1028,21 @@ main {
 }
 .benchmark-table thead th {
   padding: 22px 17px;
-  background: #fcfcfd;
+  background: var(--surface);
   width: 21%;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 .benchmark-table thead th:first-child {
   width: 16%;
-  color: #606a7f;
+  color: var(--muted);
   font-size: 12px;
 }
 .table-subtitle {
   display: block;
   font-size: 10px;
   font-weight: 400;
-  color: #606a7f;
+  color: var(--muted);
   margin-top: 5px;
 }
 .table-company {
@@ -1055,16 +1055,16 @@ main {
 .benchmark-table td,
 .benchmark-table tbody th {
   padding: 19px 17px;
-  border-bottom: 1px solid #eceef4;
+  border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 .benchmark-table tbody th {
   font-size: 12px;
-  color: #606a7f;
+  color: var(--muted);
   min-width: 155px;
 }
 .benchmark-table td p {
-  color: #4c5871;
+  color: var(--muted);
   font-size: 12px;
   margin-bottom: 8px;
 }
@@ -1073,7 +1073,7 @@ main {
   white-space: normal;
 }
 .benchmark-table .baseline-cell {
-  background: #faf8ff;
+  background: var(--context-wash);
 }
 .benchmark-table .source-button,
 .benchmark-table .no-source {
@@ -1084,7 +1084,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #606a7f;
+  color: var(--muted);
   font-size: 11px;
 }
 .info-note {
@@ -1379,18 +1379,18 @@ main {
   display: flex;
   align-items: center;
   gap: 9px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   padding: 10px 15px;
   border-radius: 7px;
   font-size: 13px;
-  color: #606a7f;
+  color: var(--muted);
 }
 .company-tabs button[aria-pressed='true'] {
-  border-color: #a998d7;
-  background: #f5f2fc;
-  color: #67528c;
-  box-shadow: 0 0 0 1px #d9ceee40;
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--ink);
+  box-shadow: none;
 }
 .battlecard-summary {
   display: flex;
@@ -1417,7 +1417,7 @@ main {
 .content-list {
   padding: 0 0 0 17px;
   font-size: 14px;
-  color: #606a7f;
+  color: var(--muted);
   line-height: 1.95;
   margin: 18px 0 0;
 }
@@ -1445,7 +1445,7 @@ main {
 }
 .discovery-list {
   padding-left: 20px;
-  color: #7a708f;
+  color: var(--muted);
   line-height: 1.9;
   font-size: 14px;
 }
@@ -1454,9 +1454,9 @@ main {
   margin: 13px 0;
 }
 .position-statement {
-  background: #f8f6fc;
+  background: var(--context-wash);
   padding: 16px;
-  border: 1px solid #eee8f7;
+  border: 1px solid var(--border);
   border-radius: 6px;
   margin-top: 24px;
 }
@@ -2667,7 +2667,7 @@ main {
   align-items: flex-start;
   gap: 14px;
   margin: 24px 0;
-  color: #6b50b0;
+  color: var(--accent);
 }
 .workflow-intro > div {
   flex: 1;
@@ -2693,16 +2693,16 @@ main {
   flex: 1;
   min-width: 0;
   padding: 12px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 7px;
   font-size: 12px;
   text-align: left;
 }
 .workflow-steps button[aria-current] {
-  border-color: #a998d8;
-  background: #f0ecfc;
-  color: #5e4bc5;
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent);
   font-weight: 600;
 }
 .research-form {
@@ -2719,7 +2719,7 @@ main {
   gap: 7px;
   font-size: 12px;
   font-weight: 550;
-  color: #424e64;
+  color: var(--ink);
   min-width: 0;
 }
 .research-form input,
@@ -2727,13 +2727,13 @@ main {
 .research-form select,
 .json-label textarea,
 .research-search input {
-  background: #fff;
-  border: 1px solid #cbd0dd;
+  background: var(--surface);
+  border: 1px solid #9daba0;
   border-radius: 6px;
   padding: 10px 11px;
   width: 100%;
   min-width: 0;
-  color: #28354f;
+  color: var(--ink);
   font-size: 13px;
 }
 .research-form textarea,
@@ -2745,7 +2745,7 @@ main {
   font-size: 11px;
   line-height: 1.7;
   font-weight: 400;
-  color: #606a7f;
+  color: var(--muted);
 }
 .form-grid {
   display: grid;
@@ -2769,7 +2769,7 @@ main {
 }
 .competitor-input legend {
   font-size: 12px;
-  color: #606a7f;
+  color: var(--muted);
   padding: 0 6px;
 }
 .competitor-input .text-link {
@@ -2823,7 +2823,7 @@ main {
 .local-project-context summary,
 .workspace-guidance summary {
   font-size: 12px;
-  color: #5f4c9e;
+  color: var(--accent);
   cursor: pointer;
 }
 .research-metadata {
@@ -2833,7 +2833,7 @@ main {
 }
 .research-metadata dt {
   font-size: 11px;
-  color: #606a7f;
+  color: var(--muted);
   font-weight: 600;
   margin-top: 12px;
 }
@@ -2881,7 +2881,7 @@ main {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  color: #5f4c9e;
+  color: var(--accent);
 }
 .json-import .footnote {
   margin-bottom: 10px;
@@ -2951,9 +2951,9 @@ main {
 .untrusted-quote {
   margin: 12px 0;
   padding: 12px 16px;
-  border-left: 3px solid #b5a4e4;
-  background: #f8f6fc;
-  color: #4f4664;
+  border-left: 3px solid var(--accent);
+  background: var(--context-wash);
+  color: var(--ink);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: 12px;
@@ -2990,7 +2990,7 @@ main {
 }
 .simulation-stats span {
   font-size: 11px;
-  color: #606a7f;
+  color: var(--muted);
   display: block;
   margin-top: 5px;
 }
@@ -3002,7 +3002,7 @@ main {
 }
 .analysis-navigation button {
   border: 1px solid var(--border);
-  background: white;
+  background: var(--surface);
   border-radius: 6px;
   padding: 10px;
   font-size: 11px;
@@ -3013,13 +3013,13 @@ main {
   text-align: left;
 }
 .analysis-navigation button[aria-pressed='true'] {
-  border-color: #a998d8;
-  background: #efebfb;
-  color: #5f4c9e;
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent);
   font-weight: 600;
 }
 .analysis-navigation span {
-  background: #f0edf6;
+  background: var(--context-wash);
   border-radius: 4px;
   padding: 2px 6px;
 }
@@ -3042,8 +3042,8 @@ main {
 .analysis-confidence {
   font-size: 12px;
   line-height: 1.9;
-  background: #f8f9fc;
-  border: 1px solid #e9ecf2;
+  background: var(--context-wash);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 12px;
   margin: 16px 0;
@@ -3054,7 +3054,7 @@ main {
   gap: 12px;
   flex-wrap: wrap;
   font-size: 11px;
-  color: #606a7f;
+  color: var(--muted);
 }
 .analysis-detail {
   margin-top: 18px;
@@ -3078,7 +3078,7 @@ main {
 .analysis-item .action-detail ul {
   padding-left: 20px;
   font-size: 12px;
-  color: #606a7f;
+  color: var(--muted);
   line-height: 1.9;
 }
 .workspace-guidance {
@@ -3086,7 +3086,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 17px;
-  background: #fff;
+  background: var(--surface);
 }
 @media (max-width: 1100px) {
   .research-evidence-layout {
@@ -3192,7 +3192,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 12px;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
 }

@@ -7,10 +7,12 @@ export default function Battlecards({
   project,
   onEvidence,
   initialCompetitor,
+  onSelectionChange,
 }: {
   project: Project;
   onEvidence: (ids: string[]) => void;
   initialCompetitor?: string;
+  onSelectionChange: (ids: string[]) => void;
 }) {
   const competitors = project.competitors.filter((c) => c.role === 'competitor');
   const [selected, setSelected] = useState(
@@ -22,17 +24,33 @@ export default function Battlecards({
     <>
       <div className="company-tabs" role="group" aria-label="Select a battlecard">
         {competitors.map((c) => (
-          <button key={c.id} aria-pressed={selected === c.id} onClick={() => setSelected(c.id)}>
+          <button
+            key={c.id}
+            aria-pressed={selected === c.id}
+            aria-controls="selected-battlecard"
+            onClick={() => {
+              setSelected(c.id);
+              onSelectionChange(
+                project.battlecards.find((card) => card.competitorId === c.id)!.evidenceIds,
+              );
+            }}
+          >
             <CompanyMark company={c} small />
             <span>{c.name}</span>
           </button>
         ))}
       </div>
-      <Panel className="battlecard-summary">
+      <section
+        className="panel battlecard-summary"
+        id="selected-battlecard"
+        aria-labelledby="battlecard-title"
+      >
         <CompanyMark company={company} />
         <div>
           <div className="inline-heading">
-            <h2>{company.name}</h2>
+            <h2 id="battlecard-title" aria-live="polite" aria-atomic="true">
+              {company.name}
+            </h2>
             <Badge tone="purple">
               {project.synthetic
                 ? 'Synthetic battlecard'
@@ -42,8 +60,8 @@ export default function Battlecards({
           <p>{card.summary}</p>
         </div>
         <Sources ids={card.evidenceIds} onOpen={onEvidence} />
-      </Panel>
-      <div className="two-column">
+      </section>
+      <div className="two-column battlecard-fit">
         <Panel>
           <SectionTitle
             title="Where we can win"

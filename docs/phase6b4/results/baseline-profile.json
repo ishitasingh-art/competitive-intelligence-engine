@@ -1,0 +1,240 @@
+{
+  "baseline": "4808fe8",
+  "profile": "1440x1000, 4x CPU, 150ms latency, 200000B/s download, 93750B/s upload, cold contexts, cache disabled, reduced motion",
+  "runs": [
+    {
+      "route": "overview",
+      "iteration": 1,
+      "lcp": 2368,
+      "cls": 0.05048098849826389,
+      "shifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcp": 1768,
+      "hiddenWorkspaceNodes": 76
+    },
+    {
+      "route": "overview",
+      "iteration": 2,
+      "lcp": 2416,
+      "cls": 0.05048098849826389,
+      "shifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcp": 1776,
+      "hiddenWorkspaceNodes": 76
+    },
+    {
+      "route": "overview",
+      "iteration": 3,
+      "lcp": 2236,
+      "cls": 0.05048098849826389,
+      "shifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcp": 1656,
+      "hiddenWorkspaceNodes": 76
+    },
+    {
+      "route": "recommendations",
+      "iteration": 1,
+      "lcp": 2144,
+      "cls": 0.0517,
+      "shifts": [
+        {
+          "value": 0.0517,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcp": 1588,
+      "hiddenWorkspaceNodes": 76
+    },
+    {
+      "route": "recommendations",
+      "iteration": 2,
+      "lcp": 2192,
+      "cls": 0.0517,
+      "shifts": [
+        {
+          "value": 0.0517,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcp": 1620,
+      "hiddenWorkspaceNodes": 76
+    },
+    {
+      "route": "recommendations",
+      "iteration": 3,
+      "lcp": 2100,
+      "cls": 0.0517,
+      "shifts": [
+        {
+          "value": 0.0517,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ],
+      "fcp": 1600,
+      "hiddenWorkspaceNodes": 76
+    }
+  ]
+}

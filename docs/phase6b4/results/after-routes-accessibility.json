@@ -1,0 +1,242 @@
+[
+  {
+    "route": "overview",
+    "width": 1440,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "benchmarking",
+    "width": 1440,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "positioning",
+    "width": 1440,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "opportunities",
+    "width": 1440,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "battlecards",
+    "width": 1440,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "recommendations",
+    "width": 1440,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 1440,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 1440,
+    "state": "evidence",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 1440,
+    "state": "results",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 1440,
+    "state": "source inspector",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "overview",
+    "width": 768,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "benchmarking",
+    "width": 768,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "positioning",
+    "width": 768,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "opportunities",
+    "width": 768,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "battlecards",
+    "width": 768,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "recommendations",
+    "width": 768,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 768,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 768,
+    "state": "evidence",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 768,
+    "state": "results",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 768,
+    "state": "source inspector",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "overview",
+    "width": 390,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "benchmarking",
+    "width": 390,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "positioning",
+    "width": 390,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "opportunities",
+    "width": 390,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "battlecards",
+    "width": 390,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "recommendations",
+    "width": 390,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 390,
+    "state": "default",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 390,
+    "state": "evidence",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 390,
+    "state": "results",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "ai-workspace",
+    "width": 390,
+    "state": "source inspector",
+    "overflow": 0,
+    "violations": [],
+    "incomplete": []
+  }
+]

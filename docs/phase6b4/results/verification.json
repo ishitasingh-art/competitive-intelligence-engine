@@ -1,0 +1,37 @@
+{
+  "baseline": "4808fe842d96add06fae59446f2f9f6b3ad50984",
+  "branch": "phase-6b4-experience-refinement",
+  "changedExistingFiles": [
+    "AGENTS.md",
+    "src/App.tsx",
+    "src/components/ai/AnalysisResults.tsx",
+    "src/components/strategy/ReadingFrame.tsx",
+    "src/fieldnote.css",
+    "src/modules/Battlecards.tsx",
+    "src/strategic-stories.css",
+    "src/styles.css"
+  ],
+  "originalTestFilesUnmodified": 19,
+  "newBrowserCases": 12,
+  "unitIntegrationPassed": 167,
+  "fullBrowserRun": {
+    "executed": 138,
+    "passed": 136,
+    "failed": 2,
+    "cause": "Same information-note bold-label contrast regression; product CSS corrected."
+  },
+  "finalBrowserRerun": {
+    "passed": 16,
+    "includes": "All 12 new cases plus both affected original cases in both projects"
+  },
+  "finalPagesPassed": 10,
+  "allReviewMarkdownLocalLinksResolve": true,
+  "boundedCredentialPatternScan": {
+    "files": 35,
+    "matches": 0,
+    "limitation": "Pattern scan and existing Pages artifact verifier are not comprehensive secret-detection guarantees."
+  },
+  "presentationModeStarted": false,
+  "deploymentSettingsChanged": false,
+  "paidAICallsMade": false
+}
