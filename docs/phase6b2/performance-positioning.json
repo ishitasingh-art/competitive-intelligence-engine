@@ -1,0 +1,127 @@
+{
+  "profile": {
+    "route": "positioning",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2436,
+      "cls": 0.03849619249131945,
+      "longTasks": [252, 128, 56, 153],
+      "fcp": 1880,
+      "sourcePaintMs": 134.19999999925494,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2520,
+      "cls": 0.04254984049479167,
+      "longTasks": [286, 122, 96, 50, 162],
+      "fcp": 1796,
+      "sourcePaintMs": 193.19999999925494,
+      "companySelectionPaintMs": 38.399999998509884,
+      "selectionLayout": {
+        "before": {
+          "x": 811.796875,
+          "y": 350.78125,
+          "width": 592.1875,
+          "height": 1171.234375
+        },
+        "after": {
+          "x": 811.796875,
+          "y": 350.78125,
+          "width": 592.1875,
+          "height": 1171.234375
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2216,
+      "cls": 0.04254984049479167,
+      "longTasks": [212, 97, 78, 135],
+      "fcp": 1644,
+      "sourcePaintMs": 123.89999999850988,
+      "companySelectionPaintMs": 30.600000001490116,
+      "selectionLayout": {
+        "before": {
+          "x": 811.796875,
+          "y": 350.78125,
+          "width": 592.1875,
+          "height": 1171.234375
+        },
+        "after": {
+          "x": 811.796875,
+          "y": 350.78125,
+          "width": 592.1875,
+          "height": 1171.234375
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2276,
+      "cls": 0.03849619249131945,
+      "longTasks": [223, 102, 70, 193],
+      "fcp": 1664,
+      "sourcePaintMs": 137.10000000149012,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2220,
+      "cls": 0.03849619249131945,
+      "longTasks": [212, 105, 65, 155],
+      "fcp": 1632,
+      "sourcePaintMs": 138.70000000298023,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2164,
+      "cls": 0.04254984049479167,
+      "longTasks": [212, 89, 63, 133],
+      "fcp": 1604,
+      "sourcePaintMs": 139.30000000074506,
+      "companySelectionPaintMs": 32.600000001490116,
+      "selectionLayout": {
+        "before": {
+          "x": 811.796875,
+          "y": 350.78125,
+          "width": 592.1875,
+          "height": 1171.234375
+        },
+        "after": {
+          "x": 811.796875,
+          "y": 350.78125,
+          "width": 592.1875,
+          "height": 1171.234375
+        },
+        "documentOverflow": 0
+      }
+    }
+  ],
+  "baselineCommit": "7b0a2d87ac034a42e765a10db2cc29b0450c582a",
+  "afterBranch": "phase-6b2-interactive-intelligence",
+  "notice": "Three cold runs per version on a virtualised host, not field performance, INP or a usability study."
+}

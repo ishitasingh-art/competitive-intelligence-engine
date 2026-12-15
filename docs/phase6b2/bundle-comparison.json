@@ -1,0 +1,74 @@
+{
+  "before": {
+    "files": [
+      {
+        "path": "assets/commerce-D6z_YOPD.js",
+        "rawBytes": 32701,
+        "gzipBytes": 10518
+      },
+      {
+        "path": "assets/demo-CGTjAKNC.js",
+        "rawBytes": 17552,
+        "gzipBytes": 5883
+      },
+      {
+        "path": "assets/index-DH95P_dr.css",
+        "rawBytes": 58923,
+        "gzipBytes": 12188
+      },
+      {
+        "path": "assets/index-q7QFvIiE.js",
+        "rawBytes": 432277,
+        "gzipBytes": 129994
+      },
+      {
+        "path": "favicon.svg",
+        "rawBytes": 295,
+        "gzipBytes": 212
+      },
+      {
+        "path": "index.html",
+        "rawBytes": 872,
+        "gzipBytes": 469
+      }
+    ],
+    "totalRawBytes": 542620,
+    "totalGzipBytes": 159264
+  },
+  "after": {
+    "files": [
+      {
+        "path": "assets/commerce-CMbMlXHE.js",
+        "rawBytes": 32701,
+        "gzipBytes": 10518
+      },
+      {
+        "path": "assets/demo-COwjiagm.js",
+        "rawBytes": 17552,
+        "gzipBytes": 5882
+      },
+      {
+        "path": "assets/index-CCaFCXNy.js",
+        "rawBytes": 443428,
+        "gzipBytes": 132406
+      },
+      {
+        "path": "assets/index-DMi1RDgz.css",
+        "rawBytes": 69098,
+        "gzipBytes": 13914
+      },
+      {
+        "path": "favicon.svg",
+        "rawBytes": 295,
+        "gzipBytes": 212
+      },
+      {
+        "path": "index.html",
+        "rawBytes": 872,
+        "gzipBytes": 470
+      }
+    ],
+    "totalRawBytes": 563946,
+    "totalGzipBytes": 163402
+  }
+}

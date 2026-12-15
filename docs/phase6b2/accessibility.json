@@ -1,0 +1,245 @@
+{
+  "notice": "Configured axe rules and scripted layout checks only; not human usability or accessibility certification.",
+  "scans": [
+    {
+      "width": 1440,
+      "project": "research",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "research",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "research",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "state": "selected DNA and expanded limitations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "state": "selected company source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "state": "gaps with expanded context and state definitions",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    }
+  ]
+}

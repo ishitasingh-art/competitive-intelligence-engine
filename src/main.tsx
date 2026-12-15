@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles.css';
 import './fieldnote.css';
+import './intelligence-lab.css';
 
 class ApplicationBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };

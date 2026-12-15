@@ -1,0 +1,85 @@
+{
+  "profile": {
+    "route": "overview",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2552,
+      "cls": 0.05048098849826389,
+      "longTasks": [240, 139, 81, 91, 146],
+      "fcp": 1824,
+      "sourcePaintMs": 143,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2188,
+      "cls": 0.05048098849826389,
+      "longTasks": [202, 90, 75, 145],
+      "fcp": 1568,
+      "sourcePaintMs": 197.30000000074506,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2404,
+      "cls": 0.05048098849826389,
+      "longTasks": [257, 144, 74, 128],
+      "fcp": 1808,
+      "sourcePaintMs": 137,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2364,
+      "cls": 0.05048098849826389,
+      "longTasks": [232, 172, 63, 155],
+      "fcp": 1720,
+      "sourcePaintMs": 145.80000000074506,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2312,
+      "cls": 0.05048098849826389,
+      "longTasks": [250, 109, 91, 152],
+      "fcp": 1684,
+      "sourcePaintMs": 172.79999999701977,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2524,
+      "cls": 0.05048098849826389,
+      "longTasks": [296, 126, 59, 141],
+      "fcp": 1900,
+      "sourcePaintMs": 148.30000000074506,
+      "companySelectionPaintMs": null,
+      "selectionLayout": null
+    }
+  ],
+  "baselineCommit": "7b0a2d87ac034a42e765a10db2cc29b0450c582a",
+  "afterBranch": "phase-6b2-interactive-intelligence",
+  "notice": "Three cold runs per version on a virtualised host, not field performance, INP or a usability study."
+}

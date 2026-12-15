@@ -46,3 +46,7 @@
 ## Phase 6B.1 authorization
 
 - Owner approved Concept A / Fieldnote with purposeful exploration for the Intelligence Briefing, Evidence Explorer and shared foundations only. Work on `phase-6b1-editorial-briefing`. Keep Phase 6A research and prior branches. No merge or deployment is authorized. No new dependencies, analytical scores/data, live AI, external services or backend exposure. Preserve routes, validators, unknown/conflict states, exports and local drafts. Later landscape/Messaging DNA, reading/presentation, strategy workspace and report builder work is not included. Add meaningful interaction tests, run all relevant existing suites, and document before/after visual and bundle observations separately from human usability validation.
+
+## Phase 6B.2 authorization
+
+- Phase 6B.1 is approved as the foundation. Build Interactive Competitive Landscape, connected company selection and Messaging DNA, and an Evidence Gap Explorer on `phase-6b2-interactive-intelligence` from `phase-6b1-editorial-briefing`. Reuse the evidence dock and citation index. Preserve all data/coordinates, models, calculations, validators, privacy/export/draft behavior, provider restrictions, existing tests and deployment settings. No new numerical analysis, invented research, heavy libraries, paid/live AI, merge, deployment or Phase 6B.3. Add interaction/accessibility coverage, desktop/tablet/phone captures and an honest comparison with the Phase 6B.1 artifact/timing baseline, investigate regressions, then push this review branch.

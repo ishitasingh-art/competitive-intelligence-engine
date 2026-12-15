@@ -1,67 +1,37 @@
+import { useState } from 'react';
+import CompetitiveLandscape from '../components/landscape/CompetitiveLandscape';
+import MessagingDNA from '../components/landscape/MessagingDNA';
 import type { Project } from '../lib/models';
-import { Badge, CompanyMark, Panel, SectionTitle, Sources } from '../components/ui';
+import { Badge, Panel, SectionTitle, Sources } from '../components/ui';
 
 export default function Positioning({
   project,
   onEvidence,
+  onCompanyChange,
 }: {
   project: Project;
   onEvidence: (ids: string[]) => void;
+  onCompanyChange: (ids: string[]) => void;
 }) {
+  const [selectedId, setSelectedId] = useState(project.productId);
+  const selected =
+    project.competitors.find((company) => company.id === selectedId) ?? project.competitors[0];
   return (
     <>
-      <div className="positioning-layout">
-        <Panel className="matrix-panel">
-          <SectionTitle eyebrow="POSITIONING MAP" title="The space between the stories">
-            <Badge tone="purple">
-              {project.synthetic ? 'Synthetic interpretation' : 'Editorial interpretation'}
-            </Badge>
-          </SectionTitle>
-          <p className="muted">
-            Illustrative editorial placement. Coordinates are subjective, not measured scores.
-          </p>
-          <div
-            className="position-map"
-            role="img"
-            aria-label={
-              project.synthetic
-                ? 'Illustrative map: Cartwise favors packaged self-service, Openlane favors flexibility, Meridian favors complex operations, Northstar sits between approaches.'
-                : 'Editorial positioning map of Salesforce, Shopify Plus, Adobe Commerce and BigCommerce. Coordinates are subjective and unmeasured. Read the methodology and company rationales below.'
-            }
-          >
-            <span className="quadrant q-top-left">ENGINEERING-LED</span>
-            <span className="quadrant q-top-right">FLEXIBLE SELF-SERVICE</span>
-            <span className="quadrant q-bottom-left">GUIDED OPERATIONS</span>
-            <span className="quadrant q-bottom-right">PACKAGED LAUNCH</span>
-            <div className="map-axis horizontal" />
-            <div className="map-axis vertical" />
-            {project.competitors.map((c) => (
-              <span
-                key={c.id}
-                className={`map-dot map-${c.color}`}
-                style={{
-                  left: `${c.positioning.selfServe}%`,
-                  bottom: `${c.positioning.flexibility}%`,
-                }}
-              >
-                <CompanyMark company={c} small />
-                <span>{c.name.replace(' Commerce', '').replace(' Cloud', '')}</span>
-              </span>
-            ))}
-          </div>
-          <div className="axis-caption">
-            <span>Guided / engineering-led</span>
-            <span>Self-service →</span>
-          </div>
-          <p className="map-y-label">
-            Vertical axis: more implementation flexibility toward the top
-          </p>
-          <Sources
-            ids={project.summaryEvidenceIds || ['NS-01', 'CW-01', 'MD-01', 'OL-01']}
-            onOpen={onEvidence}
-          />
-        </Panel>
+      <div className="intelligence-lab-layout">
+        <CompetitiveLandscape
+          project={project}
+          selected={selected}
+          onSelect={(id) => {
+            setSelectedId(id);
+            onCompanyChange(project.competitors.find((company) => company.id === id)!.evidenceIds);
+          }}
+        />
+        <MessagingDNA project={project} company={selected} onEvidence={onEvidence} />
+      </div>
+      <div className="positioning-strategy-context">
         <Panel className="narrative-panel">
+          <span className="eyebrow">Our baseline strategy · Separate from selected company</span>
           <SectionTitle
             eyebrow="MESSAGING OPPORTUNITY"
             title={project.narrative?.title || 'Make the audience unmistakable.'}
@@ -105,43 +75,6 @@ export default function Positioning({
           </details>
         </Panel>
       )}
-      <SectionTitle title="How each platform tells its story">
-        {project.synthetic
-          ? 'Headlines are invented observations. Themes and positioning assessments are synthetic interpretations.'
-          : 'Headlines quote vendor language. Audience descriptions summarize source materials; themes and assessments are editorial interpretations, not measured performance.'}
-      </SectionTitle>
-      <div className="messaging-grid">
-        {project.competitors.map((c) => (
-          <Panel key={c.id}>
-            <div className="inline-heading">
-              <CompanyMark company={c} small />
-              <h3>{c.name}</h3>
-            </div>
-            <blockquote>“{c.headline}”</blockquote>
-            <span className="eyebrow">TARGET AUDIENCE</span>
-            <p>{c.audience}</p>
-            <div className="theme-list">
-              {c.themes.map((theme) => (
-                <Badge key={theme}>{theme}</Badge>
-              ))}
-            </div>
-            <div className="message-assessment">
-              <strong>What stands out</strong>
-              <p>{c.strength}</p>
-              <strong>The question to resolve</strong>
-              <p>{c.watchout}</p>
-            </div>
-            <Sources
-              ids={
-                project.synthetic
-                  ? c.evidenceIds.filter((id) => id.endsWith('03') || id.endsWith('01'))
-                  : c.evidenceIds
-              }
-              onOpen={onEvidence}
-            />
-          </Panel>
-        ))}
-      </div>
     </>
   );
 }

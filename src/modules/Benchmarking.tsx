@@ -1,3 +1,4 @@
+import EvidenceGapExplorer from '../components/landscape/EvidenceGapExplorer';
 import { useState } from 'react';
 import { Info, SlidersHorizontal } from 'lucide-react';
 import type { Project } from '../lib/models';
@@ -161,6 +162,7 @@ export default function Benchmarking({
           capability is absent.
         </p>
       </div>
+      <EvidenceGapExplorer key={project.id} project={project} onEvidence={onEvidence} />
     </>
   );
 }

@@ -527,7 +527,14 @@ export default function App() {
                     <Benchmarking project={project} onEvidence={setEvidenceSelection} />
                   )}
                   {routeName === 'positioning' && (
-                    <Positioning project={project} onEvidence={setEvidenceSelection} />
+                    <Positioning
+                      key={project.id}
+                      project={project}
+                      onEvidence={setEvidenceSelection}
+                      onCompanyChange={(ids) => {
+                        if (evidenceSelection !== null) setEvidenceSelection(ids);
+                      }}
+                    />
                   )}
                   {routeName === 'opportunities' && (
                     <Opportunities project={project} onEvidence={setEvidenceSelection} />
