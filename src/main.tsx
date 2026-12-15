@@ -5,6 +5,7 @@ import App from './App';
 import './styles.css';
 import './fieldnote.css';
 import './intelligence-lab.css';
+import './strategic-stories.css';
 
 class ApplicationBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };

@@ -1,0 +1,558 @@
+{
+  "notice": "Read-only follow-up to investigate source-opening/CLS observations; same cold profile, three runs/version. Duration metrics are CDP counters in seconds, not INP or field results.",
+  "runs": [
+    {
+      "route": "overview",
+      "iteration": 1,
+      "label": "before",
+      "paintMs": 152.10000000149012,
+      "metricDelta": {
+        "LayoutDuration": 0.029515000000000013,
+        "RecalcStyleDuration": 0.019548999999999997,
+        "ScriptDuration": 0.06365500000000002,
+        "TaskDuration": 0.16137199999999985,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "overview",
+      "iteration": 1,
+      "label": "after",
+      "paintMs": 169.10000000149012,
+      "metricDelta": {
+        "LayoutDuration": 0.034134,
+        "RecalcStyleDuration": 0.02685,
+        "ScriptDuration": 0.07742099999999996,
+        "TaskDuration": 0.1792100000000001,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "overview",
+      "iteration": 2,
+      "label": "after",
+      "paintMs": 135.39999999850988,
+      "metricDelta": {
+        "LayoutDuration": 0.02421900000000002,
+        "RecalcStyleDuration": 0.018801,
+        "ScriptDuration": 0.06908000000000003,
+        "TaskDuration": 0.14511200000000013,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "overview",
+      "iteration": 2,
+      "label": "before",
+      "paintMs": 93.89999999850988,
+      "metricDelta": {
+        "LayoutDuration": 0.02077599999999999,
+        "RecalcStyleDuration": 0.007715,
+        "ScriptDuration": 0.03798499999999999,
+        "TaskDuration": 0.09742899999999999,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "overview",
+      "iteration": 3,
+      "label": "before",
+      "paintMs": 188.19999999552965,
+      "metricDelta": {
+        "LayoutDuration": 0.041905,
+        "RecalcStyleDuration": 0.02460799999999999,
+        "ScriptDuration": 0.08721000000000001,
+        "TaskDuration": 0.2045110000000001,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "overview",
+      "iteration": 3,
+      "label": "after",
+      "paintMs": 150.60000000149012,
+      "metricDelta": {
+        "LayoutDuration": 0.03524200000000002,
+        "RecalcStyleDuration": 0.020819999999999998,
+        "ScriptDuration": 0.058155999999999985,
+        "TaskDuration": 0.15714099999999998,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.05048098849826389,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 737.140625,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 737.140625,
+                "right": 1404,
+                "bottom": 803.4375,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "recommendations",
+      "iteration": 1,
+      "label": "before",
+      "paintMs": 155.39999999850988,
+      "metricDelta": {
+        "LayoutDuration": 0.05063300000000001,
+        "RecalcStyleDuration": 0.017831,
+        "ScriptDuration": 0.05370700000000006,
+        "TaskDuration": 0.16644599999999987,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.030446677517361114,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "recommendations",
+      "iteration": 1,
+      "label": "after",
+      "paintMs": 122.89999999850988,
+      "metricDelta": {
+        "LayoutDuration": 0.030090000000000006,
+        "RecalcStyleDuration": 0.020915000000000003,
+        "ScriptDuration": 0.04239800000000005,
+        "TaskDuration": 0.12818700000000005,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.0517,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "recommendations",
+      "iteration": 2,
+      "label": "after",
+      "paintMs": 181.09999999403954,
+      "metricDelta": {
+        "LayoutDuration": 0.046155,
+        "RecalcStyleDuration": 0.025254999999999993,
+        "ScriptDuration": 0.08311800000000003,
+        "TaskDuration": 0.1917660000000001,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.0517,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "recommendations",
+      "iteration": 2,
+      "label": "before",
+      "paintMs": 195.5,
+      "metricDelta": {
+        "LayoutDuration": 0.06261899999999998,
+        "RecalcStyleDuration": 0.027073,
+        "ScriptDuration": 0.07582600000000006,
+        "TaskDuration": 0.20454100000000008,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.030446677517361114,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "recommendations",
+      "iteration": 3,
+      "label": "before",
+      "paintMs": 149.69999999552965,
+      "metricDelta": {
+        "LayoutDuration": 0.038644,
+        "RecalcStyleDuration": 0.013915999999999998,
+        "ScriptDuration": 0.03874600000000006,
+        "TaskDuration": 0.130571,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.030446677517361114,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "recommendations",
+      "iteration": 3,
+      "label": "after",
+      "paintMs": 148.90000000596046,
+      "metricDelta": {
+        "LayoutDuration": 0.034559999999999994,
+        "RecalcStyleDuration": 0.02112,
+        "ScriptDuration": 0.06037400000000004,
+        "TaskDuration": 0.15740500000000002,
+        "LayoutCount": 1,
+        "RecalcStyleCount": 2
+      },
+      "startupShifts": [
+        {
+          "value": 0.0517,
+          "sources": [
+            {
+              "tag": "FOOTER",
+              "className": "page-footer",
+              "id": "",
+              "previousRect": {
+                "x": 276,
+                "y": 784.734375,
+                "width": 1128,
+                "height": 66.296875,
+                "top": 784.734375,
+                "right": 1404,
+                "bottom": 851.03125,
+                "left": 276
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baselineCommit": "b9a5cf4d7447061f9f055ec3a876091d8c484229"
+}

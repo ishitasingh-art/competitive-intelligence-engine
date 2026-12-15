@@ -1,3 +1,4 @@
+import ReadingFrame from './components/strategy/ReadingFrame';
 import { PUBLIC_PORTFOLIO } from './lib/deployment';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -537,7 +538,15 @@ export default function App() {
                     />
                   )}
                   {routeName === 'opportunities' && (
-                    <Opportunities project={project} onEvidence={setEvidenceSelection} />
+                    <ReadingFrame key={`${project.id}-${routeName}`} title="Opportunity Stories">
+                      <Opportunities
+                        project={project}
+                        onEvidence={setEvidenceSelection}
+                        onSelectionChange={(ids) => {
+                          if (evidenceSelection !== null) setEvidenceSelection(ids);
+                        }}
+                      />
+                    </ReadingFrame>
                   )}
                   {routeName === 'battlecards' && (
                     <Battlecards
@@ -548,7 +557,15 @@ export default function App() {
                     />
                   )}
                   {routeName === 'recommendations' && (
-                    <Recommendations project={project} onEvidence={setEvidenceSelection} />
+                    <ReadingFrame key={`${project.id}-${routeName}`} title="GTM Action Studio">
+                      <Recommendations
+                        project={project}
+                        onEvidence={setEvidenceSelection}
+                        onSelectionChange={(ids) => {
+                          if (evidenceSelection !== null) setEvidenceSelection(ids);
+                        }}
+                      />
+                    </ReadingFrame>
                   )}
                 </>
               ))}
