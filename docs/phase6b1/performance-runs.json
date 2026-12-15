@@ -1,0 +1,73 @@
+{
+  "profile": {
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2568,
+      "cls": 0.03094974609375,
+      "longTasks": [232, 105, 74, 52, 278],
+      "fcp": 1844,
+      "sourcePaintMs": 144.69999999925494
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2528,
+      "cls": 0.05048098849826389,
+      "longTasks": [281, 131, 77, 149],
+      "fcp": 1868,
+      "sourcePaintMs": 167.90000000223517
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2608,
+      "cls": 0.05048098849826389,
+      "longTasks": [246, 263, 61, 143],
+      "fcp": 1932,
+      "sourcePaintMs": 204.19999999925494
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2272,
+      "cls": 0.03094974609375,
+      "longTasks": [229, 102, 59, 170],
+      "fcp": 1668,
+      "sourcePaintMs": 112.80000000074506
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2380,
+      "cls": 0.03094974609375,
+      "longTasks": [208, 101, 64, 206],
+      "fcp": 1720,
+      "sourcePaintMs": 176.89999999850988
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2092,
+      "cls": 0.05048098849826389,
+      "longTasks": [188, 83, 58, 128],
+      "fcp": 1548,
+      "sourcePaintMs": 138.39999999850988
+    }
+  ],
+  "reviewDate": "2026-12-10",
+  "baselineCommit": "9b3faa0b313cbd9789ac895220c0d1b9bd0d1102",
+  "afterBranch": "phase-6b1-editorial-briefing",
+  "notice": "Three runs per version on a virtualised host; lab observations only, not field performance or a usability study."
+}

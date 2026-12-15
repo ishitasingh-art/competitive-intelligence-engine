@@ -20,7 +20,7 @@ export default function Battlecards({
   const card = project.battlecards.find((c) => c.competitorId === selected)!;
   return (
     <>
-      <div className="company-tabs" aria-label="Select a battlecard">
+      <div className="company-tabs" role="group" aria-label="Select a battlecard">
         {competitors.map((c) => (
           <button key={c.id} aria-pressed={selected === c.id} onClick={() => setSelected(c.id)}>
             <CompanyMark company={c} small />

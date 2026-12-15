@@ -37,7 +37,7 @@ export default function Benchmarking({
   return (
     <>
       <div className="toolbar">
-        <div className="segmented" aria-label="Benchmark category">
+        <div className="segmented" role="group" aria-label="Benchmark category">
           {[
             ['all', 'All dimensions'],
             ['commercial', 'Pricing & ICP'],

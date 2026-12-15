@@ -130,6 +130,7 @@ export default function App() {
   useEffect(() => {
     const handler = () => {
       setRoute(readRoute());
+      setEvidenceSelection(null);
       main.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     };
@@ -311,7 +312,7 @@ export default function App() {
             }}
           />
         )}
-        <div className="app-body">
+        <div className={`app-body${evidenceSelection !== null && !isAI ? ' evidence-open' : ''}`}>
           <header className="topbar">
             <div className="breadcrumb">
               <button
@@ -367,7 +368,12 @@ export default function App() {
               </span>
             </div>
           </header>
-          <main id="main-content" ref={main} tabIndex={-1}>
+          <main
+            id="main-content"
+            ref={main}
+            tabIndex={-1}
+            className={routeName === 'overview' ? 'briefing-page' : undefined}
+          >
             <div className="page-heading">
               <div>
                 <span className="eyebrow">{current?.eyebrow || 'WORKSPACE'}</span>
@@ -512,6 +518,9 @@ export default function App() {
                       project={project}
                       onEvidence={setEvidenceSelection}
                       navigate={navigate}
+                      onFindingChange={(ids) => {
+                        if (evidenceSelection !== null) setEvidenceSelection(ids);
+                      }}
                     />
                   )}
                   {routeName === 'benchmarking' && (

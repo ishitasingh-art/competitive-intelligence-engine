@@ -42,3 +42,7 @@
 ## v1.0.0 release authorization
 
 - The owner reviewed the deployed application and explicitly approved merging the reviewed launch branch into main after successful final checks, publishing v1.0.0, and updating repository presentation. This supersedes the earlier phase-specific no-merge gate for this release only. Preserve all earlier branches, original commits, MIT licence and attribution. Future work should use a new feature branch from main. Live AI, paid execution and public backend deployment remain unauthorized.
+
+## Phase 6B.1 authorization
+
+- Owner approved Concept A / Fieldnote with purposeful exploration for the Intelligence Briefing, Evidence Explorer and shared foundations only. Work on `phase-6b1-editorial-briefing`. Keep Phase 6A research and prior branches. No merge or deployment is authorized. No new dependencies, analytical scores/data, live AI, external services or backend exposure. Preserve routes, validators, unknown/conflict states, exports and local drafts. Later landscape/Messaging DNA, reading/presentation, strategy workspace and report builder work is not included. Add meaningful interaction tests, run all relevant existing suites, and document before/after visual and bundle observations separately from human usability validation.

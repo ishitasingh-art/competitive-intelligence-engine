@@ -1,0 +1,86 @@
+[
+  {
+    "project": "demo",
+    "route": "overview",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "demo",
+    "route": "benchmarking",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "demo",
+    "route": "positioning",
+    "violations": [],
+    "incomplete": ["color-contrast"]
+  },
+  {
+    "project": "demo",
+    "route": "opportunities",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "demo",
+    "route": "battlecards",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "demo",
+    "route": "recommendations",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "demo",
+    "route": "source-dock",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "research",
+    "route": "overview",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "research",
+    "route": "benchmarking",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "research",
+    "route": "positioning",
+    "violations": [],
+    "incomplete": ["color-contrast"]
+  },
+  {
+    "project": "research",
+    "route": "opportunities",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "research",
+    "route": "battlecards",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "research",
+    "route": "recommendations",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "project": "research",
+    "route": "source-dock",
+    "violations": [],
+    "incomplete": []
+  }
+]

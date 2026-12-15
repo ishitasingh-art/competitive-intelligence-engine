@@ -35,7 +35,7 @@ export default function Recommendations({
         </Badge>
       </div>
       <div className="toolbar">
-        <div className="segmented wrapping" aria-label="Recommendation category">
+        <div className="segmented wrapping" role="group" aria-label="Recommendation category">
           {['All actions', 'Messaging', 'Campaign', 'Enablement', 'Content'].map((value) => (
             <button
               key={value}

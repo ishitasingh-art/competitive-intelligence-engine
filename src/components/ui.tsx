@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { SyntheticContext } from '../lib/project-context';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, BookOpen, ChevronRight, CircleHelp } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronRight, CircleHelp } from 'lucide-react';
 import type { Competitor } from '../lib/models';
 
 export function Badge({
@@ -50,7 +50,7 @@ export function Sources({
     >
       <BookOpen size={14} />
       <span>{label || `${ids.length} ${synthetic ? 'demo ' : ''}sources`}</span>
-      <ArrowUpRight size={13} />
+      <ArrowRight size={13} />
     </button>
   );
 }

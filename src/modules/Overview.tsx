@@ -6,8 +6,8 @@ import {
   Layers3,
   Lightbulb,
   Target,
-  TriangleAlert,
 } from 'lucide-react';
+import IntelligenceBriefing from '../components/briefing/IntelligenceBriefing';
 import type { Project } from '../lib/models';
 import { completeness, formatDate } from '../lib/analysis';
 import {
@@ -24,10 +24,12 @@ export default function Overview({
   project,
   onEvidence,
   navigate,
+  onFindingChange,
 }: {
   project: Project;
   onEvidence: (ids: string[]) => void;
   navigate: (route: string) => void;
+  onFindingChange: (ids: string[]) => void;
 }) {
   const coverage = completeness(project.competitors);
   const competitors = project.competitors.filter((c) => c.role === 'competitor');
@@ -65,7 +67,12 @@ export default function Overview({
   ];
   return (
     <>
-      <div className="stats-grid">
+      <IntelligenceBriefing
+        project={project}
+        onEvidence={onEvidence}
+        onFindingChange={onFindingChange}
+      />
+      <div className="stats-grid briefing-stats">
         {stats.map((stat) => (
           <div className="stat-card" key={stat.label}>
             <div className="stat-top">
@@ -79,24 +86,31 @@ export default function Overview({
           </div>
         ))}
       </div>
-      <Panel className="executive-panel">
-        <div className="executive-icon">
-          <Compass size={23} />
-        </div>
-        <div className="executive-copy">
-          <div className="inline-heading">
-            <h2>The landscape, at a glance</h2>
-            <Badge tone="purple">
-              {project.synthetic ? 'Synthetic interpretation' : 'Strategic interpretation'}
-            </Badge>
+      <details className="briefing-summary">
+        <summary>
+          <h2>The landscape, at a glance</h2>
+          <span>
+            Read the full context <ArrowRight size={16} />
+          </span>
+        </summary>
+        <div className="executive-panel">
+          <div className="executive-icon">
+            <Compass size={23} />
           </div>
-          <p>{project.summary}</p>
-          <Sources
-            ids={project.summaryEvidenceIds || ['NS-01', 'CW-01', 'MD-01', 'OL-01']}
-            onOpen={onEvidence}
-          />
+          <div className="executive-copy">
+            <div className="inline-heading">
+              <Badge tone="purple">
+                {project.synthetic ? 'Synthetic interpretation' : 'Strategic interpretation'}
+              </Badge>
+            </div>
+            <p>{project.summary}</p>
+            <Sources
+              ids={project.summaryEvidenceIds || ['NS-01', 'CW-01', 'MD-01', 'OL-01']}
+              onOpen={onEvidence}
+            />
+          </div>
         </div>
-      </Panel>
+      </details>
       <SectionTitle
         eyebrow="YOUR COMPETITIVE LANDSCAPE"
         title="Three approaches. One clearer perspective."
@@ -154,54 +168,6 @@ export default function Overview({
         })}
       </div>
       <div className="insight-grid">
-        <Panel>
-          <SectionTitle
-            title="Where to pay attention"
-            action={
-              <span className="small-icon icon-amber">
-                <TriangleAlert size={17} />
-              </span>
-            }
-          />
-          {project.synthetic ? (
-            <>
-              {' '}
-              <div className="insight-item">
-                <span className="insight-dot dot-amber" />
-                <div>
-                  <h3>Enterprise depth is a real evaluation question</h3>
-                  <p>
-                    Meridian’s demo includes quote approvals. Northstar’s support is unknown—confirm
-                    fit before promising parity.
-                  </p>
-                  <Sources ids={['MD-01', 'NS-01']} onOpen={onEvidence} />
-                </div>
-              </div>
-              <div className="insight-item">
-                <span className="insight-dot dot-rose" />
-                <div>
-                  <h3>Headline prices hide different cost structures</h3>
-                  <p>
-                    Annual billing, apps, usage, and implementation make entry prices unsuitable as
-                    a total-cost ranking.
-                  </p>
-                  <Sources ids={['NS-02', 'CW-02', 'MD-02', 'OL-02']} onOpen={onEvidence} />
-                </div>
-              </div>
-            </>
-          ) : (
-            project.overviewInsights?.map((insight) => (
-              <div className="insight-item" key={insight.title}>
-                <span className="insight-dot dot-amber" />
-                <div>
-                  <h3>{insight.title}</h3>
-                  <p>{insight.body}</p>
-                  <Sources ids={insight.evidenceIds} onOpen={onEvidence} />
-                </div>
-              </div>
-            ))
-          )}
-        </Panel>
         <Panel>
           <SectionTitle
             title="Where to explore next"
