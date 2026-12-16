@@ -1383,3 +1383,11 @@ main {
     justify-content: center;
   }
 }
+
+/* The compact drawer has its own keyboard-reachable dismissal control. */
+.sidebar-dismiss {
+  min-height: 44px;
+  width: 100%;
+  margin-bottom: 18px;
+  justify-content: center;
+}

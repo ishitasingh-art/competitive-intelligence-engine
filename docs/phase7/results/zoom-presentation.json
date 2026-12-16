@@ -1,0 +1,243 @@
+{
+  "method": "Native Chromium settings zoom in an isolated profile; physical content viewport 1440x913, zoom2 gives720x456/DPR2, zoom4 gives360x228/DPR4. Compositor screenshots, not CSS zoom or DPR substitution.",
+  "rows": [
+    {
+      "factor": 2,
+      "confirmed": 2,
+      "chapter": 1,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "focus": true,
+      "headingTop": 405.578125,
+      "headingBottom": 440.578125,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 1,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmed": 2,
+      "chapter": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "focus": true,
+      "headingTop": 405.578125,
+      "headingBottom": 440.578125,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 2,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmed": 2,
+      "chapter": 3,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "focus": true,
+      "headingTop": 405.578125,
+      "headingBottom": 440.578125,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 3,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmed": 2,
+      "chapter": 4,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "focus": true,
+      "headingTop": 405.578125,
+      "headingBottom": 440.578125,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 4,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmed": 2,
+      "chapter": 5,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "focus": true,
+      "headingTop": 405.578125,
+      "headingBottom": 440.578125,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 5,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmed": 2,
+      "chapter": 6,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "focus": true,
+      "headingTop": 405.578125,
+      "headingBottom": 440.578125,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 6,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "state": "exit",
+      "focused": true
+    },
+    {
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "chapter": 1,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "focus": true,
+      "headingTop": 177.28515625,
+      "headingBottom": 212.28515625,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 1,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "chapter": 2,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "focus": true,
+      "headingTop": 177.28515625,
+      "headingBottom": 212.28515625,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 2,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "chapter": 3,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "focus": true,
+      "headingTop": 177.28515625,
+      "headingBottom": 212.28515625,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 3,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "chapter": 4,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "focus": true,
+      "headingTop": 177.28515625,
+      "headingBottom": 212.28515625,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 4,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "chapter": 5,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "focus": true,
+      "headingTop": 177.28515625,
+      "headingBottom": 212.28515625,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 5,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "chapter": 6,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "focus": true,
+      "headingTop": 142.28515625,
+      "headingBottom": 212.28515625,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 6,
+      "state": "source",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "state": "exit",
+      "focused": true
+    }
+  ]
+}

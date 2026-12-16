@@ -62,3 +62,7 @@
 ## Phase 6C authorization
 
 - Phase 6B.4 is approved. Build optional Cinematic Intelligence Presentation on `phase-6c-cinematic-presentation` directly from `0ae761d`. Six user-controlled chapters reuse existing curated records, landscape/Messaging DNA and evidence inspection. Preserve all original routes, analytical data/models/calculations/classifications, metadata/excerpts/IDs, exports/drafts/privacy/provider settings and deployment configuration. No added dependencies, paid/live AI, new analytics, slide editing, sharing, merge or deployment. Keep workspace context reversible, add meaningful tests, run the entire final unit/browser suites and Pages checks, compare against the frozen Phase 6B.4 artifact, capture desktop/tablet/mobile and report measured limitations.
+
+## Phase 7 release readiness
+
+- Phase 6C is engineering-complete. Audit and prepare release readiness on `phase-7-release-readiness` directly from `0f3e7a8`. Validate the entire journey, available Chromium/Firefox/WebKit compatibility, keyboard/zoom/motion/dialogs, performance, research/exports/drafts/privacy/provider restrictions and the complete final suite. Fix demonstrable defects only; no redesign, major analytics, dependencies or live/paid services. Compare the intended Phase 6 scope with main, prepare accurate portfolio disclosures, a real-user usability protocol with no invented outcomes, risk register, deployment/rollback checklist and evidence-based go/no-go. No merge, release tag or deployment without separate owner approval.

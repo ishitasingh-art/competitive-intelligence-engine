@@ -1,0 +1,94 @@
+{
+  "profile": {
+    "route": "ai-workspace",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2192,
+      "cls": 0,
+      "longTasks": [378, 124, 98, 175, 76, 64],
+      "fcp": 2192,
+      "sourcePaintMs": null,
+      "interaction": null,
+      "strategicNavigationMs": null,
+      "competitorSelectionPaintMs": null,
+      "presentation": null
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2156,
+      "cls": 0,
+      "longTasks": [285, 216, 58, 76],
+      "fcp": 2156,
+      "sourcePaintMs": null,
+      "interaction": null,
+      "strategicNavigationMs": null,
+      "competitorSelectionPaintMs": null,
+      "presentation": null
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2412,
+      "cls": 0,
+      "longTasks": [390, 356, 158],
+      "fcp": 2412,
+      "sourcePaintMs": null,
+      "interaction": null,
+      "strategicNavigationMs": null,
+      "competitorSelectionPaintMs": null,
+      "presentation": null
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2268,
+      "cls": 0,
+      "longTasks": [329, 195, 124],
+      "fcp": 2268,
+      "sourcePaintMs": null,
+      "interaction": null,
+      "strategicNavigationMs": null,
+      "competitorSelectionPaintMs": null,
+      "presentation": null
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 1940,
+      "cls": 0,
+      "longTasks": [304, 150, 76],
+      "fcp": 1940,
+      "sourcePaintMs": null,
+      "interaction": null,
+      "strategicNavigationMs": null,
+      "competitorSelectionPaintMs": null,
+      "presentation": null
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2036,
+      "cls": 0,
+      "longTasks": [272, 123, 83, 62],
+      "fcp": 2036,
+      "sourcePaintMs": null,
+      "interaction": null,
+      "strategicNavigationMs": null,
+      "competitorSelectionPaintMs": null,
+      "presentation": null
+    }
+  ]
+}

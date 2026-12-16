@@ -1,0 +1,99 @@
+{
+  "before": {
+    "files": [
+      {
+        "file": "assets/PresentationMode-XGFdpNYL.js",
+        "bytes": 16182,
+        "gzipBytes": 4473
+      },
+      {
+        "file": "assets/PresentationMode-biuOwMUn.css",
+        "bytes": 14176,
+        "gzipBytes": 2850
+      },
+      {
+        "file": "assets/commerce-6Xkajnvl.js",
+        "bytes": 32701,
+        "gzipBytes": 10517
+      },
+      {
+        "file": "assets/demo-Ze9AAMoA.js",
+        "bytes": 17552,
+        "gzipBytes": 5881
+      },
+      {
+        "file": "assets/index-BNGI-j1L.css",
+        "bytes": 85390,
+        "gzipBytes": 16134
+      },
+      {
+        "file": "assets/index-Dcf-LlTe.js",
+        "bytes": 456018,
+        "gzipBytes": 135825
+      },
+      {
+        "file": "favicon.svg",
+        "bytes": 295,
+        "gzipBytes": 212
+      },
+      {
+        "file": "index.html",
+        "bytes": 872,
+        "gzipBytes": 467
+      }
+    ],
+    "totalBytes": 623186,
+    "totalGzipBytes": 176359
+  },
+  "after": {
+    "files": [
+      {
+        "file": "assets/PresentationMode-CsRcpQNd.js",
+        "bytes": 16182,
+        "gzipBytes": 4470
+      },
+      {
+        "file": "assets/PresentationMode-biuOwMUn.css",
+        "bytes": 14176,
+        "gzipBytes": 2850
+      },
+      {
+        "file": "assets/commerce-Bh1kiQM3.js",
+        "bytes": 32701,
+        "gzipBytes": 10518
+      },
+      {
+        "file": "assets/demo-CPpbp_Nd.js",
+        "bytes": 17552,
+        "gzipBytes": 5883
+      },
+      {
+        "file": "assets/index-BJIhNY-r.js",
+        "bytes": 457747,
+        "gzipBytes": 136315
+      },
+      {
+        "file": "assets/index-hXumT7zQ.css",
+        "bytes": 85476,
+        "gzipBytes": 16155
+      },
+      {
+        "file": "favicon.svg",
+        "bytes": 295,
+        "gzipBytes": 212
+      },
+      {
+        "file": "index.html",
+        "bytes": 872,
+        "gzipBytes": 469
+      },
+      {
+        "file": "third-party-notices.txt",
+        "bytes": 6448,
+        "gzipBytes": 1150
+      }
+    ],
+    "totalBytes": 631449,
+    "totalGzipBytes": 178022
+  }
+}

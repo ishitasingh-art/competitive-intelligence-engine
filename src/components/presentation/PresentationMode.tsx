@@ -21,7 +21,20 @@ export default function PresentationMode({
 }) {
   const [projectId, setProjectId] = useState(initialProject);
   return (
-    <div className="presentation-root">
+    <div
+      className="presentation-root"
+      onKeyDown={(e) => {
+        if (
+          e.key !== 'Escape' ||
+          e.defaultPrevented ||
+          e.target instanceof HTMLSelectElement ||
+          document.querySelector('.presentation-root dialog[open]')
+        )
+          return;
+        e.preventDefault();
+        onExit();
+      }}
+    >
       <a
         className="presentation-skip"
         href="#presentation-chapter-title"
@@ -87,17 +100,6 @@ function PresentationSession({ project, onExit }: { project: Project; onExit: ()
   return (
     <div
       className={`presentation-session presentation-chapter-${chapter}${selection !== null ? ' presentation-evidence-open' : ''}`}
-      onKeyDown={(e) => {
-        if (
-          e.key !== 'Escape' ||
-          e.defaultPrevented ||
-          e.target instanceof HTMLSelectElement ||
-          document.querySelector('.presentation-root dialog[open]')
-        )
-          return;
-        e.preventDefault();
-        onExit();
-      }}
     >
       <ChapterNavigation chapter={chapter} onChange={navigate} />
       <main className="presentation-main" aria-labelledby="presentation-chapter-title">

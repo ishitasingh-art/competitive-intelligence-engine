@@ -6,6 +6,8 @@
 
 An evidence-driven competitive intelligence and GTM strategy workspace for B2B product marketers. Turn competitor research into positioning hypotheses, sales conversations and testable marketing priorities—with the source and its limitations visible.
 
+**Release candidate:** the Fieldnote workspace and Presentation Mode on `phase-7-release-readiness` await approval; the live link above serves the earlier published release. [Readiness report](docs/phase7/README.md).
+
 [Portfolio case study](docs/PORTFOLIO-CASE-STUDY.md) · [Interview guide](docs/INTERVIEW-GUIDE.md) · [Salesforce commerce study](docs/COMMERCE-CASE-STUDY.md)
 
 **Public demo:** no login, API key or backend. Explore curated research and free, deterministic evidence simulation. The optional OpenAI integration is implemented for local use, disabled by default and **not live-validated**. The public site cannot run it.
@@ -23,24 +25,25 @@ Feature spreadsheets and vendor headlines rarely explain what to position, how t
 
 ## Six core modules
 
-| Module                   | Marketing decision it supports                                            |
-| ------------------------ | ------------------------------------------------------------------------- |
-| Market Overview          | Understand the landscape, threats and research coverage                   |
-| Competitor Benchmarking  | Compare features, pricing, audiences and proof without filling unknowns   |
-| Positioning & Messaging  | Examine value propositions and editorial positioning hypotheses           |
-| Opportunity Intelligence | Frame opportunities with assumptions and validation steps                 |
-| Sales Battlecards        | Discuss where to compete, when to qualify out and what to ask buyers      |
-| GTM Recommendations      | Turn findings into proposed messaging, content and enablement experiments |
+| Module                                  | Marketing decision it supports                                            |
+| --------------------------------------- | ------------------------------------------------------------------------- |
+| Market Overview / Intelligence Briefing | Understand the landscape, threats and research coverage                   |
+| Competitor Benchmarking                 | Compare features, pricing, audiences and proof without filling unknowns   |
+| Positioning & Messaging                 | Examine value propositions and editorial positioning hypotheses           |
+| Opportunity Intelligence                | Frame opportunities with assumptions and validation steps                 |
+| Sales Battlecards                       | Discuss where to compete, when to qualify out and what to ask buyers      |
+| GTM Recommendations                     | Turn findings into proposed messaging, content and enablement experiments |
 
 The separate **AI Research Workspace** accepts a product, up to three competitors and manual/JSON evidence. Run free simulation, inspect citations, save one local draft and export Markdown, JSON or a complete draft. URLs are references; the app does not collect websites.
 
 ## Take a two-minute tour
 
-1. Open **Market Overview**, then **Competitor Benchmarking**.
-2. Select **B2B commerce · Public-source case study** to compare Salesforce Commerce Cloud, Shopify Plus, Adobe Commerce and BigCommerce.
-3. Open a source reference. Compare the excerpt with the strategic interpretation, then explore **Sales Battlecards** and **GTM Recommendations**.
-4. Select **AI Research Workspace** to create a project, add public or labelled synthetic evidence and export a simulated report.
+1. Open **Market Overview** (Intelligence Briefing) and choose **B2B commerce · Public-source case study**.
+2. Inspect the lead finding’s sources, then compare Salesforce Commerce Cloud, Shopify Plus, Adobe Commerce and BigCommerce in **Competitor Benchmarking**.
+3. Explore **Positioning & Messaging**, then follow an opportunity into its assumptions and validation plan. Recommendations are proposals, not measured results.
+4. Review a battlecard and a GTM experiment; select **Present intelligence** for six source-linked chapters, then exit to your workspace context.
 
+The release candidate adds the Fieldnote evidence dock, connected competitor selection, Opportunity Stories, GTM Action Studio, reading mode and optional Presentation Mode. [Guided demonstration and capability disclosures](docs/phase7/PORTFOLIO-DEMO.md). These candidate interfaces are not yet deployed.
 Module links use hashes, such as [Sales Battlecards](https://ishitasingh-art.github.io/competitive-intelligence-engine/#/battlecards). Refresh resets the curated selector to the synthetic project; reselect the commerce study when needed. Drafts restore in the same browser when storage is available.
 
 ## Salesforce Commerce Cloud case study
@@ -63,13 +66,13 @@ The proposed direction is to test an account-to-order-to-service workflow narrat
 
 ## Application screenshots
 
-Curated research and simulation screens; none represents validated live AI output.
+Candidate screenshots below show curated research, editorial interpretation and source inspection; none represents validated live AI output.
 
-![Salesforce commerce landscape and evidence coverage](docs/screenshots/phase3-overview-desktop.png)
+![Release candidate: Salesforce intelligence briefing](docs/phase7/captures/after-overview-1440.png)
 
-![Feature benchmarking with explicit unknowns and source references](docs/screenshots/phase3-benchmarking-desktop.png)
+![Release candidate: connected competitor landscape and messaging](docs/phase7/captures/after-positioning-1440.png)
 
-![Public evidence simulation workspace](docs/screenshots/phase5-simulation-desktop.png)
+![Release candidate: optional intelligence presentation](docs/phase7/captures/after-presentation-1440.png)
 
 ## Technical architecture
 
@@ -103,3 +106,5 @@ One current draft uses **unencrypted, origin-scoped browser storage**. Use only 
 Built on the methodology and templates of [bonus414/ai-competitor-toolkit](https://github.com/bonus414/ai-competitor-toolkit), originally designed around Claude Code and Playwright MCP.
 
 **MIT License — Copyright (c) 2025 bonus414.** The original [LICENSE](LICENSE), [upstream README](docs/UPSTREAM-README.md), templates, setup guide, examples and research scripts are preserved. MarketLens adds the PMM application, evidence/trust models, commerce case, simulator, optional disabled adapter, evaluation and static deployment. Attribution also appears in the app and exports. Legacy scripts are not part of the app or deployment; Claude Code and Playwright MCP are not required to use MarketLens.
+
+Runtime dependency notices are distributed in [third-party-notices.txt](public/third-party-notices.txt).

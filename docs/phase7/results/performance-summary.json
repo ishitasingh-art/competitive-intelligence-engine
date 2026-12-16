@@ -1,0 +1,905 @@
+[
+  {
+    "file": "performance-ai-workspace-1440.json",
+    "profile": {
+      "route": "ai-workspace",
+      "viewport": "1440x1000",
+      "cpuThrottle": 4,
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750,
+      "compression": "gzip level 9, identical local Python servers",
+      "cache": "fresh contexts, HTTP cache disabled",
+      "runs": 3,
+      "reducedMotion": true
+    },
+    "metrics": {
+      "initialLongTaskTotalMs": {
+        "before": {
+          "samples": [915, 648, 530],
+          "median": 648,
+          "min": 530,
+          "max": 915
+        },
+        "after": {
+          "samples": [635, 904, 540],
+          "median": 635,
+          "min": 540,
+          "max": 904
+        },
+        "delta": -13,
+        "percentChange": -2.006172839506173
+      },
+      "initialLongestTaskMs": {
+        "before": {
+          "samples": [378, 329, 304],
+          "median": 329,
+          "min": 304,
+          "max": 378
+        },
+        "after": {
+          "samples": [285, 390, 272],
+          "median": 285,
+          "min": 272,
+          "max": 390
+        },
+        "delta": -44,
+        "percentChange": -13.373860182370821
+      },
+      "fcp": {
+        "before": {
+          "samples": [2192, 2268, 1940],
+          "median": 2192,
+          "min": 1940,
+          "max": 2268
+        },
+        "after": {
+          "samples": [2156, 2412, 2036],
+          "median": 2156,
+          "min": 2036,
+          "max": 2412
+        },
+        "delta": -36,
+        "percentChange": -1.6423357664233578
+      },
+      "lcp": {
+        "before": {
+          "samples": [2192, 2268, 1940],
+          "median": 2192,
+          "min": 1940,
+          "max": 2268
+        },
+        "after": {
+          "samples": [2156, 2412, 2036],
+          "median": 2156,
+          "min": 2036,
+          "max": 2412
+        },
+        "delta": -36,
+        "percentChange": -1.6423357664233578
+      },
+      "cls": {
+        "before": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "after": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta": 0,
+        "percentChange": null
+      }
+    }
+  },
+  {
+    "file": "performance-overview-1440.json",
+    "profile": {
+      "route": "overview",
+      "viewport": "1440x1000",
+      "cpuThrottle": 4,
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750,
+      "compression": "gzip level 9, identical local Python servers",
+      "cache": "fresh contexts, HTTP cache disabled",
+      "runs": 3,
+      "reducedMotion": true
+    },
+    "metrics": {
+      "initialLongTaskTotalMs": {
+        "before": {
+          "samples": [703, 851, 903],
+          "median": 851,
+          "min": 703,
+          "max": 903
+        },
+        "after": {
+          "samples": [576, 572, 820],
+          "median": 576,
+          "min": 572,
+          "max": 820
+        },
+        "delta": -275,
+        "percentChange": -32.31492361927145
+      },
+      "initialLongestTaskMs": {
+        "before": {
+          "samples": [282, 301, 367],
+          "median": 301,
+          "min": 282,
+          "max": 367
+        },
+        "after": {
+          "samples": [240, 241, 388],
+          "median": 241,
+          "min": 240,
+          "max": 388
+        },
+        "delta": -60,
+        "percentChange": -19.93355481727575
+      },
+      "fcp": {
+        "before": {
+          "samples": [2092, 1904, 2040],
+          "median": 2040,
+          "min": 1904,
+          "max": 2092
+        },
+        "after": {
+          "samples": [1808, 1876, 2152],
+          "median": 1876,
+          "min": 1808,
+          "max": 2152
+        },
+        "delta": -164,
+        "percentChange": -8.03921568627451
+      },
+      "lcp": {
+        "before": {
+          "samples": [2896, 2876, 2920],
+          "median": 2896,
+          "min": 2876,
+          "max": 2920
+        },
+        "after": {
+          "samples": [2376, 2460, 2892],
+          "median": 2460,
+          "min": 2376,
+          "max": 2892
+        },
+        "delta": -436,
+        "percentChange": -15.05524861878453
+      },
+      "cls": {
+        "before": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "after": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta": 0,
+        "percentChange": null
+      },
+      "sourcePaintMs": {
+        "before": {
+          "samples": [214.60000000149012, 158.89999999850988, 295.4000000022352],
+          "median": 214.60000000149012,
+          "min": 158.89999999850988,
+          "max": 295.4000000022352
+        },
+        "after": {
+          "samples": [177.10000000149012, 193.60000000149012, 213.39999999850988],
+          "median": 193.60000000149012,
+          "min": 177.10000000149012,
+          "max": 213.39999999850988
+        },
+        "delta": -21.0,
+        "percentChange": -9.785647716614251
+      },
+      "strategicNavigationMs": {
+        "before": {
+          "samples": [233.60000000149012, 194.19999999925494, 296],
+          "median": 233.60000000149012,
+          "min": 194.19999999925494,
+          "max": 296
+        },
+        "after": {
+          "samples": [223, 231.90000000223517, 364],
+          "median": 231.90000000223517,
+          "min": 223,
+          "max": 364
+        },
+        "delta": -1.699999999254942,
+        "percentChange": -0.727739725703809
+      },
+      "presentationEntryMs": {
+        "before": {
+          "samples": [483.9000000022352, 450.8999999985099, 676.3000000007451],
+          "median": 483.9000000022352,
+          "min": 450.8999999985099,
+          "max": 676.3000000007451
+        },
+        "after": {
+          "samples": [472.79999999701977, 539.6999999992549, 476.8999999985099],
+          "median": 476.8999999985099,
+          "min": 472.79999999701977,
+          "max": 539.6999999992549
+        },
+        "delta": -7.00000000372529,
+        "percentChange": -1.4465798726375194
+      }
+    }
+  },
+  {
+    "file": "performance-overview-390.json",
+    "profile": {
+      "route": "overview",
+      "viewport": "390x1000",
+      "cpuThrottle": 4,
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750,
+      "compression": "gzip level 9, identical local Python servers",
+      "cache": "fresh contexts, HTTP cache disabled",
+      "runs": 3,
+      "reducedMotion": true
+    },
+    "metrics": {
+      "initialLongTaskTotalMs": {
+        "before": {
+          "samples": [669, 608, 552],
+          "median": 608,
+          "min": 552,
+          "max": 669
+        },
+        "after": {
+          "samples": [578, 624, 643],
+          "median": 624,
+          "min": 578,
+          "max": 643
+        },
+        "delta": 16,
+        "percentChange": 2.6315789473684212
+      },
+      "initialLongestTaskMs": {
+        "before": {
+          "samples": [271, 250, 237],
+          "median": 250,
+          "min": 237,
+          "max": 271
+        },
+        "after": {
+          "samples": [227, 266, 275],
+          "median": 266,
+          "min": 227,
+          "max": 275
+        },
+        "delta": 16,
+        "percentChange": 6.4
+      },
+      "fcp": {
+        "before": {
+          "samples": [1852, 1720, 1716],
+          "median": 1720,
+          "min": 1716,
+          "max": 1852
+        },
+        "after": {
+          "samples": [1724, 1872, 1848],
+          "median": 1848,
+          "min": 1724,
+          "max": 1872
+        },
+        "delta": 128,
+        "percentChange": 7.441860465116279
+      },
+      "lcp": {
+        "before": {
+          "samples": [2580, 2360, 2376],
+          "median": 2376,
+          "min": 2360,
+          "max": 2580
+        },
+        "after": {
+          "samples": [2368, 2536, 2544],
+          "median": 2536,
+          "min": 2368,
+          "max": 2544
+        },
+        "delta": 160,
+        "percentChange": 6.734006734006734
+      },
+      "cls": {
+        "before": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "after": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta": 0,
+        "percentChange": null
+      },
+      "sourcePaintMs": {
+        "before": {
+          "samples": [211.80000000074506, 282, 175.70000000298023],
+          "median": 211.80000000074506,
+          "min": 175.70000000298023,
+          "max": 282
+        },
+        "after": {
+          "samples": [241.5, 190.10000000149012, 510.30000000074506],
+          "median": 241.5,
+          "min": 190.10000000149012,
+          "max": 510.30000000074506
+        },
+        "delta": 29.699999999254942,
+        "percentChange": 14.022662889117312
+      },
+      "strategicNavigationMs": {
+        "before": {
+          "samples": [204.40000000223517, 137.19999999925494, 144.70000000298023],
+          "median": 144.70000000298023,
+          "min": 137.19999999925494,
+          "max": 204.40000000223517
+        },
+        "after": {
+          "samples": [155.69999999925494, 145.89999999850988, 145],
+          "median": 145.89999999850988,
+          "min": 145,
+          "max": 155.69999999925494
+        },
+        "delta": 1.1999999955296516,
+        "percentChange": 0.829302001040039
+      },
+      "presentationEntryMs": {
+        "before": {
+          "samples": [459.69999999925494, 437.6000000014901, 441.5],
+          "median": 441.5,
+          "min": 437.6000000014901,
+          "max": 459.69999999925494
+        },
+        "after": {
+          "samples": [474.5999999977648, 479.80000000074506, 489.4000000022352],
+          "median": 479.80000000074506,
+          "min": 474.5999999977648,
+          "max": 489.4000000022352
+        },
+        "delta": 38.30000000074506,
+        "percentChange": 8.674971687597974
+      }
+    }
+  },
+  {
+    "file": "performance-positioning-1440.json",
+    "profile": {
+      "route": "positioning",
+      "viewport": "1440x1000",
+      "cpuThrottle": 4,
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750,
+      "compression": "gzip level 9, identical local Python servers",
+      "cache": "fresh contexts, HTTP cache disabled",
+      "runs": 3,
+      "reducedMotion": true
+    },
+    "metrics": {
+      "initialLongTaskTotalMs": {
+        "before": {
+          "samples": [550, 724, 642],
+          "median": 642,
+          "min": 550,
+          "max": 724
+        },
+        "after": {
+          "samples": [985, 868, 618],
+          "median": 868,
+          "min": 618,
+          "max": 985
+        },
+        "delta": 226,
+        "percentChange": 35.202492211838006
+      },
+      "initialLongestTaskMs": {
+        "before": {
+          "samples": [235, 293, 227],
+          "median": 235,
+          "min": 227,
+          "max": 293
+        },
+        "after": {
+          "samples": [375, 291, 256],
+          "median": 291,
+          "min": 256,
+          "max": 375
+        },
+        "delta": 56,
+        "percentChange": 23.829787234042552
+      },
+      "fcp": {
+        "before": {
+          "samples": [1708, 1904, 1768],
+          "median": 1768,
+          "min": 1708,
+          "max": 1904
+        },
+        "after": {
+          "samples": [1880, 2084, 1920],
+          "median": 1920,
+          "min": 1880,
+          "max": 2084
+        },
+        "delta": 152,
+        "percentChange": 8.597285067873303
+      },
+      "lcp": {
+        "before": {
+          "samples": [2304, 2808, 2484],
+          "median": 2484,
+          "min": 2304,
+          "max": 2808
+        },
+        "after": {
+          "samples": [3144, 2848, 2576],
+          "median": 2848,
+          "min": 2576,
+          "max": 3144
+        },
+        "delta": 364,
+        "percentChange": 14.65378421900161
+      },
+      "cls": {
+        "before": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "after": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta": 0,
+        "percentChange": null
+      },
+      "sourcePaintMs": {
+        "before": {
+          "samples": [196, 143, 165.10000000149012],
+          "median": 165.10000000149012,
+          "min": 143,
+          "max": 196
+        },
+        "after": {
+          "samples": [211, 148.79999999701977, 134.5],
+          "median": 148.79999999701977,
+          "min": 134.5,
+          "max": 211
+        },
+        "delta": -16.30000000447035,
+        "percentChange": -9.872804363611891
+      },
+      "competitorSelectionPaintMs": {
+        "before": {
+          "samples": [34.69999999925494, 28.5, 41.70000000298023],
+          "median": 34.69999999925494,
+          "min": 28.5,
+          "max": 41.70000000298023
+        },
+        "after": {
+          "samples": [62.30000000074506, 43.400000002235174, 32.399999998509884],
+          "median": 43.400000002235174,
+          "min": 32.399999998509884,
+          "max": 62.30000000074506
+        },
+        "delta": 8.700000002980232,
+        "percentChange": 25.072046118636983
+      }
+    }
+  },
+  {
+    "file": "performance-positioning-followup-1440.json",
+    "profile": {
+      "route": "positioning",
+      "viewport": "1440x1000",
+      "cpuThrottle": 4,
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750,
+      "compression": "gzip level 9, identical local Python servers",
+      "cache": "fresh contexts, HTTP cache disabled",
+      "runs": 3,
+      "reducedMotion": true
+    },
+    "metrics": {
+      "initialLongTaskTotalMs": {
+        "before": {
+          "samples": [595, 574, 610],
+          "median": 595,
+          "min": 574,
+          "max": 610
+        },
+        "after": {
+          "samples": [612, 645, 611],
+          "median": 612,
+          "min": 611,
+          "max": 645
+        },
+        "delta": 17,
+        "percentChange": 2.857142857142857
+      },
+      "initialLongestTaskMs": {
+        "before": {
+          "samples": [271, 237, 252],
+          "median": 252,
+          "min": 237,
+          "max": 271
+        },
+        "after": {
+          "samples": [248, 254, 284],
+          "median": 254,
+          "min": 248,
+          "max": 284
+        },
+        "delta": 2,
+        "percentChange": 0.7936507936507936
+      },
+      "fcp": {
+        "before": {
+          "samples": [1852, 1764, 1784],
+          "median": 1784,
+          "min": 1764,
+          "max": 1852
+        },
+        "after": {
+          "samples": [1724, 1880, 1760],
+          "median": 1760,
+          "min": 1724,
+          "max": 1880
+        },
+        "delta": -24,
+        "percentChange": -1.345291479820628
+      },
+      "lcp": {
+        "before": {
+          "samples": [2452, 2412, 2416],
+          "median": 2416,
+          "min": 2412,
+          "max": 2452
+        },
+        "after": {
+          "samples": [2360, 2420, 2352],
+          "median": 2360,
+          "min": 2352,
+          "max": 2420
+        },
+        "delta": -56,
+        "percentChange": -2.3178807947019866
+      },
+      "cls": {
+        "before": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "after": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta": 0,
+        "percentChange": null
+      },
+      "sourcePaintMs": {
+        "before": {
+          "samples": [189.70000000298023, 135.30000000074506, 132.5],
+          "median": 135.30000000074506,
+          "min": 132.5,
+          "max": 189.70000000298023
+        },
+        "after": {
+          "samples": [189.5, 88.90000000223517, 159.20000000298023],
+          "median": 159.20000000298023,
+          "min": 88.90000000223517,
+          "max": 189.5
+        },
+        "delta": 23.900000002235174,
+        "percentChange": 17.664449373321187
+      },
+      "competitorSelectionPaintMs": {
+        "before": {
+          "samples": [39.600000001490116, 29.399999998509884, 30.300000000745058],
+          "median": 30.300000000745058,
+          "min": 29.399999998509884,
+          "max": 39.600000001490116
+        },
+        "after": {
+          "samples": [29.700000002980232, 25.5, 51.80000000074506],
+          "median": 29.700000002980232,
+          "min": 25.5,
+          "max": 51.80000000074506
+        },
+        "delta": -0.5999999977648258,
+        "percentChange": -1.980198012376476
+      }
+    }
+  },
+  {
+    "file": "performance-recommendations-1440.json",
+    "profile": {
+      "route": "recommendations",
+      "viewport": "1440x1000",
+      "cpuThrottle": 4,
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750,
+      "compression": "gzip level 9, identical local Python servers",
+      "cache": "fresh contexts, HTTP cache disabled",
+      "runs": 3,
+      "reducedMotion": true
+    },
+    "metrics": {
+      "initialLongTaskTotalMs": {
+        "before": {
+          "samples": [621, 535, 617],
+          "median": 617,
+          "min": 535,
+          "max": 621
+        },
+        "after": {
+          "samples": [669, 733, 665],
+          "median": 669,
+          "min": 665,
+          "max": 733
+        },
+        "delta": 52,
+        "percentChange": 8.427876823338735
+      },
+      "initialLongestTaskMs": {
+        "before": {
+          "samples": [273, 221, 224],
+          "median": 224,
+          "min": 221,
+          "max": 273
+        },
+        "after": {
+          "samples": [271, 338, 293],
+          "median": 293,
+          "min": 271,
+          "max": 338
+        },
+        "delta": 69,
+        "percentChange": 30.803571428571427
+      },
+      "fcp": {
+        "before": {
+          "samples": [1868, 1680, 1780],
+          "median": 1780,
+          "min": 1680,
+          "max": 1868
+        },
+        "after": {
+          "samples": [1904, 1952, 1876],
+          "median": 1904,
+          "min": 1876,
+          "max": 1952
+        },
+        "delta": 124,
+        "percentChange": 6.966292134831461
+      },
+      "lcp": {
+        "before": {
+          "samples": [2472, 2248, 2444],
+          "median": 2444,
+          "min": 2248,
+          "max": 2472
+        },
+        "after": {
+          "samples": [2552, 2576, 2552],
+          "median": 2552,
+          "min": 2552,
+          "max": 2576
+        },
+        "delta": 108,
+        "percentChange": 4.4189852700491
+      },
+      "cls": {
+        "before": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "after": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta": 0,
+        "percentChange": null
+      },
+      "sourcePaintMs": {
+        "before": {
+          "samples": [165.60000000149012, 144.30000000074506, 209.19999999925494],
+          "median": 165.60000000149012,
+          "min": 144.30000000074506,
+          "max": 209.19999999925494
+        },
+        "after": {
+          "samples": [207.90000000223517, 186.29999999701977, 289.3999999985099],
+          "median": 207.90000000223517,
+          "min": 186.29999999701977,
+          "max": 289.3999999985099
+        },
+        "delta": 42.30000000074506,
+        "percentChange": 25.543478261089632
+      },
+      "storySelectionMs": {
+        "before": {
+          "samples": [45, 45.099999997764826, 68.10000000149012],
+          "median": 45.099999997764826,
+          "min": 45,
+          "max": 68.10000000149012
+        },
+        "after": {
+          "samples": [61.5, 40.899999998509884, 61.69999999925494],
+          "median": 61.5,
+          "min": 40.899999998509884,
+          "max": 61.69999999925494
+        },
+        "delta": 16.400000002235174,
+        "percentChange": 36.3636363703946
+      },
+      "readingEntryMs": {
+        "before": {
+          "samples": [50.30000000074506, 34.5, 36],
+          "median": 36,
+          "min": 34.5,
+          "max": 50.30000000074506
+        },
+        "after": {
+          "samples": [28.799999997019768, 31.199999999254942, 44.099999997764826],
+          "median": 31.199999999254942,
+          "min": 28.799999997019768,
+          "max": 44.099999997764826
+        },
+        "delta": -4.800000000745058,
+        "percentChange": -13.333333335402939
+      }
+    }
+  },
+  {
+    "file": "performance-recommendations-390.json",
+    "profile": {
+      "route": "recommendations",
+      "viewport": "390x1000",
+      "cpuThrottle": 4,
+      "latencyMs": 150,
+      "downloadBytesPerSecond": 200000,
+      "uploadBytesPerSecond": 93750,
+      "compression": "gzip level 9, identical local Python servers",
+      "cache": "fresh contexts, HTTP cache disabled",
+      "runs": 3,
+      "reducedMotion": true
+    },
+    "metrics": {
+      "initialLongTaskTotalMs": {
+        "before": {
+          "samples": [994, 670, 682],
+          "median": 682,
+          "min": 670,
+          "max": 994
+        },
+        "after": {
+          "samples": [675, 656, 704],
+          "median": 675,
+          "min": 656,
+          "max": 704
+        },
+        "delta": -7,
+        "percentChange": -1.0263929618768328
+      },
+      "initialLongestTaskMs": {
+        "before": {
+          "samples": [474, 252, 290],
+          "median": 290,
+          "min": 252,
+          "max": 474
+        },
+        "after": {
+          "samples": [329, 265, 248],
+          "median": 265,
+          "min": 248,
+          "max": 329
+        },
+        "delta": -25,
+        "percentChange": -8.620689655172415
+      },
+      "fcp": {
+        "before": {
+          "samples": [2372, 1852, 1796],
+          "median": 1852,
+          "min": 1796,
+          "max": 2372
+        },
+        "after": {
+          "samples": [1920, 1792, 1788],
+          "median": 1792,
+          "min": 1788,
+          "max": 1920
+        },
+        "delta": -60,
+        "percentChange": -3.239740820734341
+      },
+      "lcp": {
+        "before": {
+          "samples": [3220, 2480, 2508],
+          "median": 2508,
+          "min": 2480,
+          "max": 3220
+        },
+        "after": {
+          "samples": [2508, 2400, 2488],
+          "median": 2488,
+          "min": 2400,
+          "max": 2508
+        },
+        "delta": -20,
+        "percentChange": -0.7974481658692185
+      },
+      "cls": {
+        "before": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "after": {
+          "samples": [0, 0, 0],
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "delta": 0,
+        "percentChange": null
+      },
+      "sourcePaintMs": {
+        "before": {
+          "samples": [338.30000000074506, 179.89999999850988, 228.69999999925494],
+          "median": 228.69999999925494,
+          "min": 179.89999999850988,
+          "max": 338.30000000074506
+        },
+        "after": {
+          "samples": [277.70000000298023, 145.89999999850988, 198.29999999701977],
+          "median": 198.29999999701977,
+          "min": 145.89999999850988,
+          "max": 277.70000000298023
+        },
+        "delta": -30.400000002235174,
+        "percentChange": -13.292522956857985
+      }
+    }
+  }
+]

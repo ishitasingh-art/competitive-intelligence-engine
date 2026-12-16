@@ -118,10 +118,12 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [evidenceSelection, setEvidenceSelection] = useState<string[] | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [guideReturn, setGuideReturn] = useState<HTMLElement | null>(null);
   const [presentation, setPresentation] = useState<PresentationContext | null>(null);
   const [toast, setToast] = useState('');
   const main = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
   const [routeName, query = ''] = route.split('?');
   const isAI = routeName === 'ai-workspace';
   const current = modules.find((m) => m.id === routeName);
@@ -161,21 +163,53 @@ export default function App() {
   }, [toast]);
   useEffect(() => {
     if (!mobileOpen) return;
+    const media = window.matchMedia('(max-width: 1099px)');
+    if (!media.matches) {
+      const resizeFrame = window.requestAnimationFrame(() => setMobileOpen(false));
+      return () => window.cancelAnimationFrame(resizeFrame);
+    }
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const focusFrame = window.requestAnimationFrame(() => {
-      const currentLink = document.querySelector<HTMLElement>('.module-nav a[aria-current]');
+      const currentLink = navigation.current?.querySelector<HTMLElement>(
+        '.module-nav a[aria-current]',
+      );
       currentLink?.focus({ preventScroll: true });
       currentLink?.scrollIntoView({ block: 'nearest' });
     });
-    const closeMenu = (event: KeyboardEvent) => {
+    const resize = () => {
+      if (!media.matches) setMobileOpen(false);
+    };
+    const keyboard = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setMobileOpen(false);
-        menuButton.current?.focus();
+        window.requestAnimationFrame(() => menuButton.current?.focus({ preventScroll: true }));
+      }
+      if (event.key !== 'Tab') return;
+      const controls = Array.from(
+        navigation.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? [],
+      ).filter((element) => element.getClientRects().length > 0);
+      const first = controls[0],
+        last = controls[controls.length - 1];
+      if (!first || !last) return;
+      const outside = !navigation.current?.contains(document.activeElement);
+      if (
+        outside ||
+        (event.shiftKey && document.activeElement === first) ||
+        (!event.shiftKey && document.activeElement === last)
+      ) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
       }
     };
-    window.addEventListener('keydown', closeMenu);
+    media.addEventListener('change', resize);
+    window.addEventListener('keydown', keyboard);
     return () => {
       window.cancelAnimationFrame(focusFrame);
-      window.removeEventListener('keydown', closeMenu);
+      media.removeEventListener('change', resize);
+      window.removeEventListener('keydown', keyboard);
+      document.body.style.overflow = overflow;
     };
   }, [mobileOpen]);
   function exitPresentation() {
@@ -221,6 +255,7 @@ export default function App() {
       <div className="app-shell" hidden={presentation !== null} inert={presentation !== null}>
         <a
           className="skip-link"
+          inert={mobileOpen}
           href="#main-content"
           onClick={(event) => {
             event.preventDefault();
@@ -230,9 +265,27 @@ export default function App() {
           Skip to content
         </a>
         <aside
+          ref={navigation}
+          id="workspace-navigation"
+          role={mobileOpen ? 'dialog' : undefined}
+          aria-modal={mobileOpen ? true : undefined}
           className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}
           aria-label="Workspace navigation"
         >
+          {mobileOpen && (
+            <button
+              className="sidebar-dismiss button button-secondary"
+              aria-label="Close workspace navigation"
+              onClick={() => {
+                setMobileOpen(false);
+                window.requestAnimationFrame(() =>
+                  menuButton.current?.focus({ preventScroll: true }),
+                );
+              }}
+            >
+              <X size={16} /> Close navigation
+            </button>
+          )}
           <a
             className="brand"
             href="#/overview"
@@ -308,7 +361,12 @@ export default function App() {
             </div>
             <button
               className="sidebar-help"
-              onClick={() => {
+              onClick={(event) => {
+                setGuideReturn(
+                  window.matchMedia('(max-width: 1099px)').matches
+                    ? menuButton.current
+                    : event.currentTarget,
+                );
                 setMobileOpen(false);
                 setGuideOpen(true);
               }}
@@ -329,13 +387,17 @@ export default function App() {
           <button
             className="sidebar-backdrop"
             aria-label="Close navigation"
+            tabIndex={-1}
             onClick={() => {
               setMobileOpen(false);
               menuButton.current?.focus();
             }}
           />
         )}
-        <div className={`app-body${evidenceSelection !== null && !isAI ? ' evidence-open' : ''}`}>
+        <div
+          inert={mobileOpen}
+          className={`app-body${evidenceSelection !== null && !isAI ? ' evidence-open' : ''}`}
+        >
           <header className="topbar">
             <div className="breadcrumb">
               <button
@@ -344,6 +406,7 @@ export default function App() {
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
                 aria-expanded={mobileOpen}
+                aria-controls="workspace-navigation"
               >
                 {mobileOpen ? <X size={21} /> : <Menu size={21} />}
               </button>
@@ -465,7 +528,12 @@ export default function App() {
                       : 'Vendor-described capabilities, not independent validation. Strategy is interpretation; no human verification or vendor endorsement. Live collection is disabled.'}
                 </span>
               </p>
-              <button onClick={() => setGuideOpen(true)}>
+              <button
+                onClick={(event) => {
+                  setGuideReturn(event.currentTarget);
+                  setGuideOpen(true);
+                }}
+              >
                 {isAI
                   ? 'Analysis & trust'
                   : synthetic
@@ -651,7 +719,12 @@ export default function App() {
             onClose={() => setEvidenceSelection(null)}
           />
         )}
-        <TrustGuide simulation={isAI} open={guideOpen} onClose={() => setGuideOpen(false)} />
+        <TrustGuide
+          simulation={isAI}
+          open={guideOpen}
+          returnFocusTo={guideReturn}
+          onClose={() => setGuideOpen(false)}
+        />
         {toast && (
           <div className="toast" role="status">
             <FileCheckIcon />
