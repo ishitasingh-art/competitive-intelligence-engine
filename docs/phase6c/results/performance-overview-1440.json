@@ -1,0 +1,94 @@
+{
+  "profile": {
+    "route": "overview",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2952,
+      "cls": 0,
+      "longTasks": [340, 206, 73, 219],
+      "fcp": 2120,
+      "sourcePaintMs": 197.9000000001397,
+      "interaction": null,
+      "presentation": null
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2304,
+      "cls": 0,
+      "longTasks": [222, 100, 63, 143],
+      "fcp": 1692,
+      "sourcePaintMs": 120.0999999998603,
+      "interaction": null,
+      "presentation": {
+        "entryMs": 488.89999999990687,
+        "chapterMs": 110.69999999995343,
+        "exitMs": 86.0999999998603
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2400,
+      "cls": 0,
+      "longTasks": [236, 103, 98, 65, 154],
+      "fcp": 1780,
+      "sourcePaintMs": 170.80000000004657,
+      "interaction": null,
+      "presentation": {
+        "entryMs": 445.39999999990687,
+        "chapterMs": 88.10000000009313,
+        "exitMs": 93.0999999998603
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2304,
+      "cls": 0,
+      "longTasks": [229, 111, 68, 144],
+      "fcp": 1724,
+      "sourcePaintMs": 131.39999999990687,
+      "interaction": null,
+      "presentation": null
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2460,
+      "cls": 0,
+      "longTasks": [237, 124, 68, 148],
+      "fcp": 1876,
+      "sourcePaintMs": 177.80000000004657,
+      "interaction": null,
+      "presentation": null
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2872,
+      "cls": 0,
+      "longTasks": [235, 211, 69, 171],
+      "fcp": 2184,
+      "sourcePaintMs": 198.79999999981374,
+      "interaction": null,
+      "presentation": {
+        "entryMs": 485.89999999990687,
+        "chapterMs": 96.80000000004657,
+        "exitMs": 96.30000000004657
+      }
+    }
+  ]
+}

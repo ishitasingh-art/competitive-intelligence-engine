@@ -10,10 +10,12 @@ export default function EvidenceViewer({
   project,
   selection,
   onClose,
+  suspended = false,
 }: {
   project: Project;
   selection: string[] | null;
   onClose: () => void;
+  suspended?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -52,6 +54,10 @@ export default function EvidenceViewer({
     window.clearTimeout(closeTimer.current);
     closeTimer.current = undefined;
     element.classList.remove('is-closing');
+    if (suspended) {
+      element.close();
+      return;
+    }
     if (selection === null) {
       previousScope.current = null;
       const wasOpen = element.open;
@@ -74,10 +80,10 @@ export default function EvidenceViewer({
     if (previousScope.current !== scope) element.scrollTop = 0;
     previousScope.current = scope;
     previousCompact.current = compact;
-  }, [selection, compact]);
+  }, [selection, compact, suspended]);
 
   useEffect(() => {
-    if (selection === null) return;
+    if (selection === null || suspended) return;
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       const frontModal = document.querySelector('dialog:modal');
@@ -92,7 +98,7 @@ export default function EvidenceViewer({
       document.removeEventListener('keydown', escape);
       if (compact) document.body.style.overflow = overflow;
     };
-  }, [selection, compact, close]);
+  }, [selection, compact, close, suspended]);
 
   useEffect(() => {
     const element = dialog.current;

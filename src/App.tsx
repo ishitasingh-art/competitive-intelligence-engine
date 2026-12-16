@@ -1,6 +1,7 @@
 import ReadingFrame from './components/strategy/ReadingFrame';
+import PresentationBoundary from './components/presentation/PresentationBoundary';
 import { PUBLIC_PORTFOLIO } from './lib/deployment';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
   ArrowLeft,
@@ -15,6 +16,7 @@ import {
   FolderOpen,
   LayoutDashboard,
   Menu,
+  Presentation,
   MessageSquareText,
   Search,
   ShieldCheck,
@@ -37,6 +39,13 @@ import Battlecards from './modules/Battlecards';
 import Recommendations from './modules/Recommendations';
 import AIWorkspace from './modules/AIWorkspace';
 
+const PresentationMode = lazy(() => import('./components/presentation/PresentationMode'));
+
+type PresentationContext = {
+  project: 'demo' | 'research';
+  focus: HTMLElement | null;
+  scrollY: number;
+};
 type ModuleConfig = {
   id: string;
   title: string;
@@ -109,6 +118,7 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [evidenceSelection, setEvidenceSelection] = useState<string[] | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [presentation, setPresentation] = useState<PresentationContext | null>(null);
   const [toast, setToast] = useState('');
   const main = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -131,16 +141,19 @@ export default function App() {
   useEffect(() => {
     const handler = () => {
       setRoute(readRoute());
+      setPresentation(null);
       setEvidenceSelection(null);
-      main.current?.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      window.requestAnimationFrame(() => {
+        main.current?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      });
     };
     window.addEventListener('hashchange', handler);
     return () => window.removeEventListener('hashchange', handler);
   }, []);
   useEffect(() => {
-    document.title = `${current?.title || 'Page not found'} · MarketLens AI`;
-  }, [current]);
+    document.title = `${presentation ? 'Intelligence Presentation' : current?.title || 'Page not found'} · MarketLens AI`;
+  }, [current, presentation]);
   useEffect(() => {
     if (!toast) return;
     const timeout = window.setTimeout(() => setToast(''), 5000);
@@ -165,6 +178,15 @@ export default function App() {
       window.removeEventListener('keydown', closeMenu);
     };
   }, [mobileOpen]);
+  function exitPresentation() {
+    const context = presentation;
+    setPresentation(null);
+    window.requestAnimationFrame(() => {
+      window.scrollTo(0, context?.scrollY ?? 0);
+      if (context?.focus?.isConnected) context.focus.focus({ preventScroll: true });
+      else main.current?.focus({ preventScroll: true });
+    });
+  }
   function navigate(next: string) {
     window.location.hash = `/${next}`;
     setMobileOpen(false);
@@ -196,7 +218,7 @@ export default function App() {
   const coverage = project ? completeness(project.competitors) : null;
   return (
     <SyntheticContext.Provider value={synthetic}>
-      <div className="app-shell">
+      <div className="app-shell" hidden={presentation !== null} inert={presentation !== null}>
         <a
           className="skip-link"
           href="#main-content"
@@ -404,6 +426,20 @@ export default function App() {
                   <ArrowDownToLine size={16} />
                   <span>{synthetic ? 'Export demo' : 'Export case study'}</span>
                 </button>
+                <button
+                  className="button button-secondary presentation-entry"
+                  disabled={!project || workspace === 'empty' || !current}
+                  onClick={(event) =>
+                    setPresentation({
+                      project: workspace === 'research' ? 'research' : 'demo',
+                      focus: event.currentTarget,
+                      scrollY: window.scrollY,
+                    })
+                  }
+                >
+                  <Presentation size={16} />
+                  <span>Present intelligence</span>
+                </button>
               </div>
             </div>
             <div className="demo-banner">
@@ -610,6 +646,7 @@ export default function App() {
           <EvidenceViewer
             key={project.id}
             project={project}
+            suspended={presentation !== null}
             selection={evidenceSelection}
             onClose={() => setEvidenceSelection(null)}
           />
@@ -629,6 +666,26 @@ export default function App() {
           </div>
         )}
       </div>
+      {presentation && projects && (
+        <PresentationBoundary onExit={exitPresentation}>
+          <Suspense
+            fallback={
+              <main className="presentation-loading" aria-label="Loading presentation">
+                <p role="status">Preparing your briefing… Local research only.</p>
+                <button className="button button-secondary" onClick={exitPresentation}>
+                  Exit presentation
+                </button>
+              </main>
+            }
+          >
+            <PresentationMode
+              projects={projects}
+              initialProject={presentation.project}
+              onExit={exitPresentation}
+            />
+          </Suspense>
+        </PresentationBoundary>
+      )}
     </SyntheticContext.Provider>
   );
 }

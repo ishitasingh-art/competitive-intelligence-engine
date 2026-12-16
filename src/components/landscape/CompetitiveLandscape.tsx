@@ -6,13 +6,15 @@ export default function CompetitiveLandscape({
   project,
   selected,
   onSelect,
+  idPrefix = '',
 }: {
   project: Project;
   selected: Competitor;
   onSelect: (id: string) => void;
+  idPrefix?: string;
 }) {
   return (
-    <section className="competitive-landscape" aria-labelledby="landscape-title">
+    <section className="competitive-landscape" aria-labelledby={`${idPrefix}landscape-title`}>
       <div className="lab-heading">
         <span className="eyebrow">
           <Crosshair size={15} /> Explore the landscape
@@ -21,8 +23,8 @@ export default function CompetitiveLandscape({
           {project.synthetic ? 'Synthetic interpretation' : 'Editorial interpretation'}
         </Badge>
       </div>
-      <h2 id="landscape-title">The space between the stories</h2>
-      <p id="landscape-method" className="landscape-guidance">
+      <h2 id={`${idPrefix}landscape-title`}>The space between the stories</h2>
+      <p id={`${idPrefix}landscape-method`} className="landscape-guidance">
         Select a company to examine its messaging. Placement is illustrative and subjective, not a
         measured capability score or market ranking.
       </p>
@@ -32,7 +34,7 @@ export default function CompetitiveLandscape({
           className="landscape-plot"
           role="group"
           aria-label="Competitive landscape plot"
-          aria-describedby="landscape-method"
+          aria-describedby={`${idPrefix}landscape-method`}
         >
           <span className="landscape-cross" aria-hidden="true" />
           <span className="landscape-corner corner-nw" aria-hidden="true">
@@ -57,7 +59,7 @@ export default function CompetitiveLandscape({
               }}
               aria-label={`Select ${company.name} on landscape`}
               aria-pressed={company.id === selected.id}
-              aria-controls="messaging-dna selected-positioning"
+              aria-controls={`${idPrefix}messaging-dna ${idPrefix}selected-positioning`}
               onClick={() => onSelect(company.id)}
               title={company.name}
             >
@@ -80,7 +82,7 @@ export default function CompetitiveLandscape({
             key={company.id}
             aria-label={company.name}
             aria-pressed={company.id === selected.id}
-            aria-controls="messaging-dna selected-positioning"
+            aria-controls={`${idPrefix}messaging-dna ${idPrefix}selected-positioning`}
             onClick={() => onSelect(company.id)}
           >
             <CompanyMark company={company} small />

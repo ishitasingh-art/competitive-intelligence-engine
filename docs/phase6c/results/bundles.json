@@ -1,0 +1,114 @@
+[
+  {
+    "label": "before",
+    "raw": 590303,
+    "gzip9": 168131,
+    "files": [
+      {
+        "file": "assets/commerce-n8NAjNG2.js",
+        "bytes": 32701,
+        "gzip9": 10518,
+        "sha256": "fafb2a0edd18526b28d8ecd6b09538bf458dd7b95cac5f1656784ff3ce7f40e3",
+        "presentationOnly": false
+      },
+      {
+        "file": "assets/demo-BIpsONjp.js",
+        "bytes": 17552,
+        "gzip9": 5882,
+        "sha256": "c3df0d82b36d8643ab60f8e6ddfb64b170b5519595e17ccf0e983ff6efc17fa0",
+        "presentationOnly": false
+      },
+      {
+        "file": "assets/index-ChIWF66h.js",
+        "bytes": 453700,
+        "gzip9": 134959,
+        "sha256": "adcd73b85a09fde6c17ffa40f692d9835fc329132cf3710aa6dc45c7efb16f6c",
+        "presentationOnly": false
+      },
+      {
+        "file": "assets/index-IfUy9deK.css",
+        "bytes": 85183,
+        "gzip9": 16092,
+        "sha256": "094c044154dc5cb142c7bb141922a8e6d97de2f215cfe9dca230e925d378adf1",
+        "presentationOnly": false
+      },
+      {
+        "file": "favicon.svg",
+        "bytes": 295,
+        "gzip9": 212,
+        "sha256": "3e7641cbca71702eeada120237b55fac406bf2114e6a8247e30d81c21b190d20",
+        "presentationOnly": false
+      },
+      {
+        "file": "index.html",
+        "bytes": 872,
+        "gzip9": 468,
+        "sha256": "e574bf6e79508bf52260fa5bed62b411d629fcf07730fadd5b544cec5f245d45",
+        "presentationOnly": false
+      }
+    ]
+  },
+  {
+    "label": "after",
+    "raw": 623186,
+    "gzip9": 176359,
+    "files": [
+      {
+        "file": "assets/PresentationMode-XGFdpNYL.js",
+        "bytes": 16182,
+        "gzip9": 4473,
+        "sha256": "7dea0ab85e3f9a8a3bbbc513ba5b247505ee4477be3c1cf29755905a05e1e817",
+        "presentationOnly": true
+      },
+      {
+        "file": "assets/PresentationMode-biuOwMUn.css",
+        "bytes": 14176,
+        "gzip9": 2850,
+        "sha256": "4537b1a666afb8e0740067af640720e3e32600c7f0a7ffd3bf65fc899be1f8f3",
+        "presentationOnly": true
+      },
+      {
+        "file": "assets/commerce-6Xkajnvl.js",
+        "bytes": 32701,
+        "gzip9": 10517,
+        "sha256": "1ad9a070487dd2fb59c28085eb4a41a63861a8e9747bd10707352420079993ac",
+        "presentationOnly": false
+      },
+      {
+        "file": "assets/demo-Ze9AAMoA.js",
+        "bytes": 17552,
+        "gzip9": 5881,
+        "sha256": "494dfa238ed81d624be2fdb4b2a71e467bdde87046bdfc6a7f9a681413645997",
+        "presentationOnly": false
+      },
+      {
+        "file": "assets/index-BNGI-j1L.css",
+        "bytes": 85390,
+        "gzip9": 16134,
+        "sha256": "d4e0fa786b30f2dc55e294aa9699009729fbe4a4493dc86b2f5eff8339c8d355",
+        "presentationOnly": false
+      },
+      {
+        "file": "assets/index-Dcf-LlTe.js",
+        "bytes": 456018,
+        "gzip9": 135825,
+        "sha256": "00640431b866b559e2de809c78db32a5300167ee6b7756c115775ea802e12ce4",
+        "presentationOnly": false
+      },
+      {
+        "file": "favicon.svg",
+        "bytes": 295,
+        "gzip9": 212,
+        "sha256": "3e7641cbca71702eeada120237b55fac406bf2114e6a8247e30d81c21b190d20",
+        "presentationOnly": false
+      },
+      {
+        "file": "index.html",
+        "bytes": 872,
+        "gzip9": 467,
+        "sha256": "67cae497eeba55a078744d963dbf1bae3f79ee4b8cbe85e2169628f24ef35b8d",
+        "presentationOnly": false
+      }
+    ]
+  }
+]

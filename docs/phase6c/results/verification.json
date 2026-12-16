@@ -1,0 +1,34 @@
+{
+  "baseline": "0ae761dffee5c18d70114c75571596a7b9cf3eca",
+  "branch": "phase-6c-cinematic-presentation",
+  "changedExistingFiles": [
+    "AGENTS.md",
+    "src/App.tsx",
+    "src/components/EvidenceViewer.tsx",
+    "src/components/landscape/CompetitiveLandscape.tsx",
+    "src/components/landscape/MessagingDNA.tsx",
+    "src/fieldnote.css"
+  ],
+  "originalTestFilesUnmodified": 20,
+  "unitIntegrationPassed": 173,
+  "completeFinalBrowserPassed": 164,
+  "pagesAcceptancePassed": 12,
+  "productionAccessibilityStates": 40,
+  "productionViolations": 0,
+  "productionIncompleteChecks": 0,
+  "nativeZoomFactors": [2, 4],
+  "headingsFocusedAndVisible": 12,
+  "sourceChecks": 12,
+  "exitFocusChecks": 2,
+  "screenshots": 106,
+  "reviewLinksResolve": true,
+  "boundedCredentialPatternScan": {
+    "files": 38,
+    "matches": 0,
+    "limitation": "Not a comprehensive secret-detection guarantee."
+  },
+  "mainMerged": false,
+  "deployed": false,
+  "paidAICallsMade": false,
+  "spendingLimitsChanged": false
+}

@@ -1,0 +1,221 @@
+{
+  "method": "GTM source dispatch to two animation frames; nine consecutive toggles per fresh build/viewport context. Same 4x CPU/network/reduced-motion settings as cold comparison. No presentation asset loaded. This probe is warm interaction behavior, not startup, INP or an independence test.",
+  "rows": [
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 1,
+      "sourcePaintMs": 190.39999999990687
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 2,
+      "sourcePaintMs": 109.4000000001397
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 3,
+      "sourcePaintMs": 89.5
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 4,
+      "sourcePaintMs": 102.10000000009313
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 5,
+      "sourcePaintMs": 81.39999999990687
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 6,
+      "sourcePaintMs": 120.5
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 7,
+      "sourcePaintMs": 127.5
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 8,
+      "sourcePaintMs": 94.5
+    },
+    {
+      "width": 1440,
+      "label": "before",
+      "iteration": 9,
+      "sourcePaintMs": 80.0999999998603
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 1,
+      "sourcePaintMs": 153.5
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 2,
+      "sourcePaintMs": 80.80000000004657
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 3,
+      "sourcePaintMs": 57.300000000046566
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 4,
+      "sourcePaintMs": 69.39999999990687
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 5,
+      "sourcePaintMs": 63.800000000046566
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 6,
+      "sourcePaintMs": 66.20000000018626
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 7,
+      "sourcePaintMs": 71.39999999990687
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 8,
+      "sourcePaintMs": 57.89999999990687
+    },
+    {
+      "width": 1440,
+      "label": "after",
+      "iteration": 9,
+      "sourcePaintMs": 64.19999999995343
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 1,
+      "sourcePaintMs": 122.10000000009313
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 2,
+      "sourcePaintMs": 69.5999999998603
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 3,
+      "sourcePaintMs": 70.69999999995343
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 4,
+      "sourcePaintMs": 54.60000000009313
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 5,
+      "sourcePaintMs": 59.4000000001397
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 6,
+      "sourcePaintMs": 58.699999999953434
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 7,
+      "sourcePaintMs": 74.69999999995343
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 8,
+      "sourcePaintMs": 79.69999999995343
+    },
+    {
+      "width": 390,
+      "label": "before",
+      "iteration": 9,
+      "sourcePaintMs": 86.0999999998603
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 1,
+      "sourcePaintMs": 246.89999999990687
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 2,
+      "sourcePaintMs": 83.30000000004657
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 3,
+      "sourcePaintMs": 65
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 4,
+      "sourcePaintMs": 57.5
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 5,
+      "sourcePaintMs": 59.39999999990687
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 6,
+      "sourcePaintMs": 83.29999999981374
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 7,
+      "sourcePaintMs": 81.10000000009313
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 8,
+      "sourcePaintMs": 70.0999999998603
+    },
+    {
+      "width": 390,
+      "label": "after",
+      "iteration": 9,
+      "sourcePaintMs": 96.19999999995343
+    }
+  ]
+}

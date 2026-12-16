@@ -6,13 +6,19 @@ export default function MessagingDNA({
   project,
   company,
   onEvidence,
+  idPrefix = '',
 }: {
   project: Project;
   company: Competitor;
   onEvidence: (ids: string[]) => void;
+  idPrefix?: string;
 }) {
   return (
-    <section className="messaging-dna" id="messaging-dna" aria-labelledby="dna-company">
+    <section
+      className="messaging-dna"
+      id={`${idPrefix}messaging-dna`}
+      aria-labelledby={`${idPrefix}dna-company`}
+    >
       <div className="lab-heading">
         <span className="eyebrow">
           <Fingerprint size={16} /> Messaging DNA
@@ -27,7 +33,7 @@ export default function MessagingDNA({
           <span className="eyebrow">
             {company.role === 'baseline' ? 'Our baseline' : 'Selected competitor'}
           </span>
-          <h2 id="dna-company" aria-live="polite" aria-atomic="true">
+          <h2 id={`${idPrefix}dna-company`} aria-live="polite" aria-atomic="true">
             {company.name}
           </h2>
         </div>
@@ -59,9 +65,9 @@ export default function MessagingDNA({
           <p>{company.audience}</p>
         </div>
       </div>
-      <div className="dna-themes" role="group" aria-labelledby="dna-themes-title">
+      <div className="dna-themes" role="group" aria-labelledby={`${idPrefix}dna-themes-title`}>
         <div className="dna-section-label">
-          <h3 id="dna-themes-title">The messaging threads</h3>
+          <h3 id={`${idPrefix}dna-themes-title`}>The messaging threads</h3>
           <span>Stored themes · Equal emphasis · Not scores</span>
         </div>
         <ol>
@@ -75,17 +81,17 @@ export default function MessagingDNA({
         {!company.themes.length && <p>No messaging themes stored for this company.</p>}
       </div>
       <div
-        id="selected-positioning"
+        id={`${idPrefix}selected-positioning`}
         className="dna-positioning"
         role="group"
-        aria-labelledby="dna-positioning-title"
+        aria-labelledby={`${idPrefix}dna-positioning-title`}
       >
         <span className="eyebrow">
           {project.synthetic
             ? 'Synthetic profile interpretation'
             : 'Editorial positioning rationale'}
         </span>
-        <h3 id="dna-positioning-title">
+        <h3 id={`${idPrefix}dna-positioning-title`}>
           {company.positioningRationale ? 'Why this placement' : 'The stored positioning story'}
         </h3>
         <p>{company.positioningRationale || company.description}</p>
