@@ -1,0 +1,29 @@
+{
+  "baseline": "01c3f4b02d347d8a7e249cf8ac4612a619103cb5",
+  "corrections": [
+    {
+      "id": "shopify-battlecard-objection",
+      "location": "Shopify battlecard / Is Shopify missing serious B2B capabilities?",
+      "old": "No such blanket claim is supported. Shopify describes company accounts, catalogs, quantity rules and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.",
+      "new": "No such blanket claim is supported. Shopify describes company accounts, catalogs and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.",
+      "evidenceIds": ["SF-02", "SF-03", "SP-01", "SP-02", "SP-03"],
+      "directSupportId": "SP-01"
+    },
+    {
+      "id": "adobe-integrations",
+      "location": "Adobe / Integrations comparison",
+      "old": "App Builder, API Mesh, webhooks and integration starter kits",
+      "new": "App Builder, API Mesh, webhooks and events",
+      "evidenceIds": ["AC-02"],
+      "directSupportId": "AC-02"
+    },
+    {
+      "id": "shopify-account-pricing",
+      "location": "Shopify / Account pricing comparison",
+      "old": "Company-specific catalogs, pricing and terms described",
+      "new": "Customer-specific catalogs described",
+      "evidenceIds": ["SP-01"],
+      "directSupportId": "SP-01"
+    }
+  ]
+}

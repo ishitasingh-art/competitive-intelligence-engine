@@ -1,0 +1,11 @@
+Shopify battlecard / Is Shopify missing serious B2B capabilities?
+- No such blanket claim is supported. Shopify describes company accounts, catalogs, quantity rules and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.
++ No such blanket claim is supported. Shopify describes company accounts, catalogs and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.
+
+Adobe / Integrations comparison
+- App Builder, API Mesh, webhooks and integration starter kits
++ App Builder, API Mesh, webhooks and events
+
+Shopify / Account pricing comparison
+- Company-specific catalogs, pricing and terms described
++ Customer-specific catalogs described

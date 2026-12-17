@@ -1,0 +1,33 @@
+{
+  "dateUtc": "2026-12-17",
+  "baseline": "01c3f4b02d347d8a7e249cf8ac4612a619103cb5",
+  "check": {
+    "lint": "passed",
+    "typescript": "passed",
+    "unitIntegrationTests": 179,
+    "testFiles": 14,
+    "productionBuild": "passed"
+  },
+  "chromium": {
+    "passed": 180,
+    "failed": 0,
+    "duration": "11.6m",
+    "projects": ["desktop-chromium", "mobile-chromium"],
+    "retries": 0,
+    "skipped": 0
+  },
+  "pages": {
+    "passed": 12,
+    "failed": 0,
+    "duration": "50.7s",
+    "retries": 0,
+    "skipped": 0
+  },
+  "pagesBuild": "passed: 9 allowlisted static files",
+  "offlineEvaluation": ["eval:validate passed", "eval:prepare passed; no provider call"],
+  "preservation": "passed: only three authorized strings and their generated report content",
+  "limitations": "No additional Firefox/WebKit/Safari, physical-device, screen-reader or human usability results claimed. See Phase 7B. Automated checks are not semantic verification.",
+  "paidAiActivated": false,
+  "merged": false,
+  "deployed": false
+}

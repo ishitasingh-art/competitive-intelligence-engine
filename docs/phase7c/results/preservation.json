@@ -1,0 +1,26 @@
+{
+  "baseline": "01c3f4b02d347d8a7e249cf8ac4612a619103cb5",
+  "branch": "phase-7c-evidence-integrity",
+  "main": "9b3faa0b313cbd9789ac895220c0d1b9bd0d1102",
+  "projectIdenticalAfterReversingOnlyThreeStrings": true,
+  "evidenceRegisterAndMetadataUnchanged": true,
+  "protectedDiff": [],
+  "originalTestFiles": 26,
+  "changedOriginalTests": [
+    "tests/release-hardening.test.ts"
+  ],
+  "testChange": "Original digest expectations retained; only reverse approved commerce wording before comparison. Synthetic report expectation unchanged.",
+  "commerceReport": {
+    "before": {
+      "bytes": 34759,
+      "sha256": "271ee07ba695da5b8debb91ba9de45cdbb59f8ace21013f8113766675ec6c7fe"
+    },
+    "after": {
+      "bytes": 34707,
+      "sha256": "825d95b5061bce8532a92d56f49f782d56b27bc7f51c828f4093c240af91194c"
+    },
+    "byteIdentical": false,
+    "onlyThreeAuthorizedChanges": true
+  },
+  "staticReportOnlyThreeAuthorizedChanges": true
+}

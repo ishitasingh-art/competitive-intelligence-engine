@@ -1,0 +1,112 @@
+[
+  {
+    "file": "shopify-b2b.html",
+    "title": "B2B commerce platform for enterprise - Shopify",
+    "textNodes": 594,
+    "targetedPassages": [
+      {
+        "textNode": "Manage companies with multiple buyers, locations, and permission levels, and customize the end-to-end experience with tailored products, pricing, quantity rules, and payment terms.",
+        "contextNodes": [
+          "Tailor every customer experience",
+          "Manage companies with multiple buyers, locations, and permission levels, and customize the end-to-end experience with tailored products, pricing, quantity rules, and payment terms.",
+          "Design powerful B2B storefronts",
+          "Go live with a theme, customize with code, or build headless with APIs. Whether you sell strictly B2B or alongside B2C, Shopify keeps every storefront fast and flexible."
+        ]
+      },
+      {
+        "textNode": "Manage multiple buyers and locations with unique permission levels, payment terms, tax exemptions, and order submission settings.",
+        "contextNodes": [
+          "Company profiles",
+          "Manage multiple buyers and locations with unique permission levels, payment terms, tax exemptions, and order submission settings.",
+          "Customer-specific catalogs",
+          "Curate pricing and product availability using catalogs, which can be assigned to specific B2B customers."
+        ]
+      },
+      {
+        "textNode": "Customer-specific catalogs",
+        "contextNodes": [
+          "Manage multiple buyers and locations with unique permission levels, payment terms, tax exemptions, and order submission settings.",
+          "Customer-specific catalogs",
+          "Curate pricing and product availability using catalogs, which can be assigned to specific B2B customers.",
+          "Quantity rules"
+        ]
+      },
+      {
+        "textNode": "Quantity rules",
+        "contextNodes": [
+          "Curate pricing and product availability using catalogs, which can be assigned to specific B2B customers.",
+          "Quantity rules",
+          "Create customer-specific conditional rules for products and variants, including minimums and maximums, case packs, and increments.",
+          "Volume pricing"
+        ]
+      },
+      {
+        "textNode": "Manage multiple buyers and locations with unique permission levels, payment terms, tax exemptions, and order submission settings.",
+        "contextNodes": [
+          "Company profiles",
+          "Manage multiple buyers and locations with unique permission levels, payment terms, tax exemptions, and order submission settings.",
+          "Customer-specific catalogs",
+          "Curate pricing and product availability using catalogs, which can be assigned to specific B2B customers."
+        ]
+      },
+      {
+        "textNode": "Customer-specific catalogs",
+        "contextNodes": [
+          "Manage multiple buyers and locations with unique permission levels, payment terms, tax exemptions, and order submission settings.",
+          "Customer-specific catalogs",
+          "Curate pricing and product availability using catalogs, which can be assigned to specific B2B customers.",
+          "Quantity rules"
+        ]
+      },
+      {
+        "textNode": "Quantity rules",
+        "contextNodes": [
+          "Curate pricing and product availability using catalogs, which can be assigned to specific B2B customers.",
+          "Quantity rules",
+          "Create customer-specific conditional rules for products and variants, including minimums and maximums, case packs, and increments.",
+          "Volume pricing"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "shopify-pricing.html",
+    "title": "Shopify Pricing: Find the Right Plan for Your Business - Shopify",
+    "textNodes": 761,
+    "targetedPassages": []
+  },
+  {
+    "file": "adobe-pricing.html",
+    "title": "Adobe Commerce Product Pricing",
+    "textNodes": 147,
+    "targetedPassages": [
+      {
+        "textNode": "extensibility and integrations with App Builder, API Mesh, webhooks, and events.",
+        "contextNodes": [
+          "API-first, event driven",
+          "extensibility and integrations with App Builder, API Mesh, webhooks, and events.",
+          "Integration starter kits",
+          "for checkout, back-office, payments, tax, and shipping integrations."
+        ]
+      },
+      {
+        "textNode": "Integration starter kits",
+        "contextNodes": [
+          "extensibility and integrations with App Builder, API Mesh, webhooks, and events.",
+          "Integration starter kits",
+          "for checkout, back-office, payments, tax, and shipping integrations.",
+          "Not applicable"
+        ]
+      },
+      {
+        "textNode": "Data ingestion starter kits",
+        "contextNodes": [
+          "Not applicable",
+          "Data ingestion starter kits",
+          "to onboard catalog data from ecommerce, PIM, or other backend systems.",
+          "Third-party apps."
+        ]
+      }
+    ]
+  }
+]
