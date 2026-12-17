@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "direct-axe",
+    "error": "Error: page.evaluate: Page crashed",
+    "crashed": true
+  },
+  {
+    "kind": "root-clone",
+    "violations": [],
+    "crashed": false
+  },
+  {
+    "kind": "static-heading",
+    "violations": [],
+    "crashed": false
+  }
+]

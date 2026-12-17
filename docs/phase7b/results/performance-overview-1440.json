@@ -1,0 +1,118 @@
+{
+  "profile": {
+    "route": "overview",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2552,
+      "cls": 0,
+      "longTasks": [260, 117, 78, 160],
+      "fcp": 1852,
+      "sourcePaintMs": 219,
+      "interaction": null,
+      "strategicNavigationMs": 192.29999999701977,
+      "competitorSelectionPaintMs": null,
+      "presentation": {
+        "entryMs": 437.5,
+        "chapterMs": 77,
+        "exitMs": 94.70000000298023
+      }
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2552,
+      "cls": 0,
+      "longTasks": [267, 196, 149, 56],
+      "fcp": 1880,
+      "sourcePaintMs": 174.8999999910593,
+      "interaction": null,
+      "strategicNavigationMs": 147.29999999701977,
+      "competitorSelectionPaintMs": null,
+      "presentation": {
+        "entryMs": 422.1000000089407,
+        "chapterMs": 78,
+        "exitMs": 105.20000000298023
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2160,
+      "cls": 0,
+      "longTasks": [296, 92, 57],
+      "fcp": 1724,
+      "sourcePaintMs": 316.8999999910593,
+      "interaction": null,
+      "strategicNavigationMs": 269.29999999701977,
+      "competitorSelectionPaintMs": null,
+      "presentation": {
+        "entryMs": 437.20000000298023,
+        "chapterMs": 96.8999999910593,
+        "exitMs": 134.3999999910593
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2588,
+      "cls": 0,
+      "longTasks": [237, 148, 66, 83, 171],
+      "fcp": 1892,
+      "sourcePaintMs": 226.70000000298023,
+      "interaction": null,
+      "strategicNavigationMs": 185,
+      "competitorSelectionPaintMs": null,
+      "presentation": {
+        "entryMs": 492,
+        "chapterMs": 96.29999999701977,
+        "exitMs": 118
+      }
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2316,
+      "cls": 0,
+      "longTasks": [200, 109, 74, 165],
+      "fcp": 1684,
+      "sourcePaintMs": 358.20000000298023,
+      "interaction": null,
+      "strategicNavigationMs": 204.40000000596046,
+      "competitorSelectionPaintMs": null,
+      "presentation": {
+        "entryMs": 443,
+        "chapterMs": 96.90000000596046,
+        "exitMs": 120.29999999701977
+      }
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2552,
+      "cls": 0,
+      "longTasks": [382, 127, 81, 78],
+      "fcp": 1908,
+      "sourcePaintMs": 168.5,
+      "interaction": null,
+      "strategicNavigationMs": 172.09999999403954,
+      "competitorSelectionPaintMs": null,
+      "presentation": {
+        "entryMs": 436.1000000089407,
+        "chapterMs": 84.6000000089407,
+        "exitMs": 101.5
+      }
+    }
+  ]
+}

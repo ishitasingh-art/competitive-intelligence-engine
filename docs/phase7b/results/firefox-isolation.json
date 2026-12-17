@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "accepted",
+    "browser": "159.0",
+    "normalInteraction": true,
+    "error": "Error: frame.evaluate: Page crashed",
+    "crashed": true
+  },
+  {
+    "kind": "form-only",
+    "browser": "159.0",
+    "violations": [],
+    "incomplete": [],
+    "crashed": false
+  },
+  {
+    "kind": "static-with-css",
+    "browser": "159.0",
+    "violations": [],
+    "incomplete": [],
+    "crashed": false
+  },
+  {
+    "kind": "static-without-css",
+    "browser": "159.0",
+    "violations": [],
+    "incomplete": [],
+    "crashed": false
+  },
+  {
+    "kind": "form-with-css",
+    "browser": "159.0",
+    "violations": [],
+    "incomplete": [],
+    "crashed": false
+  },
+  {
+    "kind": "legacy",
+    "browser": "159.0",
+    "normalInteraction": true,
+    "error": "Error: frame.evaluate: Page crashed",
+    "crashed": true
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "baseline": "87520f971818d59ba7325d1682f2835528d9dd57",
+  "projects": {
+    "demo": {
+      "sha256": "0f847227dbfd8302f41a2cedd168e3fa3617bfc18afaa95add9040fe632d451a",
+      "bytes": 21115
+    },
+    "research": {
+      "sha256": "271ee07ba695da5b8debb91ba9de45cdbb59f8ace21013f8113766675ec6c7fe",
+      "bytes": 34759
+    }
+  }
+}

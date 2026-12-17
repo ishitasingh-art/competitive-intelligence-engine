@@ -1,0 +1,63 @@
+{
+  "rules": ["wcag2a", "wcag2aa", "wcag21aa"],
+  "resourcesBefore": {
+    "memoryLimit": "8589934592",
+    "memoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "resourcesAfter": {
+    "memoryEvents": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+  },
+  "note": "Diagnostic controls, not replacement acceptance tests. No rule/security suppression. Run sequentially; native process stderr retained separately.",
+  "rows": [
+    {
+      "kind": "accepted",
+      "browser": "159.0",
+      "error": "Error: frame.evaluate: Page crashed",
+      "crashed": true
+    },
+    {
+      "kind": "candidate",
+      "browser": "159.0",
+      "error": "Error: frame.evaluate: Page crashed",
+      "crashed": true
+    },
+    {
+      "kind": "plain",
+      "browser": "159.0",
+      "violations": [],
+      "incomplete": [],
+      "crashed": false
+    },
+    {
+      "kind": "static",
+      "browser": "159.0",
+      "violations": [],
+      "incomplete": [],
+      "crashed": false
+    },
+    {
+      "kind": "static-filled",
+      "browser": "159.0",
+      "error": "Error: frame.evaluate: Page crashed",
+      "crashed": true
+    },
+    {
+      "kind": "root-clone",
+      "browser": "159.0",
+      "violations": [],
+      "incomplete": [],
+      "crashed": false
+    },
+    {
+      "kind": "direct-axe",
+      "browser": "159.0",
+      "error": "Error: page.evaluate: Page crashed",
+      "crashed": true
+    },
+    {
+      "kind": "webkit-start",
+      "available": false,
+      "error": "Error: browserType.launch: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║\n║ Missing libraries:                                   ║\n║     libgtk-4.so.1                                    ║\n║     libgraphene-1.0.so.0                             ║\n║     libharfbuzz-icu.so.0                             ║\n║     libmanette-0.2.so.0                              ║\n║     libhyphen.so.0                                   ║\n║     libGLESv2.so.2                                   ║\n╚══════════════════════════════════════════════════════╝"
+    }
+  ]
+}

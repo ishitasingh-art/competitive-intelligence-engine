@@ -1,0 +1,360 @@
+{
+  "browser": "156.0.8078.79",
+  "method": "Native browser zoom in an isolated profile, reduced motion; assertions on overflow, navigation, modal semantics, focused visible titles and restored exits. No screenshot or screen-reader/device certification.",
+  "rows": [
+    {
+      "factor": 2,
+      "confirmedZoom": 2,
+      "route": "overview",
+      "width": 720,
+      "height": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmedZoom": 2,
+      "route": "benchmarking",
+      "width": 720,
+      "height": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmedZoom": 2,
+      "route": "positioning",
+      "width": 720,
+      "height": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmedZoom": 2,
+      "route": "opportunities",
+      "width": 720,
+      "height": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmedZoom": 2,
+      "route": "battlecards",
+      "width": 720,
+      "height": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmedZoom": 2,
+      "route": "recommendations",
+      "width": 720,
+      "height": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "confirmedZoom": 2,
+      "route": "ai-workspace",
+      "width": 720,
+      "height": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 1,
+      "title": "Intelligence Briefing",
+      "rect": {
+        "x": 28.796875,
+        "y": 405.578125,
+        "width": 221.96875,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 1,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 2,
+      "chapter": 2,
+      "title": "Competitive Landscape",
+      "rect": {
+        "x": 28.796875,
+        "y": 405.578125,
+        "width": 254.640625,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 2,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 2,
+      "chapter": 3,
+      "title": "Messaging Intelligence",
+      "rect": {
+        "x": 28.796875,
+        "y": 405.578125,
+        "width": 249.4765625,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 3,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 2,
+      "chapter": 4,
+      "title": "Strategic Opportunities",
+      "rect": {
+        "x": 28.796875,
+        "y": 405.578125,
+        "width": 249.0078125,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 4,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 2,
+      "chapter": 5,
+      "title": "GTM Recommendations",
+      "rect": {
+        "x": 28.796875,
+        "y": 405.578125,
+        "width": 268.125,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 5,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 2,
+      "chapter": 6,
+      "title": "Research Boundaries and Next Steps",
+      "rect": {
+        "x": 28.796875,
+        "y": 405.578125,
+        "width": 396.671875,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 2,
+      "chapter": 6,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 4,
+      "confirmedZoom": 3.9999999999999996,
+      "route": "overview",
+      "width": 360,
+      "height": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmedZoom": 3.9999999999999996,
+      "route": "benchmarking",
+      "width": 360,
+      "height": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmedZoom": 3.9999999999999996,
+      "route": "positioning",
+      "width": 360,
+      "height": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmedZoom": 3.9999999999999996,
+      "route": "opportunities",
+      "width": 360,
+      "height": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmedZoom": 3.9999999999999996,
+      "route": "battlecards",
+      "width": 360,
+      "height": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmedZoom": 3.9999999999999996,
+      "route": "recommendations",
+      "width": 360,
+      "height": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "confirmedZoom": 3.9999999999999996,
+      "route": "ai-workspace",
+      "width": 360,
+      "height": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 1,
+      "title": "Intelligence Briefing",
+      "rect": {
+        "x": 20,
+        "y": 177.28515625,
+        "width": 320,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 1,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 4,
+      "chapter": 2,
+      "title": "Competitive Landscape",
+      "rect": {
+        "x": 20,
+        "y": 177.28515625,
+        "width": 320,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 2,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 4,
+      "chapter": 3,
+      "title": "Messaging Intelligence",
+      "rect": {
+        "x": 20,
+        "y": 177.28515625,
+        "width": 320,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 3,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 4,
+      "chapter": 4,
+      "title": "Strategic Opportunities",
+      "rect": {
+        "x": 20,
+        "y": 177.28515625,
+        "width": 320,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 4,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 4,
+      "chapter": 5,
+      "title": "GTM Recommendations",
+      "rect": {
+        "x": 20,
+        "y": 177.28515625,
+        "width": 320,
+        "height": 35
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 5,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    },
+    {
+      "factor": 4,
+      "chapter": 6,
+      "title": "Research Boundaries and Next Steps",
+      "rect": {
+        "x": 20,
+        "y": 142.28515625,
+        "width": 320,
+        "height": 70
+      },
+      "overflow": 0
+    },
+    {
+      "factor": 4,
+      "chapter": 6,
+      "sourceModal": true,
+      "name": "evidence-title",
+      "motion": "0s"
+    }
+  ]
+}

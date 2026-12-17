@@ -1,0 +1,12 @@
+{
+  "accepted": {
+    "fileCount": 9,
+    "bytes": 631449,
+    "gzipBytes": 178022
+  },
+  "candidate": {
+    "fileCount": 9,
+    "bytes": 631461,
+    "gzipBytes": 178024
+  }
+}

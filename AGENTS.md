@@ -66,3 +66,7 @@
 ## Phase 7 release readiness
 
 - Phase 6C is engineering-complete. Audit and prepare release readiness on `phase-7-release-readiness` directly from `0f3e7a8`. Validate the entire journey, available Chromium/Firefox/WebKit compatibility, keyboard/zoom/motion/dialogs, performance, research/exports/drafts/privacy/provider restrictions and the complete final suite. Fix demonstrable defects only; no redesign, major analytics, dependencies or live/paid services. Compare the intended Phase 6 scope with main, prepare accurate portfolio disclosures, a real-user usability protocol with no invented outcomes, risk register, deployment/rollback checklist and evidence-based go/no-go. No merge, release tag or deployment without separate owner approval.
+
+## Phase 7B final validation
+
+- Work on `phase-7b-final-validation` directly from accepted `87520f9`. Investigate Firefox scan crashes with controlled baseline/minimal cases; safely assess WebKit availability; trace mobile evidence/cold presentation performance before any optimization. Do not suppress rules/browser protections, weaken tests, alter dependencies, research records/outputs/calculations/exports/drafts/privacy/providers/deployment or activate paid/live AI. Label analytical assessment AI-assisted and propose improvements for separate approval only. Retain raw successes/failures, add targeted regression checks for verified changes, run complete existing suites after implementation changes, document under docs/phase7b and push only this branch. No merge or deployment without approval.

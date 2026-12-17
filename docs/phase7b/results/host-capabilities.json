@@ -1,0 +1,16 @@
+{
+  "uid": 1000,
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "sudoExecutable": false,
+  "supportedHelperExecutable": false,
+  "screenReaderCommands": {
+    "orca": "",
+    "speech-dispatcher": "",
+    "spd-say": ""
+  },
+  "physicalDeviceTools": {
+    "adb": "",
+    "idevice_id": ""
+  },
+  "decision": "No confirmed guest-permitted system-library installation path; report WebKit host dependency blocker. No privilege/security configuration changes."
+}

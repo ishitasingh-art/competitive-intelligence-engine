@@ -1,0 +1,25 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).toBe(expected) // Object.is equality
+
+Expected: 4
+Received: 3.9999999999999996
+    at captureRawStack (/workspace/marketlens-ai/node_modules/playwright-core/lib/coreBundle.js:9551:17)
+    at callMatcherAsStep (/workspace/marketlens-ai/node_modules/playwright/lib/matchers/expect.js:13342:57)
+    at Object.toBe (/workspace/marketlens-ai/node_modules/playwright/lib/matchers/expect.js:13334:23)
+    at /workspace/marketlens-ai/docs/phase7b/tools/zoom-accessibility.mjs:26:23 {
+  matcherResult: {
+    actual: 3.9999999999999996,
+    expected: 4,
+    message: 'expect(received).toBe(expected) // Object.is equality\n' +
+      '\n' +
+      'Expected: 4\n' +
+      'Received: 3.9999999999999996',
+    name: 'toBe',
+    pass: false
+  }
+}
+
+Node.js v24.22.3
