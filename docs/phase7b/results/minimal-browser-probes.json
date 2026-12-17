@@ -1,0 +1,39 @@
+[
+  {
+    "name": "plain",
+    "html": "<html lang=\"en\"><title>Probe</title><main><label>Name<input></label><button>Continue</button></main></html>",
+    "engine": "159.0",
+    "rendered": true,
+    "violations": [],
+    "crashed": false
+  },
+  {
+    "name": "select",
+    "html": "<html lang=\"en\"><title>Probe</title><main><label>Mode<select><option>Simulation</option><option disabled>Unavailable</option></select></label></main></html>",
+    "engine": "159.0",
+    "rendered": true,
+    "violations": [],
+    "crashed": false
+  },
+  {
+    "name": "empty-textarea",
+    "html": "<html lang=\"en\"><title>Probe</title><main><label>Note<textarea></textarea></label></main></html>",
+    "engine": "159.0",
+    "rendered": true,
+    "violations": [],
+    "crashed": false
+  },
+  {
+    "name": "input-placeholder",
+    "html": "<html lang=\"en\"><title>Probe</title><main><label>Name<input placeholder=\"Product name\"></label></main></html>",
+    "engine": "159.0",
+    "rendered": true,
+    "violations": [],
+    "crashed": false
+  },
+  {
+    "name": "webkit-start",
+    "available": false,
+    "error": "Error: browserType.launch: \n╔══════════════════════════════════════════════════════╗\n║ Host system is missing dependencies to run browsers. ║\n║ Missing libraries:                                   ║\n║     libgtk-4.so.1                                    ║\n║     libgraphene-1.0.so.0                             ║\n║     libharfbuzz-icu.so.0                             ║\n║     libmanette-0.2.so.0                              ║\n║     libhyphen.so.0                                   ║\n║     libGLESv2.so.2                                   ║\n╚══════════════════════════════════════════════════════╝"
+  }
+]

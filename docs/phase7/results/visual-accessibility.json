@@ -1,0 +1,173 @@
+{
+  "engine": "156.0.8078.79",
+  "rows": [
+    {
+      "label": "after",
+      "width": 1440,
+      "route": "overview",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 1440,
+      "route": "benchmarking",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 1440,
+      "route": "positioning",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 1440,
+      "route": "opportunities",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 1440,
+      "route": "battlecards",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 1440,
+      "route": "recommendations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 1440,
+      "route": "ai-workspace",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 768,
+      "route": "overview",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 768,
+      "route": "benchmarking",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 768,
+      "route": "positioning",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 768,
+      "route": "opportunities",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 768,
+      "route": "battlecards",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 768,
+      "route": "recommendations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 768,
+      "route": "ai-workspace",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 390,
+      "route": "overview",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 390,
+      "route": "benchmarking",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 390,
+      "route": "positioning",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 390,
+      "route": "opportunities",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 390,
+      "route": "battlecards",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 390,
+      "route": "recommendations",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "label": "after",
+      "width": 390,
+      "route": "ai-workspace",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

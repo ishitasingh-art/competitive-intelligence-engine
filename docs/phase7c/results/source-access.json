@@ -1,0 +1,29 @@
+[
+  {
+    "name": "shopify-b2b",
+    "requestedUrl": "https://www.shopify.com/plus/solutions/b2b-ecommerce",
+    "retrievalUtc": "2026-12-17T09:05:50.885931+00:00",
+    "status": 200,
+    "finalUrl": "https://www.shopify.com/solutions/b2b/enterprise",
+    "contentType": "text/html; charset=utf-8",
+    "bytesSaved": 511860
+  },
+  {
+    "name": "shopify-pricing",
+    "requestedUrl": "https://www.shopify.com/plus/pricing",
+    "retrievalUtc": "2026-12-17T09:05:51.588305+00:00",
+    "status": 200,
+    "finalUrl": "https://www.shopify.com/pricing",
+    "contentType": "text/html; charset=utf-8",
+    "bytesSaved": 890089
+  },
+  {
+    "name": "adobe-pricing",
+    "requestedUrl": "https://business.adobe.com/products/magento/pricing.html",
+    "retrievalUtc": "2026-12-17T09:05:52.058946+00:00",
+    "status": 200,
+    "finalUrl": "https://business.adobe.com/products/commerce/pricing",
+    "contentType": "text/html; charset=utf-8",
+    "bytesSaved": 34986
+  }
+]

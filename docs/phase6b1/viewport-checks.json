@@ -1,0 +1,54 @@
+[
+  {
+    "width": 1440,
+    "top": 417.015625,
+    "bottom": 557.421875,
+    "overflow": 0,
+    "errors": [],
+    "pageIncomplete": [],
+    "sourceIncomplete": [],
+    "pageViolations": [],
+    "sourceViolations": [],
+    "modal": false,
+    "sourceOverflow": 0
+  },
+  {
+    "width": 390,
+    "top": 552.90625,
+    "bottom": 679.234375,
+    "overflow": 0,
+    "errors": [],
+    "pageIncomplete": [],
+    "sourceIncomplete": [],
+    "pageViolations": [],
+    "sourceViolations": [],
+    "modal": true,
+    "sourceOverflow": 0
+  },
+  {
+    "width": 320,
+    "top": 626.328125,
+    "bottom": 736.484375,
+    "overflow": 0,
+    "errors": [],
+    "pageIncomplete": [],
+    "sourceIncomplete": [],
+    "pageViolations": [],
+    "sourceViolations": [],
+    "modal": true,
+    "sourceOverflow": 0
+  },
+  {
+    "width": 768,
+    "top": 522.703125,
+    "bottom": 607.484375,
+    "overflow": 0,
+    "errors": [],
+    "pageIncomplete": [],
+    "sourceIncomplete": [],
+    "pageViolations": [],
+    "sourceViolations": [],
+    "modal": true,
+    "sourceOverflow": 0
+  }
+]

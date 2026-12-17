@@ -1,0 +1,1059 @@
+{
+  "notice": "Configured automated checks and scripted layout observations; not human usability or full accessibility certification.",
+  "scans": [
+    {
+      "width": 1440,
+      "project": "research",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(2) > .narrative-stage-heading > h3"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["li:nth-child(4) > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": ["li:nth-child(4) > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".strategic-story-header > .badge-neutral.badge"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": ["#strategy-story-title"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "research",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(3) > .narrative-stage-heading > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(2) > .narrative-stage-heading > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".strategy-record-labels > .badge-purple.badge"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".strategy-record-labels > .badge-neutral.badge"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".strategy-record-labels > span:nth-child(3)"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["#strategy-story-title"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".story-audience > span"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".badge-neutral"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": ["#strategy-story-title"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".strategic-story-header > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".strategic-story-header > .badge-neutral.badge"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(2) > .narrative-stage-body > .story-deck"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(2) > .narrative-stage-heading > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".narrative-stage:nth-child(2) > .narrative-stage-heading > h3"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 1440,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".strategy-record-labels > .badge-purple.badge"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".strategy-record-labels > .badge-neutral.badge"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".strategy-record-labels > span:nth-child(3)"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".uncertainty-stage > .narrative-stage-heading > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".uncertainty-stage > .narrative-stage-heading > h3"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".story-assumption > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(3) > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".validation-stage > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".story-audience"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".story-audience > span"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".story-audience"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(3) > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".proposed-action-stage > .narrative-stage-heading > h3"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".proposed-action-stage > .narrative-stage-body > .story-deck"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 768,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".uncertainty-stage > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".uncertainty-stage > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".narrative-stage:nth-child(3) > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(3) > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".story-audience"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".story-audience"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".proposed-action-stage > .narrative-stage-heading > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".narrative-stage:nth-child(3) > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 390,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".story-assumption > summary"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".story-assumption > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".uncertainty-stage > .narrative-stage-body > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".experiment-detail:nth-child(2) > div > h4"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".experiment-detail:nth-child(2) > div > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".action-validation > summary"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "research",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [".strategy-confidence > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".strategy-confidence > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".strategy-confidence > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".strategy-confidence > p"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "route": "opportunities",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "expanded strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".proposed-action-stage > .narrative-stage-heading > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            },
+            {
+              "target": [".proposed-action-stage > .narrative-stage-heading > h3"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading strategy",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": ["span > small"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+              "reasons": ["elmPartiallyObscuring"]
+            },
+            {
+              "target": [".proposed-action-stage > .narrative-stage-heading > .eyebrow"],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "reasons": ["bgOverlap"]
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "width": 320,
+      "project": "demo",
+      "route": "recommendations",
+      "state": "reading source inspector",
+      "overflow": 0,
+      "violations": [],
+      "incomplete": [],
+      "errors": [],
+      "externalRequests": []
+    }
+  ]
+}

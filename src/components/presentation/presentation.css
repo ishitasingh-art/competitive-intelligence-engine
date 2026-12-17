@@ -1,0 +1,751 @@
+/* Optional, lazily loaded Fieldnote presentation. No chart or scoring semantics. */
+.presentation-root {
+  --presentation-night: #172723;
+  --presentation-light: #f4f1e9;
+  --presentation-lime: #dfef7b;
+  --presentation-clay: #efb49d;
+  min-height: 100svh;
+  background: var(--presentation-night);
+  color: var(--presentation-light);
+}
+.presentation-root *,
+.presentation-root *::before,
+.presentation-root *::after {
+  box-sizing: border-box;
+}
+.presentation-root button,
+.presentation-root select {
+  min-height: 44px;
+}
+.presentation-root button {
+  cursor: pointer;
+}
+.presentation-root button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.presentation-root button:focus-visible,
+.presentation-root select:focus-visible,
+.presentation-root summary:focus-visible,
+.presentation-root a:focus-visible,
+.presentation-root [tabindex='-1']:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+.presentation-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-180%);
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--presentation-lime);
+  color: var(--presentation-night);
+}
+.presentation-skip:focus {
+  transform: none;
+}
+.presentation-masthead {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px clamp(20px, 4vw, 64px);
+  border-bottom: 1px solid #64716a;
+}
+.presentation-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-weight: 700;
+  font-size: 20px;
+}
+.presentation-brand small {
+  display: block;
+  font:
+    10px/1.6 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--presentation-lime);
+}
+.presentation-project {
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+  color: #d4dbce;
+  max-width: 360px;
+}
+.presentation-project select {
+  background: #253832;
+  border: 1px solid #9daba0;
+  color: var(--presentation-light);
+  padding: 8px 32px 8px 12px;
+  width: 100%;
+  font-size: 12px;
+}
+.presentation-exit,
+.presentation-arrows button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #9daba0;
+  background: transparent;
+  color: var(--presentation-light);
+  font-size: 12px;
+}
+.presentation-exit {
+  flex-shrink: 0;
+}
+.presentation-return-note {
+  padding: 12px clamp(20px, 4vw, 64px) 0;
+  font-size: 11px;
+  color: #d4dbce;
+}
+.presentation-navigation {
+  padding: 20px clamp(20px, 4vw, 64px);
+  background: var(--presentation-night);
+  color: var(--presentation-light);
+}
+.presentation-pacing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.presentation-pacing strong {
+  display: block;
+  font:
+    13px/1.8 ui-monospace,
+    monospace;
+  color: var(--presentation-lime);
+}
+.presentation-pacing span {
+  font-size: 11px;
+  color: #d4dbce;
+}
+.presentation-arrows {
+  display: flex;
+  gap: 8px;
+}
+.presentation-chapters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 14px;
+}
+.presentation-chapters li {
+  min-width: 0;
+}
+.presentation-chapters button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  align-items: flex-start;
+  gap: 10px;
+  border: 0;
+  border-top: 2px solid #64716a;
+  padding: 14px 0 0;
+  color: #d4dbce;
+  background: transparent;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.presentation-chapters button span {
+  font:
+    11px/1.4 ui-monospace,
+    monospace;
+}
+.presentation-chapters button[aria-current] {
+  color: var(--presentation-lime);
+  border-color: var(--presentation-lime);
+}
+.presentation-compact-chapters {
+  display: none;
+}
+.presentation-main {
+  margin: 0;
+  padding: 24px clamp(20px, 4vw, 64px) 0;
+  max-width: none;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 65svh;
+}
+.presentation-chapter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  border-top: 1px solid currentColor;
+  padding: 24px 0;
+}
+.presentation-label {
+  display: block;
+  font:
+    11px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.presentation-chapter-header h1 {
+  font:
+    28px/1.25 Georgia,
+    serif;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+.presentation-chapter-header > p {
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 300px;
+}
+.presentation-chapter-header > p span {
+  display: block;
+  font-size: 11px;
+}
+.presentation-trust {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.65fr) minmax(0, 2fr);
+  gap: 24px;
+  padding: 16px 0 22px;
+  border-bottom: 1px solid currentColor;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.presentation-trust > span {
+  font-weight: 700;
+}
+.presentation-trust p {
+  margin: 0;
+}
+.presentation-chapter-content {
+  padding: 32px 0;
+}
+.presentation-chapter-content h2 {
+  font:
+    clamp(34px, 3.8vw, 58px)/1.1 Georgia,
+    serif;
+  letter-spacing: -1.3px;
+  margin: 18px 0 24px;
+  overflow-wrap: anywhere;
+}
+.presentation-chapter-content h3 {
+  font:
+    24px/1.25 Georgia,
+    serif;
+  letter-spacing: -0.4px;
+  margin: 30px 0 12px;
+}
+.presentation-chapter-content p {
+  font-size: 15px;
+  line-height: 1.85;
+}
+.presentation-chapter-content .presentation-deck {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.7;
+}
+.presentation-chapter-content .presentation-fine,
+.presentation-fine {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 22px;
+}
+.presentation-tag {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.7;
+  padding: 6px 0;
+  border-bottom: 1px solid currentColor;
+}
+.presentation-chapter-content dl {
+  margin: 28px 0;
+}
+.presentation-chapter-content dl > div {
+  border-top: 1px solid currentColor;
+  padding: 15px 0;
+}
+.presentation-chapter-content dt {
+  font:
+    11px/1.6 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.presentation-chapter-content dd {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 8px 0 0;
+}
+.presentation-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 100px);
+}
+.presentation-opening .presentation-lead h2 {
+  font-size: clamp(40px, 5vw, 76px);
+}
+.presentation-context {
+  border-left: 1px solid #64716a;
+  padding-left: 32px;
+}
+.presentation-context h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+.presentation-chapter-0 .presentation-main,
+.presentation-chapter-2 .presentation-main {
+  background: var(--presentation-night);
+  color: var(--presentation-light);
+}
+.presentation-chapter-0 .source-button,
+.presentation-chapter-2 .source-button {
+  color: var(--presentation-lime);
+}
+.presentation-chapter-0 .presentation-tag,
+.presentation-chapter-2 .presentation-label,
+.presentation-chapter-0 .presentation-label {
+  color: var(--presentation-clay);
+}
+.presentation-chapter-0 .presentation-missing,
+.presentation-chapter-2 .presentation-missing {
+  color: var(--presentation-light);
+}
+.presentation-landscape-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 5vw;
+}
+.presentation-landscape-layout .competitive-landscape {
+  padding: 0;
+}
+.presentation-landscape-layout .competitive-landscape h2 {
+  font-size: 32px;
+}
+.presentation-company {
+  padding-top: 12px;
+}
+.presentation-method {
+  border-top: 1px solid var(--border);
+  margin-top: 28px;
+}
+.presentation-record-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 560px);
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  margin-bottom: 36px;
+}
+.presentation-record-picker select,
+.presentation-compact-chapters select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #9daba0;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0;
+  font-size: 13px;
+}
+.presentation-messaging-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 5vw;
+}
+.presentation-messaging-layout .messaging-dna {
+  padding: 0;
+  border: 0;
+  --muted: #d4dbce;
+  --accent: #dfef7b;
+  --border: #64716a;
+  --surface: #253832;
+  --context-wash: #253832;
+}
+.presentation-messaging-layout .messaging-dna h2 {
+  font-size: 38px;
+}
+.presentation-messaging-layout .messaging-dna h3 {
+  font-size: 22px;
+}
+.presentation-messaging-layout .dna-origin,
+.presentation-messaging-layout .dna-source-ids {
+  color: #d4dbce;
+}
+.presentation-messaging-layout .dna-themes li,
+.presentation-messaging-layout .dna-headline blockquote,
+.presentation-messaging-layout .dna-archetype,
+.presentation-messaging-layout .dna-tensions p,
+.presentation-messaging-layout .dna-positioning p,
+.presentation-messaging-layout .dna-audience p {
+  color: var(--presentation-light);
+}
+.presentation-messaging-layout .dna-headline,
+.presentation-messaging-layout .dna-positioning,
+.presentation-messaging-layout .dna-tensions {
+  background: transparent;
+}
+.presentation-messaging-layout .dna-positioning {
+  border-color: #64716a;
+}
+.presentation-messaging-layout .dna-thread-node {
+  border-color: var(--presentation-lime);
+}
+.presentation-narrative {
+  border-left: 1px solid #64716a;
+  padding-left: 32px;
+}
+.presentation-narrative blockquote {
+  font:
+    30px/1.4 Georgia,
+    serif;
+  color: var(--presentation-clay);
+  padding: 24px 0;
+  margin: 28px 0;
+  border-block: 1px solid #64716a;
+}
+.presentation-opportunity-layout,
+.presentation-action-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 5vw;
+}
+.presentation-validation {
+  border-top: 4px solid var(--accent);
+  padding: 24px 28px;
+  background: var(--context-wash);
+  align-self: start;
+}
+.presentation-validation h3 {
+  margin-top: 26px;
+}
+.presentation-action .presentation-label {
+  color: var(--accent);
+}
+.presentation-experiment {
+  padding: 30px;
+  background: var(--ink);
+  color: var(--paper);
+  align-self: start;
+}
+.presentation-experiment .presentation-label {
+  color: var(--presentation-lime);
+}
+.presentation-experiment h3 {
+  font-size: 30px;
+}
+.presentation-missing {
+  padding: 20px 0;
+  border-block: 1px solid currentColor;
+  color: var(--muted);
+}
+.presentation-boundaries-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 6vw;
+}
+.presentation-boundaries-layout ul {
+  padding-left: 20px;
+}
+.presentation-boundaries-layout li {
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.presentation-gaps {
+  list-style: none;
+  padding: 0 !important;
+}
+.presentation-gaps > li {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+}
+.presentation-gap-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.presentation-next-steps {
+  border-left: 1px solid var(--border);
+  padding-left: 32px;
+}
+.presentation-next-steps h2 {
+  font-size: 32px;
+}
+.presentation-next-steps > section {
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+}
+.presentation-next-steps > section h3 {
+  margin-top: 14px;
+}
+.presentation-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 0;
+  border-top: 1px solid currentColor;
+  font-size: 11px;
+}
+.presentation-footer button,
+.presentation-ending button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  padding: 12px 16px;
+  font-size: 12px;
+}
+.presentation-footer a {
+  color: inherit;
+  display: inline-flex;
+  gap: 3px;
+}
+.presentation-ending {
+  padding: 28px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.presentation-ending > span {
+  font:
+    11px/1.5 ui-monospace,
+    monospace;
+}
+.presentation-ending button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.presentation-chapter-0 .presentation-ending button,
+.presentation-chapter-2 .presentation-ending button {
+  color: var(--presentation-night);
+  background: var(--presentation-lime);
+  border-color: var(--presentation-lime);
+}
+.presentation-evidence-open {
+  padding-right: var(--evidence-width);
+}
+.presentation-evidence-open .presentation-chapters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.presentation-evidence-open .presentation-opening,
+.presentation-evidence-open .presentation-messaging-layout,
+.presentation-evidence-open .presentation-opportunity-layout,
+.presentation-evidence-open .presentation-action-layout,
+.presentation-evidence-open .presentation-landscape-layout,
+.presentation-evidence-open .presentation-boundaries-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+.presentation-evidence-open .presentation-context,
+.presentation-evidence-open .presentation-narrative,
+.presentation-evidence-open .presentation-next-steps {
+  border-left: 0;
+  border-top: 1px solid currentColor;
+  padding: 28px 0 0;
+}
+.presentation-loading {
+  min-height: 100svh;
+  padding: 64px 24px;
+}
+@media (max-width: 1099px) {
+  .presentation-masthead {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .presentation-brand {
+    flex: 1;
+  }
+  .presentation-project {
+    order: 3;
+    width: 100%;
+    max-width: none;
+  }
+  .presentation-opening,
+  .presentation-messaging-layout,
+  .presentation-opportunity-layout,
+  .presentation-action-layout,
+  .presentation-landscape-layout,
+  .presentation-boundaries-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .presentation-context,
+  .presentation-narrative,
+  .presentation-next-steps {
+    border-left: 0;
+    border-top: 1px solid currentColor;
+    padding: 28px 0 0;
+  }
+  .presentation-chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .presentation-evidence-open {
+    padding-right: 0;
+  }
+  .presentation-opening .presentation-lead h2 {
+    max-width: 16ch;
+  }
+}
+@media (max-width: 700px) {
+  .presentation-masthead {
+    padding: 18px 20px;
+  }
+  .presentation-brand {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .presentation-brand small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .presentation-exit {
+    font-size: 11px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .presentation-navigation {
+    padding: 20px;
+  }
+  .presentation-pacing {
+    align-items: start;
+    gap: 10px;
+  }
+  .presentation-pacing > div:first-child {
+    max-width: 150px;
+  }
+  .presentation-pacing strong {
+    font-size: 12px;
+  }
+  .presentation-pacing span {
+    font-size: 10px;
+    line-height: 1.6;
+    display: block;
+  }
+  .presentation-arrows {
+    gap: 4px;
+  }
+  .presentation-arrows button {
+    padding: 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .presentation-arrows svg {
+    width: 14px;
+  }
+  .presentation-chapters,
+  .presentation-evidence-open .presentation-chapters {
+    display: none;
+  }
+  .presentation-compact-chapters {
+    display: grid;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .presentation-chapter-header {
+    display: block;
+    padding: 20px 0;
+  }
+  .presentation-chapter-header > p {
+    margin-top: 18px;
+  }
+  .presentation-main {
+    padding-top: 24px;
+  }
+  .presentation-chapter-header h1 {
+    font-size: 28px;
+  }
+  .presentation-trust {
+    display: block;
+  }
+  .presentation-trust > span {
+    display: block;
+    margin-bottom: 8px;
+  }
+  .presentation-chapter-content {
+    padding: 28px 0;
+  }
+  .presentation-opening .presentation-lead h2 {
+    font-size: 40px;
+  }
+  .presentation-chapter-content h2 {
+    font-size: 34px;
+  }
+  .presentation-record-picker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .presentation-validation,
+  .presentation-experiment {
+    padding: 24px 20px;
+  }
+  .presentation-ending button {
+    width: 100%;
+    text-align: left;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presentation-root *,
+  .presentation-root *::before,
+  .presentation-root *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Shared workspace typography follows these local tokens on night chapters. */
+.presentation-chapter-0 .presentation-main,
+.presentation-chapter-2 .presentation-main {
+  --ink: #f4f1e9;
+  --muted: #d4dbce;
+}
+.presentation-chapter-0 .no-source,
+.presentation-chapter-2 .no-source {
+  color: var(--muted);
+}
+.presentation-chapter-2 .presentation-record-picker select {
+  color: var(--presentation-light);
+  background: #253832;
+}
+.presentation-experiment {
+  background: var(--presentation-night);
+  --ink: #f4f1e9;
+  --muted: #d4dbce;
+}
+
+.presentation-chapter-header h1 {
+  scroll-margin-block: 16px;
+}
+/* The source dock reserves space for the masthead as well as the chapter. */
+@media (min-width: 1100px) {
+  .presentation-root:has(.presentation-evidence-open) {
+    padding-right: var(--evidence-width);
+  }
+  .presentation-evidence-open {
+    padding-right: 0;
+  }
+  .presentation-root:has(.presentation-evidence-open) .presentation-masthead {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .presentation-root:has(.presentation-evidence-open) .presentation-project {
+    order: 3;
+    width: 100%;
+    max-width: none;
+  }
+}

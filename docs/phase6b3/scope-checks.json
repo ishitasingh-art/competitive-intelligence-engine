@@ -1,0 +1,9 @@
+{
+  "baseline": "b9a5cf4d7447061f9f055ec3a876091d8c484229",
+  "protectedPathsChanged": [],
+  "existingTestFilesChecked": 17,
+  "existingTestsChanged": [],
+  "credentialPatternFiles": [],
+  "notice": "Bounded source/pattern review only; not exhaustive security or behavioral proof.",
+  "brokenNewDocumentationLinks": []
+}

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-16T15:13:54.904058+00:00",
+  "baseline": "0f3e7a810adea20125890c1fb80f11189394f5bc",
+  "branch": "phase-7-release-readiness",
+  "main": "9b3faa0b313cbd9789ac895220c0d1b9bd0d1102",
+  "protectedPaths": [
+    "src/data",
+    "src/lib/analysis.ts",
+    "src/lib/models.ts",
+    "src/lib/ai",
+    "server",
+    "config",
+    "evaluation",
+    "package.json",
+    "package-lock.json",
+    ".github",
+    "LICENSE"
+  ],
+  "mainToWorkingProtectedDiff": [],
+  "baselineToWorkingProtectedDiff": [],
+  "originalTestFiles": 23,
+  "originalTestsChanged": [],
+  "trackedTextCredentialPatternMatches": [],
+  "trackedPrivateFileMatches": [],
+  "localDocumentationTargetsChecked": 135,
+  "brokenLocalDocumentationTargets": [],
+  "limitations": "Bounded patterns and README/Phase7 local links only. No guarantee of all-secret detection, external URL freshness or anchor correctness."
+}

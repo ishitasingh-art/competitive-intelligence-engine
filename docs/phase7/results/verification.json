@@ -1,0 +1,60 @@
+{
+  "reviewDateUtc": "2026-12-16",
+  "baseline": "0f3e7a810adea20125890c1fb80f11189394f5bc",
+  "branch": "phase-7-release-readiness",
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "cleanInstall": true,
+  "unitIntegration": {
+    "passed": 174,
+    "files": 12
+  },
+  "completeChromiumRegression": {
+    "passed": 180,
+    "failed": 0,
+    "retries": 0,
+    "durationMinutes": 9.9
+  },
+  "pagesRegression": {
+    "passed": 12,
+    "failed": 0
+  },
+  "additionalProductionMatrix": {
+    "chromiumPassed": 16,
+    "firefoxPassed": 14,
+    "firefoxFailed": 2,
+    "webkitApplicationCasesExecuted": 0,
+    "webkitBlocked": true
+  },
+  "explicitProductionRouteScans": {
+    "count": 21,
+    "violations": 0,
+    "incomplete": 0,
+    "pageWideOverflow": 0
+  },
+  "nativeZoom": [2, 4],
+  "actualScreenReaderTests": 0,
+  "physicalDeviceTests": 0,
+  "usabilityParticipantsTested": 0,
+  "captures": 78,
+  "dependencyAuditReportedVulnerabilities": 0,
+  "paidApiCalls": 0,
+  "mergePerformed": false,
+  "releaseTagCreated": false,
+  "deploymentPerformed": false,
+  "decision": "HOLD unrestricted release; guided Chromium demo subject to owner review and explicit risk acceptance",
+  "exploratoryFailures": "Concurrent Chromium run interrupted after timeout; complete quiet rerun passed. Firefox scan crashes persisted sequentially and on both baseline/candidate isolated probes; not suppressed.",
+  "performance": {
+    "pairedRuns": 7,
+    "coldNavigations": 42,
+    "startupClsAllSamples": 0,
+    "result": "Mixed medians; mobile briefing evidence includes a 510.3ms sample, mobile cold entry median +38.3ms; original Positioning slowdown not reproduced. Risk R9."
+  },
+  "finalNoticeNormalization": {
+    "change": "Remove one extra EOF newline after the complete Zod licence",
+    "unitIntegrationPassed": 174,
+    "pagesBuildVerifierPassed": true,
+    "sha256UnchangedFunctionalArtifacts": 8,
+    "originalFullBrowserAndPagesResultsRetained": true
+  }
+}

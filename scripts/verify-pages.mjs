@@ -12,7 +12,9 @@ const list = files(root);
 for (const file of list) {
   const relative = file.slice(root.length + 1);
   assert(
-    /^(index\.html|favicon\.svg|\.nojekyll|assets\/[A-Za-z0-9_-]+\.(js|css))$/.test(relative),
+    /^(index\.html|favicon\.svg|third-party-notices\.txt|\.nojekyll|assets\/[A-Za-z0-9_-]+\.(js|css))$/.test(
+      relative,
+    ),
     `Unexpected publish artifact: ${relative}`,
   );
   const text = readFileSync(file, 'utf8');
@@ -28,6 +30,11 @@ for (const file of list) {
   ])
     assert(!forbidden.test(text), `Server/credential marker in public artifact: ${relative}`);
 }
+assert.equal(
+  readFileSync(join(root, 'third-party-notices.txt'), 'utf8'),
+  readFileSync('public/third-party-notices.txt', 'utf8'),
+  'Missing or changed runtime licence notices',
+);
 const html = readFileSync(join(root, 'index.html'), 'utf8');
 assert(!html.includes('/src/main.tsx'), 'Unbuilt entry point');
 const paths = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);

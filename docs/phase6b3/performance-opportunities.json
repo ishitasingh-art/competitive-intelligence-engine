@@ -1,0 +1,130 @@
+{
+  "profile": {
+    "route": "opportunities",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2340,
+      "cls": 0.04556960069444445,
+      "longTasks": [252, 113, 90, 154],
+      "fcp": 1768,
+      "sourcePaintMs": 182.60000000149012,
+      "interaction": null
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2168,
+      "cls": 0.0517,
+      "longTasks": [184, 104, 54, 117],
+      "fcp": 1660,
+      "sourcePaintMs": 128.40000000596046,
+      "interaction": {
+        "selectionPaintMs": 41.29999999701977,
+        "readingEntryPaintMs": 25.299999997019768,
+        "readingExitPaintMs": 35.099999994039536,
+        "before": {
+          "x": 589.0625,
+          "y": 711.75,
+          "width": 814.9375,
+          "height": 1592.171875
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 711.75,
+          "width": 814.9375,
+          "height": 1592.171875
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2220,
+      "cls": 0.0517,
+      "longTasks": [192, 81, 72, 138],
+      "fcp": 1672,
+      "sourcePaintMs": 71.89999999850988,
+      "interaction": {
+        "selectionPaintMs": 41.5,
+        "readingEntryPaintMs": 26.399999998509884,
+        "readingExitPaintMs": 37.899999998509884,
+        "before": {
+          "x": 589.0625,
+          "y": 711.75,
+          "width": 814.9375,
+          "height": 1592.171875
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 711.75,
+          "width": 814.9375,
+          "height": 1592.171875
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2084,
+      "cls": 0.04556960069444445,
+      "longTasks": [194, 84, 63, 77],
+      "fcp": 1624,
+      "sourcePaintMs": 135.39999999850988,
+      "interaction": null
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2112,
+      "cls": 0.04556960069444445,
+      "longTasks": [198, 92, 64, 127],
+      "fcp": 1612,
+      "sourcePaintMs": 112.70000000298023,
+      "interaction": null
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2204,
+      "cls": 0.0517,
+      "longTasks": [213, 92, 91, 129],
+      "fcp": 1616,
+      "sourcePaintMs": 133.10000000149012,
+      "interaction": {
+        "selectionPaintMs": 43.899999998509884,
+        "readingEntryPaintMs": 30.69999999552965,
+        "readingExitPaintMs": 32.899999998509884,
+        "before": {
+          "x": 589.0625,
+          "y": 711.75,
+          "width": 814.9375,
+          "height": 1592.171875
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 711.75,
+          "width": 814.9375,
+          "height": 1592.171875
+        },
+        "documentOverflow": 0
+      }
+    }
+  ],
+  "baselineCommit": "b9a5cf4d7447061f9f055ec3a876091d8c484229",
+  "afterBranch": "phase-6b3-strategic-storytelling",
+  "notice": "Three cold contexts per version on a virtualised host; paint proxies are not INP and observations are not field p75 or usability results."
+}

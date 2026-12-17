@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-17T09:00:43.463081+00:00",
+  "baseline": "87520f971818d59ba7325d1682f2835528d9dd57",
+  "branch": "phase-7b-final-validation",
+  "main": "9b3faa0b313cbd9789ac895220c0d1b9bd0d1102",
+  "protectedDiff": [],
+  "originalTestFiles": 25,
+  "originalTestsChanged": [],
+  "analysisOutsideDateFormatterByteIdentical": true,
+  "credentialPatternMatches": [],
+  "brokenLocalReleaseLinks": [],
+  "limits": "Bounded tracked-text patterns, explicit protected paths and local release links only. Compressed isolated synthetic/public browser traces are not a comprehensive secret scan. Formatting helper is the sole expected production change."
+}

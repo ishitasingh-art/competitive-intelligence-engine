@@ -1,0 +1,402 @@
+{
+  "run": "Quiet sequential production Pages run; workers=1; retries=0",
+  "stats": {
+    "startTime": "2026-12-16T10:15:38.417Z",
+    "duration": 141206.94799999997,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "browsers": {
+    "chromium": "156.0.8078.79",
+    "firefox": "159.0",
+    "webkit": "Startup blocked: missing host libraries; no application cases executed"
+  },
+  "cases": [
+    {
+      "title": "compact navigation contains keyboard focus, dismisses clearly and releases desktop content",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3138,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "compact navigation contains keyboard focus, dismisses clearly and releases desktop content",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2873,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "compact navigation contains keyboard focus, dismisses clearly and releases desktop content",
+      "project": "firefox-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4646,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "compact navigation contains keyboard focus, dismisses clearly and releases desktop content",
+      "project": "firefox-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4552,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "trust guide returns focus to a visible opener after drawer, banner and breakpoint changes",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1966,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "trust guide returns focus to a visible opener after drawer, banner and breakpoint changes",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1778,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "trust guide returns focus to a visible opener after drawer, banner and breakpoint changes",
+      "project": "firefox-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1817,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "trust guide returns focus to a visible opener after drawer, banner and breakpoint changes",
+      "project": "firefox-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2020,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "discovery through competitor evaluation, GTM and presentation preserves original context and export",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2867,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "discovery through competitor evaluation, GTM and presentation preserves original context and export",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2884,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "discovery through competitor evaluation, GTM and presentation preserves original context and export",
+      "project": "firefox-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2897,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "discovery through competitor evaluation, GTM and presentation preserves original context and export",
+      "project": "firefox-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3032,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "Escape on presentation chrome cannot change the hidden workspace reading state",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1623,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "Escape on presentation chrome cannot change the hidden workspace reading state",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1643,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "Escape on presentation chrome cannot change the hidden workspace reading state",
+      "project": "firefox-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1771,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "Escape on presentation chrome cannot change the hidden workspace reading state",
+      "project": "firefox-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1728,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "synthetic conflict, missing evidence and researched limits remain unresolved and inspectable",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2345,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "synthetic conflict, missing evidence and researched limits remain unresolved and inspectable",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2137,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "synthetic conflict, missing evidence and researched limits remain unresolved and inspectable",
+      "project": "firefox-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2202,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "synthetic conflict, missing evidence and researched limits remain unresolved and inspectable",
+      "project": "firefox-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2051,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "all public routes, long chapters and source dialogs retain configured accessibility and reflow",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 10635,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "all public routes, long chapters and source dialogs retain configured accessibility and reflow",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 14910,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "all public routes, long chapters and source dialogs retain configured accessibility and reflow",
+      "project": "firefox-wide",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 12408,
+          "error": "Error: frame.evaluate: Page crashed"
+        }
+      ]
+    },
+    {
+      "title": "all public routes, long chapters and source dialogs retain configured accessibility and reflow",
+      "project": "firefox-compact",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 11331,
+          "error": "Error: frame.evaluate: Page crashed"
+        }
+      ]
+    },
+    {
+      "title": "manual synthetic evidence simulation, browser restoration and exports work without live AI",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2140,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "manual synthetic evidence simulation, browser restoration and exports work without live AI",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2955,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "manual synthetic evidence simulation, browser restoration and exports work without live AI",
+      "project": "firefox-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4488,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "manual synthetic evidence simulation, browser restoration and exports work without live AI",
+      "project": "firefox-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4683,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "all six presentation chapters expose citations, position and a safe exit at narrow zoom-like reflow",
+      "project": "chromium-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3304,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "all six presentation chapters expose citations, position and a safe exit at narrow zoom-like reflow",
+      "project": "chromium-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2713,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "all six presentation chapters expose citations, position and a safe exit at narrow zoom-like reflow",
+      "project": "firefox-wide",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3613,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "title": "all six presentation chapters expose citations, position and a safe exit at narrow zoom-like reflow",
+      "project": "firefox-compact",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3224,
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

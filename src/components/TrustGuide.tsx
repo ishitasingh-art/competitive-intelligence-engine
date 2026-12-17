@@ -23,23 +23,44 @@ export default function TrustGuide({
   open,
   onClose,
   simulation = false,
+  returnFocusTo,
 }: {
   open: boolean;
   onClose: () => void;
   simulation?: boolean;
+  returnFocusTo?: HTMLElement | null;
 }) {
   const synthetic = useContext(SyntheticContext);
   const ref = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    if (open && !ref.current?.open) ref.current?.showModal();
-    if (!open && ref.current?.open) ref.current?.close();
-  }, [open]);
+    if (open && !ref.current?.open) {
+      opener.current =
+        returnFocusTo ??
+        (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      ref.current?.showModal();
+    }
+    if (!open && ref.current?.open) {
+      ref.current.close();
+      const target = opener.current;
+      if (
+        target?.isConnected &&
+        target.getClientRects().length &&
+        getComputedStyle(target).visibility !== 'hidden'
+      )
+        target.focus({ preventScroll: true });
+      else document.getElementById('main-content')?.focus({ preventScroll: true });
+    }
+  }, [open, returnFocusTo]);
   return (
     <dialog
       ref={ref}
       className="trust-dialog"
       onClose={onClose}
-      onCancel={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       aria-labelledby="trust-title"
     >
       <header className="evidence-header">

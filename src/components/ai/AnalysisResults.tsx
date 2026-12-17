@@ -30,7 +30,7 @@ export default function AnalysisResults({
           <span>Automatically verified facts</span>
         </Panel>
       </div>
-      <div className="analysis-navigation" aria-label="Analysis categories">
+      <div className="analysis-navigation" role="group" aria-label="Analysis categories">
         {analysisSections.map(([key, label]) => (
           <button key={key} aria-pressed={section === key} onClick={() => setSection(key)}>
             {label}

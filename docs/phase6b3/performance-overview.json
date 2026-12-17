@@ -1,0 +1,79 @@
+{
+  "profile": {
+    "route": "overview",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2372,
+      "cls": 0.05048098849826389,
+      "longTasks": [213, 92, 67, 133],
+      "fcp": 1928,
+      "sourcePaintMs": 123.39999999850988,
+      "interaction": null
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2240,
+      "cls": 0.05048098849826389,
+      "longTasks": [219, 107, 58, 127],
+      "fcp": 1676,
+      "sourcePaintMs": 134.5,
+      "interaction": null
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2324,
+      "cls": 0.05048098849826389,
+      "longTasks": [206, 95, 83, 170],
+      "fcp": 1672,
+      "sourcePaintMs": 139.79999999701977,
+      "interaction": null
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2268,
+      "cls": 0.05048098849826389,
+      "longTasks": [310, 86, 61, 113],
+      "fcp": 1732,
+      "sourcePaintMs": 108.19999999552965,
+      "interaction": null
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2448,
+      "cls": 0.05048098849826389,
+      "longTasks": [180, 89, 65, 372],
+      "fcp": 1624,
+      "sourcePaintMs": 90.30000000447035,
+      "interaction": null
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2212,
+      "cls": 0.05048098849826389,
+      "longTasks": [199, 91, 70, 130],
+      "fcp": 1660,
+      "sourcePaintMs": 125,
+      "interaction": null
+    }
+  ],
+  "baselineCommit": "b9a5cf4d7447061f9f055ec3a876091d8c484229",
+  "afterBranch": "phase-6b3-strategic-storytelling",
+  "notice": "Three cold contexts per version on a virtualised host; paint proxies are not INP and observations are not field p75 or usability results."
+}

@@ -1,0 +1,24 @@
+{
+  "type": "Agent-operated shared Chrome desktop review; no participant/screen-reader/device test",
+  "project": "B2B commerce public-source case study",
+  "selection": "Publish a buyer-owned commercial checklist",
+  "actions": [
+    "Content via Enter",
+    "Reading mode via Enter",
+    "Scoped evidence via Enter",
+    "Tab from close to search",
+    "Escape then wait for normal close transition",
+    "Presentation via Enter",
+    "Next chapter via Enter",
+    "Escape on presentation masthead"
+  ],
+  "observed": {
+    "sourceFocusReturnedToOpener": true,
+    "sourceAttributionExcerptAndDateVisible": true,
+    "focusOutlineVisible": true,
+    "readingStateRetained": true,
+    "gtmSelectionRetained": true,
+    "presentationExitFocus": "Present intelligence"
+  },
+  "newScreenshotsSaved": 0
+}

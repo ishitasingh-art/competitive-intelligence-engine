@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Lab concept · MarketLens AI</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="concepts.css" />
+    <script src="concepts.js" defer></script>
+  </head>
+  <body class="lab" data-concept="lab">
+    <a class="skip" href="#main">Skip to findings</a>
+    <div class="screen">
+      <header class="masthead">
+        <a class="wordmark" href="index.html"
+          ><span class="lens" aria-hidden="true"></span>MarketLens<span class="edition"
+            >INTELLIGENCE / DESIGN STUDY</span
+          ></a
+        >
+        <nav aria-label="Design concepts">
+          <a href="editorial.html">A · Editorial</a><a href="lab.html">B · Lab</a
+          ><a href="cinematic.html">C · Cinematic</a>
+        </nav>
+      </header>
+      <div class="prototype-notice">
+        PHASE 6A CONCEPT · Existing public-source snapshot · Not a production redesign or validated
+        AI
+      </div>
+      <main id="main">
+        <div class="lab-title">
+          <div>
+            <span class="eyebrow">THE INTELLIGENCE LAB / PUBLIC-SOURCE SNAPSHOT</span>
+            <h1>Explore the space<br />between the stories.</h1>
+          </div>
+          <p>Inspect a narrative. Follow its sources.<br />Challenge what it could mean.</p>
+        </div>
+        <div class="lab-layout">
+          <section class="landscape-workbench" aria-labelledby="map-title">
+            <div class="section-heading">
+              <h2 id="map-title">Competitive landscape</h2>
+              <span>EXISTING EDITORIAL PLACEMENT</span>
+            </div>
+            <p class="small">
+              Positions are subjective editorial coordinates, not measured capability scores. Select
+              a company by keyboard or pointer.
+            </p>
+            <div class="map" id="company-map" aria-label="Editorial competitive landscape">
+              <span class="map-corner">EXTENSIBILITY / COMPLEX OPERATIONS ↑</span>
+              <div class="axis-x"></div>
+              <div class="axis-y"></div>
+              <span class="map-label left">Engineering-led</span
+              ><span class="map-label right">Packaged self-service →</span>
+            </div>
+            <div
+              class="company-switcher"
+              id="company-switcher"
+              role="group"
+              aria-label="Select company"
+            ></div>
+          </section>
+          <section class="dna-panel" aria-labelledby="dna-title">
+            <span class="eyebrow">MESSAGING DNA / EXISTING EDITORIAL THEMES</span>
+            <h2 id="dna-title"></h2>
+            <p class="small">Vendor headline below; not independently verified.</p>
+            <blockquote id="company-headline"></blockquote>
+            <p id="company-audience"></p>
+            <div id="company-themes" class="themes"></div>
+            <p class="small">
+              Themes are existing editorial labels. Length, order and colour do not encode
+              prevalence or importance.
+            </p>
+            <div class="source-links" id="company-sources"></div>
+            <details open>
+              <summary>Question to resolve</summary>
+              <p id="company-watchout"></p>
+            </details>
+          </section>
+        </div>
+        <section class="field-notes">
+          <div class="section-heading">
+            <h2>Inspect the evidence gaps.</h2>
+            <label
+              ><input type="checkbox" id="only-unknown" /> Only unknown or conflicting fields</label
+            >
+          </div>
+          <p class="small">
+            Unknown means unsupported in the selected research. It does not mean unavailable.
+          </p>
+          <div id="claim-list"></div>
+        </section>
+        <section class="story-section" id="opportunities">
+          <div class="section-heading">
+            <h2>Opportunity field notes</h2>
+            <span>CATEGORICAL CONFIDENCE / NO RADAR SCORES</span>
+          </div>
+          <p class="small">
+            Shown in the existing source order, not ranked by attractiveness or priority.
+          </p>
+          <div id="opportunity-stories"></div>
+        </section>
+      </main>
+      <footer class="footer">
+        Independent portfolio research · Retrieved 9 December 2026 · No human fact verification.<br />MarketLens
+        AI / Based on bonus414/ai-competitor-toolkit · MIT
+      </footer>
+    </div>
+    <dialog id="evidence" aria-labelledby="evidence-title"></dialog>
+    <div id="announcement" role="status" class="sr-only"></div>
+  </body>
+</html>

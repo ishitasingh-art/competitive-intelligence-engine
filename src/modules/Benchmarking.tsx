@@ -1,3 +1,4 @@
+import EvidenceGapExplorer from '../components/landscape/EvidenceGapExplorer';
 import { useState } from 'react';
 import { Info, SlidersHorizontal } from 'lucide-react';
 import type { Project } from '../lib/models';
@@ -37,7 +38,7 @@ export default function Benchmarking({
   return (
     <>
       <div className="toolbar">
-        <div className="segmented" aria-label="Benchmark category">
+        <div className="segmented" role="group" aria-label="Benchmark category">
           {[
             ['all', 'All dimensions'],
             ['commercial', 'Pricing & ICP'],
@@ -161,6 +162,7 @@ export default function Benchmarking({
           capability is absent.
         </p>
       </div>
+      <EvidenceGapExplorer key={project.id} project={project} onEvidence={onEvidence} />
     </>
   );
 }

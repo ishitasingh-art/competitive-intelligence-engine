@@ -1,0 +1,178 @@
+{
+  "profile": {
+    "route": "recommendations",
+    "viewport": "1440x1000",
+    "cpuThrottle": 4,
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "compression": "gzip level 9, identical local Python servers",
+    "cache": "fresh contexts, HTTP cache disabled",
+    "runs": 3,
+    "reducedMotion": true
+  },
+  "runs": [
+    {
+      "iteration": 1,
+      "label": "before",
+      "lcp": 2392,
+      "cls": 0.0517,
+      "longTasks": [51, 221, 102, 73, 128],
+      "fcp": 1840,
+      "sourcePaintMs": 194.80000000447035,
+      "interaction": {
+        "selectionPaintMs": 90.89999999850988,
+        "readingEntryPaintMs": 34.399999998509884,
+        "readingExitPaintMs": 38.29999999701977,
+        "before": {
+          "x": 589.0625,
+          "y": 720.34375,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 720.34375,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 1,
+      "label": "after",
+      "lcp": 2384,
+      "cls": 0,
+      "longTasks": [281, 105, 67, 135],
+      "fcp": 1816,
+      "sourcePaintMs": 240.69999999552965,
+      "interaction": {
+        "selectionPaintMs": 54.899999998509884,
+        "readingEntryPaintMs": 32.5,
+        "readingExitPaintMs": 37.70000000298023,
+        "before": {
+          "x": 589.0625,
+          "y": 729.25,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 729.25,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "after",
+      "lcp": 2312,
+      "cls": 0,
+      "longTasks": [293, 97, 74, 145],
+      "fcp": 1740,
+      "sourcePaintMs": 135.89999999850988,
+      "interaction": {
+        "selectionPaintMs": 50.899999998509884,
+        "readingEntryPaintMs": 24.5,
+        "readingExitPaintMs": 41.5,
+        "before": {
+          "x": 589.0625,
+          "y": 729.25,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 729.25,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "before",
+      "lcp": 2360,
+      "cls": 0.0517,
+      "longTasks": [229, 104, 100, 72, 167],
+      "fcp": 1704,
+      "sourcePaintMs": 126.80000000447035,
+      "interaction": {
+        "selectionPaintMs": 36.20000000298023,
+        "readingEntryPaintMs": 26.30000000447035,
+        "readingExitPaintMs": 31.600000001490116,
+        "before": {
+          "x": 589.0625,
+          "y": 720.34375,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 720.34375,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 3,
+      "label": "before",
+      "lcp": 2184,
+      "cls": 0.0517,
+      "longTasks": [185, 84, 52, 117],
+      "fcp": 1660,
+      "sourcePaintMs": 165,
+      "interaction": {
+        "selectionPaintMs": 40.5,
+        "readingEntryPaintMs": 32.29999999701977,
+        "readingExitPaintMs": 31.5,
+        "before": {
+          "x": 589.0625,
+          "y": 720.34375,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 720.34375,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "documentOverflow": 0
+      }
+    },
+    {
+      "iteration": 3,
+      "label": "after",
+      "lcp": 2376,
+      "cls": 0,
+      "longTasks": [224, 106, 70, 178],
+      "fcp": 1752,
+      "sourcePaintMs": 129.89999999850988,
+      "interaction": {
+        "selectionPaintMs": 37.80000000447035,
+        "readingEntryPaintMs": 27.099999994039536,
+        "readingExitPaintMs": 32.80000000447035,
+        "before": {
+          "x": 589.0625,
+          "y": 729.25,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "after": {
+          "x": 589.0625,
+          "y": 729.25,
+          "width": 814.9375,
+          "height": 1688.703125
+        },
+        "documentOverflow": 0
+      }
+    }
+  ]
+}

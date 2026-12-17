@@ -1,0 +1,11 @@
+=== firefox-minimal.log ===
+=== firefox-isolation.log ===
+2026-12-17T08:25:28.511Z pw:browser [pid=61214][err] [Parent 61214, IPC I/O Parent] WARNING: process 61357 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-17T08:25:48.911Z pw:browser [pid=62230][err] [Parent 62230, IPC I/O Parent] WARNING: process 62360 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+=== firefox-direct-corrected.log ===
+2026-12-17T08:31:59.011Z pw:browser [pid=65127][err] [Parent 65127, IPC I/O Parent] WARNING: process 65258 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+=== final-browser-controls.log ===
+2026-12-17T08:52:11.296Z pw:browser [pid=81462][err] [Parent 81462, IPC I/O Parent] WARNING: process 81587 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-17T08:52:14.753Z pw:browser [pid=81657][err] [Parent 81657, IPC I/O Parent] WARNING: process 81793 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-17T08:52:25.515Z pw:browser [pid=82266][err] [Parent 82266, IPC I/O Parent] WARNING: process 82379 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161
+2026-12-17T08:52:35.267Z pw:browser [pid=82646][err] [Parent 82646, IPC I/O Parent] WARNING: process 82780 exited on signal 11: file ipc/chromium/src/chrome/common/process_watcher_posix_sigchld.cc:161

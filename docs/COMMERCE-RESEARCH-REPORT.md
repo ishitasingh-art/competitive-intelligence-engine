@@ -29,7 +29,7 @@ Public vendor messaging presents four overlapping approaches to B2B commerce: Sa
 - Starting price: From ₹175,000/month displayed (INR); term needs confirmation [source-backed; supported] Sources: SP-02
 - Primary ICP: Complex businesses; B2B or mixed B2B/B2C [vendor-claim; supported] Sources: SP-01, SP-02
 - Storefront approach: Themes, code customization or headless APIs [vendor-claim; supported] Sources: SP-01
-- Account pricing: Company-specific catalogs, pricing and terms described [vendor-claim; supported] Sources: SP-01
+- Account pricing: Customer-specific catalogs described [vendor-claim; supported] Sources: SP-01
 - Approval workflows: Checkout-to-draft and review before fulfillment described [vendor-claim; supported] Sources: SP-01
 - Integrations: ERP/OMS/PIM ecosystem; named integration providers [vendor-claim; supported] Sources: SP-03
 - Customer proof: Brooklinen testimonial; outcome not independently verified [vendor-claim; supported] Sources: SP-04
@@ -44,7 +44,7 @@ Public vendor messaging presents four overlapping approaches to B2B commerce: Sa
 - Storefront approach: API-first extensibility; SaaS and PaaS offerings [vendor-claim; supported] Sources: AC-02
 - Account pricing: Customer-specific price books and catalogs described [vendor-claim; supported] Sources: AC-01
 - Approval workflows: Buyer-defined purchase approvals described [vendor-claim; supported] Sources: AC-01
-- Integrations: App Builder, API Mesh, webhooks and integration starter kits [vendor-claim; supported] Sources: AC-02
+- Integrations: App Builder, API Mesh, webhooks and events [vendor-claim; supported] Sources: AC-02
 - Customer proof: Named customer outcome not established in reviewed material [unknown; unknown] Sources: None
 - AI capabilities: AI-powered search, category merchandising and recommendations [vendor-claim; supported] Sources: AC-03
 - Packaging: SaaS, PaaS and Optimizer; do not equate entitlements [source-backed; supported] Sources: AC-02
@@ -147,7 +147,7 @@ Shopify Plus is the commercial focus here; B2B capabilities are described across
 Where we win: When Sales/Service context matters, demonstrate Salesforce’s documented connected workflow rather than claim unique account pricing.; Validate how seller-assisted buying fits the prospect’s existing systems.
 Where we may lose: Shopify describes themes, a buyer portal, B2B catalogs and checkout review; it may fit buyers prioritizing that experience.; No evidence establishes Salesforce as faster, cheaper or more usable.
 Objection: Is Shopify missing serious B2B capabilities?
-Suggested response: No such blanket claim is supported. Shopify describes company accounts, catalogs, quantity rules and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.
+Suggested response: No such blanket claim is supported. Shopify describes company accounts, catalogs and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.
 Objection: Is Plus cheaper than Salesforce?
 Suggested response: We cannot establish total cost. The reviewed Plus response displayed INR starting pricing; Salesforce describes contact pricing and GMV. Obtain comparable scoped quotes before making a cost claim.
 Discovery: Which account, price-list and approval rules must be demonstrated?; Does the team need connected seller and service context?; Which country, term and integration scope should quotes cover?

@@ -1,0 +1,446 @@
+{
+  "reviewDate": "2026-12-10",
+  "productionCommit": "9b3faa0b313cbd9789ac895220c0d1b9bd0d1102",
+  "productionMode": "Pages build, local static preview on port 3001",
+  "notice": "Scripted rendering/interaction observations, not target-user ratings, complete accessibility conformance or field-performance results.",
+  "baseline": [
+    {
+      "route": "overview",
+      "mobile": false,
+      "file": "overview-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fullHeight": 2269,
+      "h1": "Market Overview",
+      "wordCount": 636,
+      "violations": [],
+      "incompleteChecks": 0
+    },
+    {
+      "route": "benchmarking",
+      "mobile": false,
+      "file": "benchmarking-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fullHeight": 2059,
+      "h1": "Competitor Benchmarking",
+      "wordCount": 556,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "positioning",
+      "mobile": false,
+      "file": "positioning-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fullHeight": 2002,
+      "h1": "Positioning & Messaging",
+      "wordCount": 478,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "opportunities",
+      "mobile": false,
+      "file": "opportunities-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fullHeight": 2086,
+      "h1": "Opportunity Intelligence",
+      "wordCount": 380,
+      "violations": [],
+      "incompleteChecks": 0
+    },
+    {
+      "route": "battlecards",
+      "mobile": false,
+      "file": "battlecards-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fullHeight": 1310,
+      "h1": "Sales Battlecards",
+      "wordCount": 333,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "recommendations",
+      "mobile": false,
+      "file": "recommendations-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fullHeight": 1837,
+      "h1": "GTM Recommendations",
+      "wordCount": 515,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "ai-workspace",
+      "mobile": false,
+      "file": "ai-workspace-desktop.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fullHeight": 1535,
+      "h1": "AI Research Workspace",
+      "wordCount": 244,
+      "violations": [],
+      "incompleteChecks": 0
+    },
+    {
+      "state": "evidence-modal",
+      "mobile": false,
+      "focusOnOpen": {
+        "tag": "BUTTON",
+        "label": "Close evidence viewer"
+      },
+      "focusAfterClose": {
+        "tag": "BUTTON",
+        "text": "SF-02"
+      }
+    },
+    {
+      "mobile": false,
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "route": "overview",
+      "mobile": true,
+      "file": "overview-mobile.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "fullHeight": 4775,
+      "h1": "Market Overview",
+      "wordCount": 636,
+      "violations": [],
+      "incompleteChecks": 0
+    },
+    {
+      "route": "benchmarking",
+      "mobile": true,
+      "file": "benchmarking-mobile.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "fullHeight": 2514,
+      "h1": "Competitor Benchmarking",
+      "wordCount": 556,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "positioning",
+      "mobile": true,
+      "file": "positioning-mobile.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "fullHeight": 3974,
+      "h1": "Positioning & Messaging",
+      "wordCount": 478,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "opportunities",
+      "mobile": true,
+      "file": "opportunities-mobile.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "fullHeight": 2923,
+      "h1": "Opportunity Intelligence",
+      "wordCount": 380,
+      "violations": [],
+      "incompleteChecks": 0
+    },
+    {
+      "route": "battlecards",
+      "mobile": true,
+      "file": "battlecards-mobile.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "fullHeight": 2646,
+      "h1": "Sales Battlecards",
+      "wordCount": 333,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "recommendations",
+      "mobile": true,
+      "file": "recommendations-mobile.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "fullHeight": 3879,
+      "h1": "GTM Recommendations",
+      "wordCount": 515,
+      "violations": [],
+      "incompleteChecks": 1
+    },
+    {
+      "route": "ai-workspace",
+      "mobile": true,
+      "file": "ai-workspace-mobile.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "fullHeight": 2138,
+      "h1": "AI Research Workspace",
+      "wordCount": 244,
+      "violations": [],
+      "incompleteChecks": 0
+    },
+    {
+      "state": "evidence-modal",
+      "mobile": true,
+      "focusOnOpen": {
+        "tag": "BUTTON",
+        "label": "Close evidence viewer"
+      },
+      "focusAfterClose": {
+        "tag": "BUTTON",
+        "text": "SF-02"
+      }
+    },
+    {
+      "mobile": true,
+      "errors": [],
+      "externalRequests": []
+    }
+  ],
+  "prototypeChecks": [
+    {
+      "mode": "editorial",
+      "mobile": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 2659,
+      "h1Top": 278.59375,
+      "h1Bottom": 431.3125,
+      "violations": [],
+      "sourceViolations": [],
+      "focusRestored": true,
+      "interaction": {
+        "reading": true
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "editorial",
+      "mobile": true,
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 4795,
+      "h1Top": 346.1875,
+      "h1Bottom": 477.765625,
+      "violations": [],
+      "sourceViolations": [],
+      "focusRestored": true,
+      "interaction": {
+        "reading": true
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "lab",
+      "mobile": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 4153,
+      "h1Top": 200.09375,
+      "h1Bottom": 331.875,
+      "violations": [],
+      "sourceViolations": [],
+      "focusRestored": true,
+      "interaction": {
+        "selected": "Adobe Commerce",
+        "filteredClaims": 2
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "lab",
+      "mobile": true,
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 6190,
+      "h1Top": 251.1875,
+      "h1Bottom": 375.96875,
+      "violations": [],
+      "sourceViolations": [],
+      "focusRestored": true,
+      "interaction": {
+        "selected": "Adobe Commerce",
+        "filteredClaims": 2
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "cinematic",
+      "mobile": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1560,
+      "h1Top": 292.59375,
+      "h1Bottom": 498.609375,
+      "violations": [],
+      "sourceViolations": [],
+      "focusRestored": true,
+      "interaction": {
+        "chapterChanged": true
+      },
+      "errors": [],
+      "externalRequests": []
+    },
+    {
+      "mode": "cinematic",
+      "mobile": true,
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 2981,
+      "h1Top": 342.59375,
+      "h1Bottom": 575.71875,
+      "violations": [],
+      "sourceViolations": [],
+      "focusRestored": true,
+      "interaction": {
+        "chapterChanged": true
+      },
+      "errors": [],
+      "externalRequests": []
+    }
+  ],
+  "additionalWidthsAndMotion": {
+    "prototypeWidths": [
+      {
+        "mode": "editorial",
+        "width": 320,
+        "overflow": 0,
+        "maxTransitionMs": 0
+      },
+      {
+        "mode": "editorial",
+        "width": 768,
+        "overflow": 0,
+        "maxTransitionMs": 0
+      },
+      {
+        "mode": "lab",
+        "width": 320,
+        "overflow": 0,
+        "maxTransitionMs": 0
+      },
+      {
+        "mode": "lab",
+        "width": 768,
+        "overflow": 0,
+        "maxTransitionMs": 0
+      },
+      {
+        "mode": "cinematic",
+        "width": 320,
+        "overflow": 0,
+        "maxTransitionMs": 0
+      },
+      {
+        "mode": "cinematic",
+        "width": 768,
+        "overflow": 0,
+        "maxTransitionMs": 0
+      }
+    ],
+    "productionNetwork": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious"
+      }
+    ]
+  },
+  "baselineFindingPosition": [
+    {
+      "width": 320,
+      "firstInsightTop": 3047.4375,
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "firstInsightTop": 2764.078125,
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "firstInsightTop": 2386.015625,
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "firstInsightTop": 1339.953125,
+      "overflow": 0
+    }
+  ],
+  "representativeIncompleteAccessibilityRule": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Ensure ARIA attributes are not prohibited for an element's role",
+      "nodes": [
+        {
+          "html": "<div class=\"segmented\" aria-label=\"Benchmark category\"><button aria-pressed=\"true\">All dimensions</button><button aria-pressed=\"false\">Pricing &amp; ICP</button><button aria-pressed=\"false\">Capabilities</button><button aria-pressed=\"false\">Customer proof</button></div>",
+          "target": [".segmented"],
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": {
+                "role": null,
+                "nodeName": "div",
+                "messageKey": "noRoleSingular",
+                "prohibited": ["aria-label"]
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "artifactInventory": [
+    {
+      "path": "assets/commerce-Wz2XOqNa.js",
+      "rawBytes": 32701,
+      "localGzipBytes": 10518
+    },
+    {
+      "path": "assets/demo-Dkg0g_B4.js",
+      "rawBytes": 17552,
+      "localGzipBytes": 5882
+    },
+    {
+      "path": "assets/index-Bf7kHMC_.css",
+      "rawBytes": 42941,
+      "localGzipBytes": 9369
+    },
+    {
+      "path": "assets/index-DFZ6PiMG.js",
+      "rawBytes": 426821,
+      "localGzipBytes": 128393
+    },
+    {
+      "path": "favicon.svg",
+      "rawBytes": 295,
+      "localGzipBytes": 212
+    },
+    {
+      "path": "index.html",
+      "rawBytes": 872,
+      "localGzipBytes": 470
+    }
+  ]
+}

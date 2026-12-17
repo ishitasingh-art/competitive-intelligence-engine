@@ -1,0 +1,214 @@
+{
+  "method": "Isolated Chromium profile; chrome.settingsPrivate native browser zoom, not CSS zoom, pinch scale or deviceScaleFactor substitution. Physical window 1440x1000; recorded CSS viewport and DPR confirm reflow.",
+  "rows": [
+    {
+      "route": "overview",
+      "factor": 2,
+      "confirmed": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "route": "benchmarking",
+      "factor": 2,
+      "confirmed": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "route": "positioning",
+      "factor": 2,
+      "confirmed": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "route": "opportunities",
+      "factor": 2,
+      "confirmed": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "route": "battlecards",
+      "factor": 2,
+      "confirmed": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "route": "recommendations",
+      "factor": 2,
+      "confirmed": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "route": "recommendations",
+      "factor": 2,
+      "state": "reading focus",
+      "focus": "Review experiment and proposed success metric",
+      "top": 204.953125,
+      "bottom": 251.1015625,
+      "viewportHeight": 456,
+      "overflow": 0
+    },
+    {
+      "route": "ai-workspace",
+      "factor": 2,
+      "confirmed": 2,
+      "cssWidth": 720,
+      "cssHeight": 456,
+      "dpr": 2,
+      "overflow": 0
+    },
+    {
+      "route": "overview",
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "route": "overview",
+      "factor": 4,
+      "state": "navigation focus",
+      "focused": true,
+      "top": 304.08984375,
+      "bottom": 348.23828125,
+      "viewportHeight": 228
+    },
+    {
+      "route": "benchmarking",
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "route": "benchmarking",
+      "factor": 4,
+      "state": "navigation focus",
+      "focused": true,
+      "top": 353.23828125,
+      "bottom": 417.53515625,
+      "viewportHeight": 228
+    },
+    {
+      "route": "positioning",
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "route": "positioning",
+      "factor": 4,
+      "state": "navigation focus",
+      "focused": true,
+      "top": 402.38671875,
+      "bottom": 466.68359375,
+      "viewportHeight": 228
+    },
+    {
+      "route": "opportunities",
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "route": "opportunities",
+      "factor": 4,
+      "state": "navigation focus",
+      "focused": true,
+      "top": 451.53515625,
+      "bottom": 515.83203125,
+      "viewportHeight": 228
+    },
+    {
+      "route": "battlecards",
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "route": "battlecards",
+      "factor": 4,
+      "state": "navigation focus",
+      "focused": true,
+      "top": 500.68359375,
+      "bottom": 544.83203125,
+      "viewportHeight": 228
+    },
+    {
+      "route": "recommendations",
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "route": "recommendations",
+      "factor": 4,
+      "state": "navigation focus",
+      "focused": true,
+      "top": 549.83203125,
+      "bottom": 614.12890625,
+      "viewportHeight": 228
+    },
+    {
+      "route": "recommendations",
+      "factor": 4,
+      "state": "reading focus",
+      "focus": "Review experiment and proposed success metric",
+      "top": 80.90625,
+      "bottom": 147.203125,
+      "viewportHeight": 228,
+      "overflow": 0
+    },
+    {
+      "route": "ai-workspace",
+      "factor": 4,
+      "confirmed": 3.9999999999999996,
+      "cssWidth": 360,
+      "cssHeight": 228,
+      "dpr": 4,
+      "overflow": 0
+    },
+    {
+      "route": "ai-workspace",
+      "factor": 4,
+      "state": "navigation focus",
+      "focused": true,
+      "top": 254.94140625,
+      "bottom": 319.23828125,
+      "viewportHeight": 228
+    }
+  ]
+}

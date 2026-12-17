@@ -1,0 +1,20 @@
+[
+  {
+    "run": 0,
+    "beforeMs": 462,
+    "reusedMs": 0.8999999910593033,
+    "identical": true
+  },
+  {
+    "run": 1,
+    "beforeMs": 205.20000000298023,
+    "reusedMs": 3.0999999940395355,
+    "identical": true
+  },
+  {
+    "run": 2,
+    "beforeMs": 193,
+    "reusedMs": 2.2999999970197678,
+    "identical": true
+  }
+]

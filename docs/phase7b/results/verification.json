@@ -1,0 +1,49 @@
+{
+  "baseline": "87520f971818d59ba7325d1682f2835528d9dd57",
+  "branch": "phase-7b-final-validation",
+  "productionChange": "Reuse identical en-GB/UTC formatter; no analytical output changes",
+  "unitIntegration": {
+    "passed": 177,
+    "files": 13,
+    "addedTests": 3
+  },
+  "completeChromium": {
+    "passed": 180,
+    "failed": 0,
+    "retries": 0,
+    "durationMinutes": 11.2
+  },
+  "pages": {
+    "passed": 12,
+    "failed": 0,
+    "durationSeconds": 50.2
+  },
+  "productionMatrix": {
+    "chromiumPassed": 16,
+    "firefoxPassed": 14,
+    "firefoxScanCrashes": 2,
+    "webkitApplicationCasesExecuted": 0
+  },
+  "additionalChromiumAxe": {
+    "scans": 8,
+    "violations": 0,
+    "incomplete": 0
+  },
+  "nativeZoom": {
+    "levels": [2, 4],
+    "recordedRows": 38,
+    "pageOverflow": 0,
+    "initialFloatingPointHarnessFailureRetained": true
+  },
+  "realUserParticipants": 0,
+  "actualScreenReaderTests": 0,
+  "physicalDeviceTests": 0,
+  "traces": 12,
+  "newScreenshotsSaved": 0,
+  "analyticalAudit": "AI-assisted; two exact retained-evidence support gaps identified, outputs left unchanged",
+  "paidProviderCalls": 0,
+  "merge": false,
+  "deploy": false,
+  "releaseTag": false,
+  "recommendation": "Controlled desktop Chromium demo conditional on owner review/approval of source-support gaps and remaining testing/performance risks; no broad validation claim."
+}

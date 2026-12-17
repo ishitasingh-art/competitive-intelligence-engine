@@ -413,12 +413,7 @@ export const commerceProject = validateProject({
         field('shopify', 'Storefront approach', 'Themes, code customization or headless APIs', [
           'SP-01',
         ]),
-        field(
-          'shopify',
-          'Account pricing',
-          'Company-specific catalogs, pricing and terms described',
-          ['SP-01'],
-        ),
+        field('shopify', 'Account pricing', 'Customer-specific catalogs described', ['SP-01']),
         field(
           'shopify',
           'Approval workflows',
@@ -491,12 +486,7 @@ export const commerceProject = validateProject({
         field('adobe', 'Approval workflows', 'Buyer-defined purchase approvals described', [
           'AC-01',
         ]),
-        field(
-          'adobe',
-          'Integrations',
-          'App Builder, API Mesh, webhooks and integration starter kits',
-          ['AC-02'],
-        ),
+        field('adobe', 'Integrations', 'App Builder, API Mesh, webhooks and events', ['AC-02']),
         field(
           'adobe',
           'Customer proof',
@@ -744,7 +734,7 @@ export const commerceProject = validateProject({
         {
           question: 'Is Shopify missing serious B2B capabilities?',
           answer:
-            'No such blanket claim is supported. Shopify describes company accounts, catalogs, quantity rules and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.',
+            'No such blanket claim is supported. Shopify describes company accounts, catalogs and review-before-fulfillment. Map the actual buying workflow and confirm plan, country and app requirements.',
         },
         {
           question: 'Is Plus cheaper than Salesforce?',

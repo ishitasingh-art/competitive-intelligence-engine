@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "chapter": 6,
+    "state": "synthetic boundaries",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "width": 1440,
+    "chapter": 6,
+    "state": "synthetic conflict source",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "width": 390,
+    "chapter": 6,
+    "state": "synthetic boundaries",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "width": 390,
+    "chapter": 6,
+    "state": "synthetic conflict source",
+    "violations": [],
+    "incomplete": []
+  }
+]

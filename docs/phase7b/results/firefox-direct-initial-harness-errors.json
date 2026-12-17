@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "direct-axe",
+    "error": "Error: page.evaluate: Page crashed",
+    "crashed": true
+  },
+  {
+    "kind": "root-clone",
+    "error": "Error: Please use browser.newContext()",
+    "crashed": false
+  },
+  {
+    "kind": "static-heading",
+    "error": "Error: Please use browser.newContext()",
+    "crashed": false
+  }
+]

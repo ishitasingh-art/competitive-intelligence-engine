@@ -1,0 +1,377 @@
+{
+  "reviewDate": "2026-12-10",
+  "cutoffUTC": "2026-12-10T18:29:59Z",
+  "notice": "Pinned public repository snapshots; candidate packages were not installed or benchmarked. Aceternity official pages returned 403.",
+  "repositories": [
+    {
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "reviewCommit": "95b29e8302d486bb41278b3e0d3602637d7e059a",
+      "commitDate": "2026-12-10T07:06:18Z",
+      "readmeUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/95b29e8302d486bb41278b3e0d3602637d7e059a/README.md",
+      "licenseUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/95b29e8302d486bb41278b3e0d3602637d7e059a/LICENSE",
+      "licenseAssessment": "MIT",
+      "sourceSamples": [
+        {
+          "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/95b29e8302d486bb41278b3e0d3602637d7e059a/.claude/skills/ui-ux-pro-max/SKILL.md"
+        },
+        {
+          "path": "src/ui-ux-pro-max/scripts/search.py",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/95b29e8302d486bb41278b3e0d3602637d7e059a/src/ui-ux-pro-max/scripts/search.py"
+        }
+      ]
+    },
+    {
+      "repository": "pbakaus/impeccable",
+      "reviewCommit": "2196675e8561f6005e001fd36a25336664954d78",
+      "commitDate": "2026-12-10T18:06:58Z",
+      "readmeUrl": "https://github.com/pbakaus/impeccable/blob/2196675e8561f6005e001fd36a25336664954d78/README.md",
+      "licenseUrl": "https://github.com/pbakaus/impeccable/blob/2196675e8561f6005e001fd36a25336664954d78/LICENSE",
+      "licenseAssessment": "Apache-2.0",
+      "sourceSamples": [
+        {
+          "path": ".agents/skills/impeccable/SKILL.md",
+          "url": "https://github.com/pbakaus/impeccable/blob/2196675e8561f6005e001fd36a25336664954d78/.agents/skills/impeccable/SKILL.md"
+        }
+      ]
+    },
+    {
+      "repository": "VoltAgent/awesome-design-md",
+      "reviewCommit": "7bbe41f49bf73c902d5825b4374976c3be3f3f62",
+      "commitDate": "2026-12-06T17:23:54Z",
+      "readmeUrl": "https://github.com/VoltAgent/awesome-design-md/blob/7bbe41f49bf73c902d5825b4374976c3be3f3f62/README.md",
+      "licenseUrl": "https://github.com/VoltAgent/awesome-design-md/blob/7bbe41f49bf73c902d5825b4374976c3be3f3f62/LICENSE",
+      "licenseAssessment": "MIT (repository; third-party brand rights separate)",
+      "sourceSamples": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/VoltAgent/awesome-design-md/blob/7bbe41f49bf73c902d5825b4374976c3be3f3f62/README.md"
+        }
+      ]
+    },
+    {
+      "repository": "Leonxlnx/taste-skill",
+      "reviewCommit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "commitDate": "2026-11-26T23:58:09Z",
+      "readmeUrl": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/README.md",
+      "licenseUrl": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/LICENSE",
+      "licenseAssessment": "MIT",
+      "sourceSamples": [
+        {
+          "path": "skills/taste-skill/SKILL.md",
+          "url": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md"
+        }
+      ]
+    },
+    {
+      "repository": "DavidHDev/react-bits",
+      "reviewCommit": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+      "commitDate": "2026-12-06T21:38:40Z",
+      "readmeUrl": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/README.md",
+      "licenseUrl": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/LICENSE.md",
+      "licenseAssessment": "MIT + Commons Clause (restricted; not plain MIT)",
+      "sourceSamples": [
+        {
+          "path": "src/ts-default/Components/SpotlightCard/SpotlightCard.tsx",
+          "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Components/SpotlightCard/SpotlightCard.tsx"
+        },
+        {
+          "path": "src/ts-default/Animations/AnimatedContent/AnimatedContent.tsx",
+          "url": "https://github.com/DavidHDev/react-bits/blob/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3/src/ts-default/Animations/AnimatedContent/AnimatedContent.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "magicuidesign/magicui",
+      "reviewCommit": "d1a2d1c35cf3d0ff37737e3aa1fbfa2b9f68e383",
+      "commitDate": "2026-12-10T05:29:29Z",
+      "readmeUrl": "https://github.com/magicuidesign/magicui/blob/d1a2d1c35cf3d0ff37737e3aa1fbfa2b9f68e383/README.md",
+      "licenseUrl": "https://github.com/magicuidesign/magicui/blob/d1a2d1c35cf3d0ff37737e3aa1fbfa2b9f68e383/LICENSE.md",
+      "licenseAssessment": "MIT (OSS; paid offerings separate)",
+      "sourceSamples": [
+        {
+          "path": "apps/www/registry/magicui/bento-grid.tsx",
+          "url": "https://github.com/magicuidesign/magicui/blob/d1a2d1c35cf3d0ff37737e3aa1fbfa2b9f68e383/apps/www/registry/magicui/bento-grid.tsx"
+        },
+        {
+          "path": "apps/www/registry/magicui/blur-fade.tsx",
+          "url": "https://github.com/magicuidesign/magicui/blob/d1a2d1c35cf3d0ff37737e3aa1fbfa2b9f68e383/apps/www/registry/magicui/blur-fade.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "motiondivision/motion",
+      "reviewCommit": "dc5dddbc211067287dd72e75d75e00d1041a1eb7",
+      "commitDate": "2026-12-10T11:12:28Z",
+      "readmeUrl": "https://github.com/motiondivision/motion/blob/dc5dddbc211067287dd72e75d75e00d1041a1eb7/README.md",
+      "licenseUrl": "https://github.com/motiondivision/motion/blob/dc5dddbc211067287dd72e75d75e00d1041a1eb7/LICENSE.md",
+      "licenseAssessment": "MIT (OSS)",
+      "sourceSamples": [
+        {
+          "path": "packages/motion/package.json",
+          "url": "https://github.com/motiondivision/motion/blob/dc5dddbc211067287dd72e75d75e00d1041a1eb7/packages/motion/package.json"
+        },
+        {
+          "path": "packages/framer-motion/src/utils/reduced-motion/use-reduced-motion.ts",
+          "url": "https://github.com/motiondivision/motion/blob/dc5dddbc211067287dd72e75d75e00d1041a1eb7/packages/framer-motion/src/utils/reduced-motion/use-reduced-motion.ts"
+        }
+      ]
+    },
+    {
+      "repository": "imskyleen/animate-ui",
+      "reviewCommit": "5b7cd267e4da2bc0a62d22acce11b00a4205e1c4",
+      "commitDate": "2026-12-06T15:56:59Z",
+      "readmeUrl": "https://github.com/imskyleen/animate-ui/blob/5b7cd267e4da2bc0a62d22acce11b00a4205e1c4/README.md",
+      "licenseUrl": "https://github.com/imskyleen/animate-ui/blob/5b7cd267e4da2bc0a62d22acce11b00a4205e1c4/LICENSE.md",
+      "licenseAssessment": "MIT + Commons Clause (restricted)",
+      "sourceSamples": [
+        {
+          "path": "apps/v1/apps/www/content/docs/primitives/radix/dialog.mdx",
+          "url": "https://github.com/imskyleen/animate-ui/blob/5b7cd267e4da2bc0a62d22acce11b00a4205e1c4/apps/v1/apps/www/content/docs/primitives/radix/dialog.mdx"
+        },
+        {
+          "path": "apps/v1/packages/ui/src/components/ui/accordion.tsx",
+          "url": "https://github.com/imskyleen/animate-ui/blob/5b7cd267e4da2bc0a62d22acce11b00a4205e1c4/apps/v1/packages/ui/src/components/ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "plouc/nivo",
+      "reviewCommit": "0dae2c32052a573f9f1d66ec1b453b572119b265",
+      "commitDate": "2026-07-21T02:40:47Z",
+      "readmeUrl": "https://github.com/plouc/nivo/blob/0dae2c32052a573f9f1d66ec1b453b572119b265/README.md",
+      "licenseUrl": "https://github.com/plouc/nivo/blob/0dae2c32052a573f9f1d66ec1b453b572119b265/LICENSE.md",
+      "licenseAssessment": "MIT",
+      "sourceSamples": [
+        {
+          "path": "packages/scatterplot/src/ScatterPlot.tsx",
+          "url": "https://github.com/plouc/nivo/blob/0dae2c32052a573f9f1d66ec1b453b572119b265/packages/scatterplot/src/ScatterPlot.tsx"
+        },
+        {
+          "path": "packages/scatterplot/package.json",
+          "url": "https://github.com/plouc/nivo/blob/0dae2c32052a573f9f1d66ec1b453b572119b265/packages/scatterplot/package.json"
+        },
+        {
+          "path": "examples/codesandbox/src/charts/ScatterPlot.tsx",
+          "url": "https://github.com/plouc/nivo/blob/0dae2c32052a573f9f1d66ec1b453b572119b265/examples/codesandbox/src/charts/ScatterPlot.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "xyflow/xyflow",
+      "reviewCommit": "a50bf035631cc993177a5d93745363433bba71ab",
+      "commitDate": "2026-12-10T14:28:25Z",
+      "readmeUrl": "https://github.com/xyflow/xyflow/blob/a50bf035631cc993177a5d93745363433bba71ab/README.md",
+      "licenseUrl": "https://github.com/xyflow/xyflow/blob/a50bf035631cc993177a5d93745363433bba71ab/LICENSE",
+      "licenseAssessment": "MIT core; Pro examples/support separate",
+      "sourceSamples": [
+        {
+          "path": "packages/react/src/container/GraphView/index.tsx",
+          "url": "https://github.com/xyflow/xyflow/blob/a50bf035631cc993177a5d93745363433bba71ab/packages/react/src/container/GraphView/index.tsx"
+        },
+        {
+          "path": "packages/react/package.json",
+          "url": "https://github.com/xyflow/xyflow/blob/a50bf035631cc993177a5d93745363433bba71ab/packages/react/package.json"
+        }
+      ]
+    },
+    {
+      "repository": "apache/echarts",
+      "reviewCommit": "0be78660a549db06a1539282430509ba92ab8dfe",
+      "commitDate": "2026-12-10T10:52:54Z",
+      "readmeUrl": "https://github.com/apache/echarts/blob/0be78660a549db06a1539282430509ba92ab8dfe/README.md",
+      "licenseUrl": "https://github.com/apache/echarts/blob/0be78660a549db06a1539282430509ba92ab8dfe/LICENSE",
+      "licenseAssessment": "Apache-2.0",
+      "sourceSamples": [
+        {
+          "path": "src/component/aria/install.ts",
+          "url": "https://github.com/apache/echarts/blob/0be78660a549db06a1539282430509ba92ab8dfe/src/component/aria/install.ts"
+        },
+        {
+          "path": "test/aria-line-bar.html",
+          "url": "https://github.com/apache/echarts/blob/0be78660a549db06a1539282430509ba92ab8dfe/test/aria-line-bar.html"
+        }
+      ]
+    },
+    {
+      "repository": "airbnb/visx",
+      "reviewCommit": "485c0359664ee8e612992defb16e1f035ed40b23",
+      "commitDate": "2026-06-22T14:20:47Z",
+      "readmeUrl": "https://github.com/airbnb/visx/blob/485c0359664ee8e612992defb16e1f035ed40b23/README.md",
+      "licenseUrl": "https://github.com/airbnb/visx/blob/485c0359664ee8e612992defb16e1f035ed40b23/LICENSE",
+      "licenseAssessment": "MIT",
+      "sourceSamples": [
+        {
+          "path": "packages/visx-xychart/package.json",
+          "url": "https://github.com/airbnb/visx/blob/485c0359664ee8e612992defb16e1f035ed40b23/packages/visx-xychart/package.json"
+        },
+        {
+          "path": "packages/visx-xychart/src/components/XYChart.tsx",
+          "url": "https://github.com/airbnb/visx/blob/485c0359664ee8e612992defb16e1f035ed40b23/packages/visx-xychart/src/components/XYChart.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "tremorlabs/tremor",
+      "reviewCommit": "ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+      "commitDate": "2025-10-10T13:08:21Z",
+      "readmeUrl": "https://github.com/tremorlabs/tremor/blob/ca4d588f47820ff3d514d37fa4ee08a4222dec11/README.md",
+      "licenseUrl": "https://github.com/tremorlabs/tremor/blob/ca4d588f47820ff3d514d37fa4ee08a4222dec11/LICENSE",
+      "licenseAssessment": "Apache-2.0",
+      "sourceSamples": [
+        {
+          "path": "src/components/Dialog/Dialog.tsx",
+          "url": "https://github.com/tremorlabs/tremor/blob/ca4d588f47820ff3d514d37fa4ee08a4222dec11/src/components/Dialog/Dialog.tsx"
+        },
+        {
+          "path": "src/components/AreaChart/AreaChart.tsx",
+          "url": "https://github.com/tremorlabs/tremor/blob/ca4d588f47820ff3d514d37fa4ee08a4222dec11/src/components/AreaChart/AreaChart.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "shadcn-ui/ui",
+      "reviewCommit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "commitDate": "2026-12-07T21:07:39Z",
+      "readmeUrl": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/README.md",
+      "licenseUrl": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/LICENSE.md",
+      "licenseAssessment": "MIT",
+      "sourceSamples": [
+        {
+          "path": "apps/v4/registry/new-york-v4/ui/dialog.tsx",
+          "url": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/apps/v4/registry/new-york-v4/ui/dialog.tsx"
+        },
+        {
+          "path": "apps/v4/registry/new-york-v4/examples/dialog-demo.tsx",
+          "url": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/apps/v4/registry/new-york-v4/examples/dialog-demo.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "keenthemes/reui",
+      "reviewCommit": "34c839ca20c576c99b1eb16739509431f1e5e1aa",
+      "commitDate": "2026-12-07T10:13:54Z",
+      "readmeUrl": "https://github.com/keenthemes/reui/blob/34c839ca20c576c99b1eb16739509431f1e5e1aa/README.md",
+      "licenseUrl": "https://github.com/keenthemes/reui/blob/34c839ca20c576c99b1eb16739509431f1e5e1aa/LICENSE.md",
+      "licenseAssessment": "MIT OSS; Pro separate",
+      "sourceSamples": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "url": "https://github.com/keenthemes/reui/blob/34c839ca20c576c99b1eb16739509431f1e5e1aa/components/ui/dialog.tsx"
+        },
+        {
+          "path": "registry-reui/bases/radix/reui/data-grid/data-grid.tsx",
+          "url": "https://github.com/keenthemes/reui/blob/34c839ca20c576c99b1eb16739509431f1e5e1aa/registry-reui/bases/radix/reui/data-grid/data-grid.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "jnsahaj/tweakcn",
+      "reviewCommit": "a3b47b37cba97dd637de517aab52c45ec0f83456",
+      "commitDate": "2026-09-03T17:06:07Z",
+      "readmeUrl": "https://github.com/jnsahaj/tweakcn/blob/a3b47b37cba97dd637de517aab52c45ec0f83456/README.md",
+      "licenseUrl": "https://github.com/jnsahaj/tweakcn/blob/a3b47b37cba97dd637de517aab52c45ec0f83456/LICENSE",
+      "licenseAssessment": "Apache-2.0",
+      "sourceSamples": [
+        {
+          "path": "app/community/components/community-theme-preview-dialog.tsx",
+          "url": "https://github.com/jnsahaj/tweakcn/blob/a3b47b37cba97dd637de517aab52c45ec0f83456/app/community/components/community-theme-preview-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "repository": "lucide-icons/lucide",
+      "reviewCommit": "a0a9aa6f81ba6d9edce3d93eef9ca1326d24b3a0",
+      "commitDate": "2026-12-10T16:05:55Z",
+      "readmeUrl": "https://github.com/lucide-icons/lucide/blob/a0a9aa6f81ba6d9edce3d93eef9ca1326d24b3a0/README.md",
+      "licenseUrl": "https://github.com/lucide-icons/lucide/blob/a0a9aa6f81ba6d9edce3d93eef9ca1326d24b3a0/LICENSE",
+      "licenseAssessment": "ISC + retained Feather-derived notices",
+      "sourceSamples": [
+        {
+          "path": "packages/lucide-react/src/Icon.ts",
+          "url": "https://github.com/lucide-icons/lucide/blob/a0a9aa6f81ba6d9edce3d93eef9ca1326d24b3a0/packages/lucide-react/src/Icon.ts"
+        },
+        {
+          "path": "packages/lucide-react/package.json",
+          "url": "https://github.com/lucide-icons/lucide/blob/a0a9aa6f81ba6d9edce3d93eef9ca1326d24b3a0/packages/lucide-react/package.json"
+        }
+      ]
+    },
+    {
+      "repository": "radix-ui/primitives",
+      "reviewCommit": "d2f83a07890a97d6d06630caca525313e2c3a47b",
+      "commitDate": "2026-12-10T18:17:26Z",
+      "readmeUrl": "https://github.com/radix-ui/primitives/blob/d2f83a07890a97d6d06630caca525313e2c3a47b/README.md",
+      "licenseUrl": "https://github.com/radix-ui/primitives/blob/d2f83a07890a97d6d06630caca525313e2c3a47b/LICENSE",
+      "licenseAssessment": "MIT",
+      "sourceSamples": [
+        {
+          "path": "packages/react/dialog/src/dialog.tsx",
+          "url": "https://github.com/radix-ui/primitives/blob/d2f83a07890a97d6d06630caca525313e2c3a47b/packages/react/dialog/src/dialog.tsx"
+        },
+        {
+          "path": "packages/react/dialog/package.json",
+          "url": "https://github.com/radix-ui/primitives/blob/d2f83a07890a97d6d06630caca525313e2c3a47b/packages/react/dialog/package.json"
+        }
+      ]
+    },
+    {
+      "repository": "adobe/react-spectrum",
+      "reviewCommit": "9e1fb0a7fdb7bd41fcd6750ade74c6072fc739e4",
+      "commitDate": "2026-12-07T18:02:27Z",
+      "readmeUrl": "https://github.com/adobe/react-spectrum/blob/9e1fb0a7fdb7bd41fcd6750ade74c6072fc739e4/README.md",
+      "licenseUrl": "https://github.com/adobe/react-spectrum/blob/9e1fb0a7fdb7bd41fcd6750ade74c6072fc739e4/LICENSE",
+      "licenseAssessment": "Apache-2.0",
+      "sourceSamples": [
+        {
+          "path": "packages/react-aria-components/src/Dialog.tsx",
+          "url": "https://github.com/adobe/react-spectrum/blob/9e1fb0a7fdb7bd41fcd6750ade74c6072fc739e4/packages/react-aria-components/src/Dialog.tsx"
+        },
+        {
+          "path": "packages/react-aria-components/package.json",
+          "url": "https://github.com/adobe/react-spectrum/blob/9e1fb0a7fdb7bd41fcd6750ade74c6072fc739e4/packages/react-aria-components/package.json"
+        }
+      ]
+    },
+    {
+      "repository": "observablehq/plot",
+      "reviewCommit": "62218fd24dfecf1378ce91862eff9c29c5f829aa",
+      "commitDate": "2026-12-03T09:15:21Z",
+      "readmeUrl": "https://github.com/observablehq/plot/blob/62218fd24dfecf1378ce91862eff9c29c5f829aa/README.md",
+      "licenseUrl": "https://github.com/observablehq/plot/blob/62218fd24dfecf1378ce91862eff9c29c5f829aa/LICENSE",
+      "licenseAssessment": "ISC",
+      "sourceSamples": [
+        {
+          "path": "docs/features/accessibility.md",
+          "url": "https://github.com/observablehq/plot/blob/62218fd24dfecf1378ce91862eff9c29c5f829aa/docs/features/accessibility.md"
+        },
+        {
+          "path": "src/marks/dot.js",
+          "url": "https://github.com/observablehq/plot/blob/62218fd24dfecf1378ce91862eff9c29c5f829aa/src/marks/dot.js"
+        },
+        {
+          "path": "docs/getting-started.md",
+          "url": "https://github.com/observablehq/plot/blob/62218fd24dfecf1378ce91862eff9c29c5f829aa/docs/getting-started.md"
+        }
+      ]
+    },
+    {
+      "repository": "unovue/inspira-ui",
+      "reviewCommit": "cc384ec9d240bbbadb6b8e7375d20d3657f071a7",
+      "commitDate": "2026-11-27T20:07:16Z",
+      "readmeUrl": "https://github.com/unovue/inspira-ui/blob/cc384ec9d240bbbadb6b8e7375d20d3657f071a7/README.md",
+      "licenseUrl": "https://github.com/unovue/inspira-ui/blob/cc384ec9d240bbbadb6b8e7375d20d3657f071a7/LICENSE",
+      "licenseAssessment": "MIT",
+      "sourceSamples": [
+        {
+          "path": "app/components/inspira/ui/focus/Focus.vue",
+          "url": "https://github.com/unovue/inspira-ui/blob/cc384ec9d240bbbadb6b8e7375d20d3657f071a7/app/components/inspira/ui/focus/Focus.vue"
+        },
+        {
+          "path": "app/components/inspira/examples/focus/FocusDemo.vue",
+          "url": "https://github.com/unovue/inspira-ui/blob/cc384ec9d240bbbadb6b8e7375d20d3657f071a7/app/components/inspira/examples/focus/FocusDemo.vue"
+        }
+      ]
+    }
+  ]
+}

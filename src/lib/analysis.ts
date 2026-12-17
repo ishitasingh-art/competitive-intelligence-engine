@@ -11,13 +11,15 @@ export function completeness(competitors: Competitor[]) {
     conflicting: claims.filter((c) => c.status === 'conflicting').length,
   };
 }
+// Formatting is shared across many source labels; retain the exact UTC/locale contract.
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 export function formatDate(date: string) {
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${date}T00:00:00Z`));
+  return dateFormatter.format(new Date(`${date}T00:00:00Z`));
 }
 export function filterEvidence(project: Project, query: string) {
   const text = query.trim().toLowerCase();

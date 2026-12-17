@@ -1,0 +1,37 @@
+[
+  {
+    "kind": "app-idle",
+    "active": "<h2 tabindex=\"-1\">Your evidence. Transparent analysis.</h2>",
+    "error": "Error: frame.evaluate: Page crashed",
+    "crashed": true
+  },
+  {
+    "kind": "app-blurred",
+    "active": "<body>\n    <div id=\"root\"><div class=\"app-shell\"><a class=\"skip-link\" href=\"#main-content\">Skip to content</a><aside id=\"workspace-navigation\" class=\"sidebar \" aria-label=\"Workspace navigation\"><a class=\"brand\" href=\"#/overview\" aria-label=\"MarketLen",
+    "error": "Error: frame.evaluate: Page crashed",
+    "crashed": true
+  },
+  {
+    "kind": "static-heading-focus",
+    "error": "TimeoutError: locator.evaluate: Timeout 30000ms exceeded.",
+    "crashed": false
+  },
+  {
+    "kind": "static-input-filled",
+    "active": "<input required=\"\" maxlength=\"80\" value=\"\">",
+    "error": "Error: frame.evaluate: Page crashed",
+    "crashed": true
+  },
+  {
+    "kind": "minimal-focus",
+    "active": "<input>",
+    "violations": [],
+    "crashed": false
+  },
+  {
+    "kind": "minimal-fill",
+    "active": "<input>",
+    "violations": [],
+    "crashed": false
+  }
+]

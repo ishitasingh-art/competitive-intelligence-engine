@@ -1,5 +1,7 @@
+import ReadingFrame from './components/strategy/ReadingFrame';
+import PresentationBoundary from './components/presentation/PresentationBoundary';
 import { PUBLIC_PORTFOLIO } from './lib/deployment';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
   ArrowLeft,
@@ -14,6 +16,7 @@ import {
   FolderOpen,
   LayoutDashboard,
   Menu,
+  Presentation,
   MessageSquareText,
   Search,
   ShieldCheck,
@@ -36,6 +39,13 @@ import Battlecards from './modules/Battlecards';
 import Recommendations from './modules/Recommendations';
 import AIWorkspace from './modules/AIWorkspace';
 
+const PresentationMode = lazy(() => import('./components/presentation/PresentationMode'));
+
+type PresentationContext = {
+  project: 'demo' | 'research';
+  focus: HTMLElement | null;
+  scrollY: number;
+};
 type ModuleConfig = {
   id: string;
   title: string;
@@ -108,9 +118,12 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [evidenceSelection, setEvidenceSelection] = useState<string[] | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [guideReturn, setGuideReturn] = useState<HTMLElement | null>(null);
+  const [presentation, setPresentation] = useState<PresentationContext | null>(null);
   const [toast, setToast] = useState('');
   const main = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
   const [routeName, query = ''] = route.split('?');
   const isAI = routeName === 'ai-workspace';
   const current = modules.find((m) => m.id === routeName);
@@ -130,15 +143,19 @@ export default function App() {
   useEffect(() => {
     const handler = () => {
       setRoute(readRoute());
-      main.current?.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      setPresentation(null);
+      setEvidenceSelection(null);
+      window.requestAnimationFrame(() => {
+        main.current?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      });
     };
     window.addEventListener('hashchange', handler);
     return () => window.removeEventListener('hashchange', handler);
   }, []);
   useEffect(() => {
-    document.title = `${current?.title || 'Page not found'} · MarketLens AI`;
-  }, [current]);
+    document.title = `${presentation ? 'Intelligence Presentation' : current?.title || 'Page not found'} · MarketLens AI`;
+  }, [current, presentation]);
   useEffect(() => {
     if (!toast) return;
     const timeout = window.setTimeout(() => setToast(''), 5000);
@@ -146,23 +163,64 @@ export default function App() {
   }, [toast]);
   useEffect(() => {
     if (!mobileOpen) return;
+    const media = window.matchMedia('(max-width: 1099px)');
+    if (!media.matches) {
+      const resizeFrame = window.requestAnimationFrame(() => setMobileOpen(false));
+      return () => window.cancelAnimationFrame(resizeFrame);
+    }
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const focusFrame = window.requestAnimationFrame(() => {
-      document
-        .querySelector<HTMLElement>('.module-nav a[aria-current]')
-        ?.focus({ preventScroll: true });
+      const currentLink = navigation.current?.querySelector<HTMLElement>(
+        '.module-nav a[aria-current]',
+      );
+      currentLink?.focus({ preventScroll: true });
+      currentLink?.scrollIntoView({ block: 'nearest' });
     });
-    const closeMenu = (event: KeyboardEvent) => {
+    const resize = () => {
+      if (!media.matches) setMobileOpen(false);
+    };
+    const keyboard = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setMobileOpen(false);
-        menuButton.current?.focus();
+        window.requestAnimationFrame(() => menuButton.current?.focus({ preventScroll: true }));
+      }
+      if (event.key !== 'Tab') return;
+      const controls = Array.from(
+        navigation.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? [],
+      ).filter((element) => element.getClientRects().length > 0);
+      const first = controls[0],
+        last = controls[controls.length - 1];
+      if (!first || !last) return;
+      const outside = !navigation.current?.contains(document.activeElement);
+      if (
+        outside ||
+        (event.shiftKey && document.activeElement === first) ||
+        (!event.shiftKey && document.activeElement === last)
+      ) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
       }
     };
-    window.addEventListener('keydown', closeMenu);
+    media.addEventListener('change', resize);
+    window.addEventListener('keydown', keyboard);
     return () => {
       window.cancelAnimationFrame(focusFrame);
-      window.removeEventListener('keydown', closeMenu);
+      media.removeEventListener('change', resize);
+      window.removeEventListener('keydown', keyboard);
+      document.body.style.overflow = overflow;
     };
   }, [mobileOpen]);
+  function exitPresentation() {
+    const context = presentation;
+    setPresentation(null);
+    window.requestAnimationFrame(() => {
+      window.scrollTo(0, context?.scrollY ?? 0);
+      if (context?.focus?.isConnected) context.focus.focus({ preventScroll: true });
+      else main.current?.focus({ preventScroll: true });
+    });
+  }
   function navigate(next: string) {
     window.location.hash = `/${next}`;
     setMobileOpen(false);
@@ -194,9 +252,10 @@ export default function App() {
   const coverage = project ? completeness(project.competitors) : null;
   return (
     <SyntheticContext.Provider value={synthetic}>
-      <div className="app-shell">
+      <div className="app-shell" hidden={presentation !== null} inert={presentation !== null}>
         <a
           className="skip-link"
+          inert={mobileOpen}
           href="#main-content"
           onClick={(event) => {
             event.preventDefault();
@@ -206,9 +265,27 @@ export default function App() {
           Skip to content
         </a>
         <aside
+          ref={navigation}
+          id="workspace-navigation"
+          role={mobileOpen ? 'dialog' : undefined}
+          aria-modal={mobileOpen ? true : undefined}
           className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}
           aria-label="Workspace navigation"
         >
+          {mobileOpen && (
+            <button
+              className="sidebar-dismiss button button-secondary"
+              aria-label="Close workspace navigation"
+              onClick={() => {
+                setMobileOpen(false);
+                window.requestAnimationFrame(() =>
+                  menuButton.current?.focus({ preventScroll: true }),
+                );
+              }}
+            >
+              <X size={16} /> Close navigation
+            </button>
+          )}
           <a
             className="brand"
             href="#/overview"
@@ -284,7 +361,12 @@ export default function App() {
             </div>
             <button
               className="sidebar-help"
-              onClick={() => {
+              onClick={(event) => {
+                setGuideReturn(
+                  window.matchMedia('(max-width: 1099px)').matches
+                    ? menuButton.current
+                    : event.currentTarget,
+                );
                 setMobileOpen(false);
                 setGuideOpen(true);
               }}
@@ -305,13 +387,17 @@ export default function App() {
           <button
             className="sidebar-backdrop"
             aria-label="Close navigation"
+            tabIndex={-1}
             onClick={() => {
               setMobileOpen(false);
               menuButton.current?.focus();
             }}
           />
         )}
-        <div className="app-body">
+        <div
+          inert={mobileOpen}
+          className={`app-body${evidenceSelection !== null && !isAI ? ' evidence-open' : ''}`}
+        >
           <header className="topbar">
             <div className="breadcrumb">
               <button
@@ -320,6 +406,7 @@ export default function App() {
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
                 aria-expanded={mobileOpen}
+                aria-controls="workspace-navigation"
               >
                 {mobileOpen ? <X size={21} /> : <Menu size={21} />}
               </button>
@@ -367,7 +454,18 @@ export default function App() {
               </span>
             </div>
           </header>
-          <main id="main-content" ref={main} tabIndex={-1}>
+          <main
+            id="main-content"
+            ref={main}
+            tabIndex={-1}
+            className={
+              routeName === 'overview'
+                ? 'briefing-page'
+                : ['opportunities', 'recommendations'].includes(routeName)
+                  ? 'strategy-page'
+                  : undefined
+            }
+          >
             <div className="page-heading">
               <div>
                 <span className="eyebrow">{current?.eyebrow || 'WORKSPACE'}</span>
@@ -390,6 +488,20 @@ export default function App() {
                 >
                   <ArrowDownToLine size={16} />
                   <span>{synthetic ? 'Export demo' : 'Export case study'}</span>
+                </button>
+                <button
+                  className="button button-secondary presentation-entry"
+                  disabled={!project || workspace === 'empty' || !current}
+                  onClick={(event) =>
+                    setPresentation({
+                      project: workspace === 'research' ? 'research' : 'demo',
+                      focus: event.currentTarget,
+                      scrollY: window.scrollY,
+                    })
+                  }
+                >
+                  <Presentation size={16} />
+                  <span>Present intelligence</span>
                 </button>
               </div>
             </div>
@@ -416,7 +528,12 @@ export default function App() {
                       : 'Vendor-described capabilities, not independent validation. Strategy is interpretation; no human verification or vendor endorsement. Live collection is disabled.'}
                 </span>
               </p>
-              <button onClick={() => setGuideOpen(true)}>
+              <button
+                onClick={(event) => {
+                  setGuideReturn(event.currentTarget);
+                  setGuideOpen(true);
+                }}
+              >
                 {isAI
                   ? 'Analysis & trust'
                   : synthetic
@@ -512,16 +629,34 @@ export default function App() {
                       project={project}
                       onEvidence={setEvidenceSelection}
                       navigate={navigate}
+                      onFindingChange={(ids) => {
+                        if (evidenceSelection !== null) setEvidenceSelection(ids);
+                      }}
                     />
                   )}
                   {routeName === 'benchmarking' && (
                     <Benchmarking project={project} onEvidence={setEvidenceSelection} />
                   )}
                   {routeName === 'positioning' && (
-                    <Positioning project={project} onEvidence={setEvidenceSelection} />
+                    <Positioning
+                      key={project.id}
+                      project={project}
+                      onEvidence={setEvidenceSelection}
+                      onCompanyChange={(ids) => {
+                        if (evidenceSelection !== null) setEvidenceSelection(ids);
+                      }}
+                    />
                   )}
                   {routeName === 'opportunities' && (
-                    <Opportunities project={project} onEvidence={setEvidenceSelection} />
+                    <ReadingFrame key={`${project.id}-${routeName}`} title="Opportunity Stories">
+                      <Opportunities
+                        project={project}
+                        onEvidence={setEvidenceSelection}
+                        onSelectionChange={(ids) => {
+                          if (evidenceSelection !== null) setEvidenceSelection(ids);
+                        }}
+                      />
+                    </ReadingFrame>
                   )}
                   {routeName === 'battlecards' && (
                     <Battlecards
@@ -529,10 +664,21 @@ export default function App() {
                       project={project}
                       onEvidence={setEvidenceSelection}
                       initialCompetitor={new URLSearchParams(query).get('competitor') || undefined}
+                      onSelectionChange={(ids) => {
+                        if (evidenceSelection !== null) setEvidenceSelection(ids);
+                      }}
                     />
                   )}
                   {routeName === 'recommendations' && (
-                    <Recommendations project={project} onEvidence={setEvidenceSelection} />
+                    <ReadingFrame key={`${project.id}-${routeName}`} title="GTM Action Studio">
+                      <Recommendations
+                        project={project}
+                        onEvidence={setEvidenceSelection}
+                        onSelectionChange={(ids) => {
+                          if (evidenceSelection !== null) setEvidenceSelection(ids);
+                        }}
+                      />
+                    </ReadingFrame>
                   )}
                 </>
               ))}
@@ -568,11 +714,17 @@ export default function App() {
           <EvidenceViewer
             key={project.id}
             project={project}
+            suspended={presentation !== null}
             selection={evidenceSelection}
             onClose={() => setEvidenceSelection(null)}
           />
         )}
-        <TrustGuide simulation={isAI} open={guideOpen} onClose={() => setGuideOpen(false)} />
+        <TrustGuide
+          simulation={isAI}
+          open={guideOpen}
+          returnFocusTo={guideReturn}
+          onClose={() => setGuideOpen(false)}
+        />
         {toast && (
           <div className="toast" role="status">
             <FileCheckIcon />
@@ -587,6 +739,26 @@ export default function App() {
           </div>
         )}
       </div>
+      {presentation && projects && (
+        <PresentationBoundary onExit={exitPresentation}>
+          <Suspense
+            fallback={
+              <main className="presentation-loading" aria-label="Loading presentation">
+                <p role="status">Preparing your briefing… Local research only.</p>
+                <button className="button button-secondary" onClick={exitPresentation}>
+                  Exit presentation
+                </button>
+              </main>
+            }
+          >
+            <PresentationMode
+              projects={projects}
+              initialProject={presentation.project}
+              onExit={exitPresentation}
+            />
+          </Suspense>
+        </PresentationBoundary>
+      )}
     </SyntheticContext.Provider>
   );
 }

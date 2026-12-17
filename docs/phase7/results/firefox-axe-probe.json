@@ -1,0 +1,18 @@
+[
+  {
+    "label": "before",
+    "engine": "159.0",
+    "route": "ai-workspace",
+    "interactionBeforeScan": "Clearly synthetic Firefox scan probe",
+    "error": "Error: frame.evaluate: Page crashed",
+    "pageCrashed": true
+  },
+  {
+    "label": "after",
+    "engine": "159.0",
+    "route": "ai-workspace",
+    "interactionBeforeScan": "Clearly synthetic Firefox scan probe",
+    "error": "Error: frame.evaluate: Page crashed",
+    "pageCrashed": true
+  }
+]

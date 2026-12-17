@@ -1,0 +1,119 @@
+[
+  {
+    "label": "before",
+    "state": "scrolled narrative",
+    "top": 30.1875,
+    "toolbarAtText": true
+  },
+  {
+    "label": "before",
+    "width": 768,
+    "state": "persistent navigation"
+  },
+  {
+    "label": "before",
+    "width": 390,
+    "state": "drawer",
+    "focused": true,
+    "transition": "0s",
+    "overflow": 0
+  },
+  {
+    "label": "before",
+    "width": 390,
+    "state": "next keyboard target",
+    "focus": "Methodology & trust"
+  },
+  {
+    "label": "before",
+    "width": 390,
+    "state": "escape",
+    "focus": "Open navigation"
+  },
+  {
+    "label": "before",
+    "width": 320,
+    "state": "drawer",
+    "focused": true,
+    "transition": "0s",
+    "overflow": 0
+  },
+  {
+    "label": "before",
+    "width": 320,
+    "state": "next keyboard target",
+    "focus": "Methodology & trust"
+  },
+  {
+    "label": "before",
+    "width": 320,
+    "state": "escape",
+    "focus": "Open navigation"
+  },
+  {
+    "label": "after",
+    "state": "scrolled narrative",
+    "top": 30.09375,
+    "toolbarAtText": false
+  },
+  {
+    "label": "after",
+    "width": 768,
+    "state": "drawer",
+    "focused": true,
+    "transition": "0s",
+    "overflow": 0
+  },
+  {
+    "label": "after",
+    "width": 768,
+    "state": "next keyboard target",
+    "focus": "Methodology & trust"
+  },
+  {
+    "label": "after",
+    "width": 768,
+    "state": "escape",
+    "focus": "Open navigation"
+  },
+  {
+    "label": "after",
+    "width": 390,
+    "state": "drawer",
+    "focused": true,
+    "transition": "0s",
+    "overflow": 0
+  },
+  {
+    "label": "after",
+    "width": 390,
+    "state": "next keyboard target",
+    "focus": "Methodology & trust"
+  },
+  {
+    "label": "after",
+    "width": 390,
+    "state": "escape",
+    "focus": "Open navigation"
+  },
+  {
+    "label": "after",
+    "width": 320,
+    "state": "drawer",
+    "focused": true,
+    "transition": "0s",
+    "overflow": 0
+  },
+  {
+    "label": "after",
+    "width": 320,
+    "state": "next keyboard target",
+    "focus": "Methodology & trust"
+  },
+  {
+    "label": "after",
+    "width": 320,
+    "state": "escape",
+    "focus": "Open navigation"
+  }
+]

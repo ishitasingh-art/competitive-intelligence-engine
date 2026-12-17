@@ -1,0 +1,1059 @@
+{
+  "conditions": {
+    "cpu": 4,
+    "latencyMs": 150,
+    "downloadBps": 200000,
+    "uploadBps": 93750,
+    "reducedMotion": true,
+    "cache": "disabled, fresh context",
+    "browser": "156.0.8078.79",
+    "note": "Tracing enabled in all samples; event totals may overlap and are diagnostic, not TBT/INP."
+  },
+  "rows": [
+    {
+      "label": "before",
+      "width": 390,
+      "run": 1,
+      "hiddenWorkspace": {
+        "hidden": true,
+        "inert": true,
+        "display": "none",
+        "rects": 0
+      },
+      "measures": {
+        "evidence": 451.6000000089407,
+        "presentation": 583.2999999970198,
+        "chapter": 216.6000000089407,
+        "route": 285.5
+      },
+      "traceBreakdown": {
+        "initial": {
+          "ParseHTML": 9.385,
+          "UpdateLayoutTree": 132.595,
+          "Layout": 264.882,
+          "Paint": 15.901,
+          "FunctionCall": 452.62100000000004
+        },
+        "evidence": {
+          "UpdateLayoutTree": 91.02199999999999,
+          "Layout": 43.32000000000001,
+          "Paint": 10.536,
+          "FunctionCall": 198.27800000000002
+        },
+        "presentation": {
+          "UpdateLayoutTree": 40.050000000000004,
+          "FunctionCall": 134.322,
+          "Layout": 32.839,
+          "Paint": 4.259
+        },
+        "chapter": {
+          "FunctionCall": 89.132,
+          "UpdateLayoutTree": 28.646,
+          "Layout": 25.981,
+          "Paint": 6.492
+        },
+        "route": {
+          "FunctionCall": 168.30600000000004,
+          "UpdateLayoutTree": 43.275,
+          "Layout": 41.161,
+          "Paint": 5.889
+        }
+      },
+      "topCpuSamples": [
+        {
+          "samples": 2749,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(program)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 2131,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(idle)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 265,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 64834,
+            "functionName": "ui",
+            "lineNumber": 9,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 264,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 36339,
+            "functionName": "",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 184,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31996,
+            "functionName": "",
+            "lineNumber": 162,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 127,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 13614,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 66,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/PresentationMode-CsRcpQNd.js"
+          }
+        },
+        {
+          "samples": 122,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31,
+            "functionName": "isElementHiddenForAria",
+            "lineNumber": 3605,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 68,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(garbage collector)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 49,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 51152,
+            "functionName": "rx",
+            "lineNumber": 9,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 46,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 49583,
+            "functionName": "_o",
+            "lineNumber": 8,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 39,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 35792,
+            "functionName": "T",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 35,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 0,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        }
+      ],
+      "traceFile": "trace-before-390-1.json.gz"
+    },
+    {
+      "label": "before",
+      "width": 390,
+      "run": 2,
+      "hiddenWorkspace": {
+        "hidden": true,
+        "inert": true,
+        "display": "none",
+        "rects": 0
+      },
+      "measures": {
+        "evidence": 365.20000000298023,
+        "presentation": 524.7000000029802,
+        "chapter": 225.59999999403954,
+        "route": 208.70000000298023
+      },
+      "traceBreakdown": {
+        "initial": {
+          "ParseHTML": 7.138,
+          "UpdateLayoutTree": 77.559,
+          "Layout": 179.12600000000003,
+          "Paint": 28.57,
+          "FunctionCall": 324.208
+        },
+        "evidence": {
+          "UpdateLayoutTree": 62.29200000000001,
+          "Layout": 23.36,
+          "Paint": 10.999,
+          "FunctionCall": 143.142
+        },
+        "presentation": {
+          "UpdateLayoutTree": 19.352999999999998,
+          "FunctionCall": 93.34899999999998,
+          "Layout": 35.482,
+          "Paint": 4.640000000000001
+        },
+        "chapter": {
+          "FunctionCall": 54.098000000000006,
+          "UpdateLayoutTree": 22.654,
+          "Layout": 19.38,
+          "Paint": 2.872
+        },
+        "route": {
+          "FunctionCall": 131.49800000000002,
+          "UpdateLayoutTree": 31.833,
+          "Layout": 26.738,
+          "Paint": 3.179
+        }
+      },
+      "topCpuSamples": [
+        {
+          "samples": 2295,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(program)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 2150,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(idle)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 166,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 36339,
+            "functionName": "",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 162,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 64834,
+            "functionName": "ui",
+            "lineNumber": 9,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 118,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31996,
+            "functionName": "",
+            "lineNumber": 162,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 104,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 13614,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 66,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/PresentationMode-CsRcpQNd.js"
+          }
+        },
+        {
+          "samples": 95,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31,
+            "functionName": "isElementHiddenForAria",
+            "lineNumber": 3605,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 60,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 35792,
+            "functionName": "T",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 55,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(garbage collector)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 52,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 49583,
+            "functionName": "_o",
+            "lineNumber": 8,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 36,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 20,
+            "functionName": "query",
+            "lineNumber": 5866,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 35,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 0,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        }
+      ],
+      "traceFile": "trace-before-390-2.json.gz"
+    },
+    {
+      "label": "before",
+      "width": 390,
+      "run": 3,
+      "hiddenWorkspace": {
+        "hidden": true,
+        "inert": true,
+        "display": "none",
+        "rects": 0
+      },
+      "measures": {
+        "evidence": 476.79999999701977,
+        "presentation": 569.5,
+        "chapter": 157.1000000089407,
+        "route": 201.8999999910593
+      },
+      "traceBreakdown": {
+        "initial": {
+          "ParseHTML": 39.864999999999995,
+          "UpdateLayoutTree": 164.41,
+          "Layout": 232.167,
+          "Paint": 19.729999999999997,
+          "FunctionCall": 423.234
+        },
+        "evidence": {
+          "UpdateLayoutTree": 86.45700000000001,
+          "Layout": 43.535000000000004,
+          "Paint": 15.172,
+          "FunctionCall": 225.517
+        },
+        "presentation": {
+          "UpdateLayoutTree": 53.598,
+          "FunctionCall": 171.584,
+          "Layout": 38.109,
+          "Paint": 5.349
+        },
+        "chapter": {
+          "FunctionCall": 63.48799999999999,
+          "UpdateLayoutTree": 14.45,
+          "Layout": 15.299,
+          "Paint": 2.631
+        },
+        "route": {
+          "FunctionCall": 116.762,
+          "UpdateLayoutTree": 35.239000000000004,
+          "Layout": 24.334,
+          "Paint": 4.934
+        }
+      },
+      "topCpuSamples": [
+        {
+          "samples": 2868,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(program)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 2310,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(idle)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 274,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 36339,
+            "functionName": "",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 226,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 64834,
+            "functionName": "ui",
+            "lineNumber": 9,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 130,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31996,
+            "functionName": "",
+            "lineNumber": 162,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 92,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31,
+            "functionName": "isElementHiddenForAria",
+            "lineNumber": 3605,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 92,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 35792,
+            "functionName": "T",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 78,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 20,
+            "functionName": "query",
+            "lineNumber": 5866,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 73,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 13614,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 66,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/PresentationMode-CsRcpQNd.js"
+          }
+        },
+        {
+          "samples": 68,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 49583,
+            "functionName": "_o",
+            "lineNumber": 8,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 47,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 88308,
+            "functionName": "Rb",
+            "lineNumber": 8,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 45,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(garbage collector)",
+            "scriptId": 0
+          }
+        }
+      ],
+      "traceFile": "trace-before-390-3.json.gz"
+    },
+    {
+      "label": "before",
+      "width": 1440,
+      "run": 1,
+      "hiddenWorkspace": {
+        "hidden": true,
+        "inert": true,
+        "display": "none",
+        "rects": 0
+      },
+      "measures": {
+        "evidence": 428.40000000596046,
+        "presentation": 574.7000000029802,
+        "chapter": 231.70000000298023,
+        "route": 225.90000000596046
+      },
+      "traceBreakdown": {
+        "initial": {
+          "ParseHTML": 22.84,
+          "UpdateLayoutTree": 91.733,
+          "Paint": 28.647,
+          "Layout": 181.99,
+          "FunctionCall": 406.66999999999996
+        },
+        "evidence": {
+          "UpdateLayoutTree": 39.262,
+          "Layout": 50.305,
+          "Paint": 21.006999999999998,
+          "FunctionCall": 183.84699999999998
+        },
+        "presentation": {
+          "UpdateLayoutTree": 51.617999999999995,
+          "FunctionCall": 125.88100000000003,
+          "Layout": 46.233,
+          "Paint": 8.161999999999999
+        },
+        "chapter": {
+          "FunctionCall": 88.14200000000001,
+          "UpdateLayoutTree": 22.799,
+          "Layout": 18.195,
+          "Paint": 3.641
+        },
+        "route": {
+          "FunctionCall": 139.325,
+          "UpdateLayoutTree": 43.272,
+          "Layout": 40.208,
+          "Paint": 7.882
+        }
+      },
+      "topCpuSamples": [
+        {
+          "samples": 3055,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(program)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 2079,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(idle)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 238,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 64834,
+            "functionName": "ui",
+            "lineNumber": 9,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 199,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 36339,
+            "functionName": "",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 173,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31996,
+            "functionName": "",
+            "lineNumber": 162,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 97,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31,
+            "functionName": "isElementHiddenForAria",
+            "lineNumber": 3605,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 89,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 13614,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 66,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/PresentationMode-CsRcpQNd.js"
+          }
+        },
+        {
+          "samples": 60,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 20,
+            "functionName": "query",
+            "lineNumber": 5866,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 58,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 0,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 57,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(garbage collector)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 54,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 49583,
+            "functionName": "_o",
+            "lineNumber": 8,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 37,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 171,
+            "functionName": "a._zod.parse",
+            "lineNumber": 102,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        }
+      ],
+      "traceFile": "trace-before-1440-1.json.gz"
+    },
+    {
+      "label": "before",
+      "width": 1440,
+      "run": 2,
+      "hiddenWorkspace": {
+        "hidden": true,
+        "inert": true,
+        "display": "none",
+        "rects": 0
+      },
+      "measures": {
+        "evidence": 454.69999998807907,
+        "presentation": 557.7999999970198,
+        "chapter": 212.09999999403954,
+        "route": 248.19999998807907
+      },
+      "traceBreakdown": {
+        "initial": {
+          "ParseHTML": 9.188,
+          "UpdateLayoutTree": 92.464,
+          "Layout": 231.484,
+          "Paint": 32.248000000000005,
+          "FunctionCall": 465.64300000000003
+        },
+        "evidence": {
+          "UpdateLayoutTree": 41.337,
+          "Layout": 60.569,
+          "Paint": 34.804,
+          "FunctionCall": 172.09699999999998
+        },
+        "presentation": {
+          "UpdateLayoutTree": 37.842,
+          "FunctionCall": 119.09499999999997,
+          "Layout": 29.276,
+          "Paint": 7.964
+        },
+        "chapter": {
+          "FunctionCall": 71.565,
+          "UpdateLayoutTree": 15.872,
+          "Layout": 20.331,
+          "Paint": 11.275
+        },
+        "route": {
+          "FunctionCall": 159.57699999999997,
+          "UpdateLayoutTree": 34.975,
+          "Layout": 46.794,
+          "Paint": 23.53
+        }
+      },
+      "topCpuSamples": [
+        {
+          "samples": 3034,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(program)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 2237,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(idle)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 327,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 64834,
+            "functionName": "ui",
+            "lineNumber": 9,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 224,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 36339,
+            "functionName": "",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 163,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31996,
+            "functionName": "",
+            "lineNumber": 162,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 82,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31,
+            "functionName": "isElementHiddenForAria",
+            "lineNumber": 3605,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 73,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 13614,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 66,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/PresentationMode-CsRcpQNd.js"
+          }
+        },
+        {
+          "samples": 67,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 20,
+            "functionName": "query",
+            "lineNumber": 5866,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 55,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 49583,
+            "functionName": "_o",
+            "lineNumber": 8,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 51,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(garbage collector)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 50,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 0,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 47,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 171,
+            "functionName": "a._zod.parse",
+            "lineNumber": 102,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        }
+      ],
+      "traceFile": "trace-before-1440-2.json.gz"
+    },
+    {
+      "label": "before",
+      "width": 1440,
+      "run": 3,
+      "hiddenWorkspace": {
+        "hidden": true,
+        "inert": true,
+        "display": "none",
+        "rects": 0
+      },
+      "measures": {
+        "evidence": 522.5,
+        "presentation": 595.7000000029802,
+        "chapter": 218,
+        "route": 207.5
+      },
+      "traceBreakdown": {
+        "initial": {
+          "ParseHTML": 9.671,
+          "UpdateLayoutTree": 88.29899999999999,
+          "Paint": 23.25,
+          "Layout": 189.007,
+          "FunctionCall": 388.225
+        },
+        "evidence": {
+          "UpdateLayoutTree": 49.863,
+          "Layout": 52.29,
+          "Paint": 32.693000000000005,
+          "FunctionCall": 209.39599999999996
+        },
+        "presentation": {
+          "UpdateLayoutTree": 44.692,
+          "FunctionCall": 199.98400000000004,
+          "Layout": 42.595,
+          "Paint": 4.993
+        },
+        "chapter": {
+          "FunctionCall": 64.97300000000001,
+          "UpdateLayoutTree": 16.936,
+          "Layout": 15.351,
+          "Paint": 2.433
+        },
+        "route": {
+          "FunctionCall": 125.293,
+          "UpdateLayoutTree": 27.421,
+          "Layout": 37.548,
+          "Paint": 13.099
+        }
+      },
+      "topCpuSamples": [
+        {
+          "samples": 2547,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(idle)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 2493,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(program)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 265,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 64834,
+            "functionName": "ui",
+            "lineNumber": 9,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 208,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 36339,
+            "functionName": "",
+            "lineNumber": 104,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 156,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 13614,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 66,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/PresentationMode-CsRcpQNd.js"
+          }
+        },
+        {
+          "samples": 135,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31996,
+            "functionName": "",
+            "lineNumber": 162,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 81,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 31,
+            "functionName": "isElementHiddenForAria",
+            "lineNumber": 3605,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 68,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 13614,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 66,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/PresentationMode-CsRcpQNd.js"
+          }
+        },
+        {
+          "samples": 62,
+          "frame": {
+            "codeType": "other",
+            "functionName": "(garbage collector)",
+            "scriptId": 0
+          }
+        },
+        {
+          "samples": 56,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 20,
+            "functionName": "query",
+            "lineNumber": 5866,
+            "scriptId": 6
+          }
+        },
+        {
+          "samples": 43,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 171,
+            "functionName": "a._zod.parse",
+            "lineNumber": 102,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        },
+        {
+          "samples": 40,
+          "frame": {
+            "codeType": "JS",
+            "columnNumber": 0,
+            "functionName": "",
+            "lineNumber": 0,
+            "scriptId": 4,
+            "url": "http://127.0.0.1:3017/competitive-intelligence-engine/assets/index-BJIhNY-r.js"
+          }
+        }
+      ],
+      "traceFile": "trace-before-1440-3.json.gz"
+    }
+  ]
+}

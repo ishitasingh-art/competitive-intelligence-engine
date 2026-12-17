@@ -1,0 +1,48 @@
+{
+  "checkedUtc": "2026-12-16",
+  "workflowUnchanged": true,
+  "actions": [
+    {
+      "name": "checkout",
+      "ref": "v7",
+      "url": "https://github.com/actions/checkout/blob/v7/action.yml",
+      "runtime": "node24",
+      "error": false
+    },
+    {
+      "name": "setup-node",
+      "ref": "v7",
+      "url": "https://github.com/actions/setup-node/blob/v7/action.yml",
+      "runtime": "node24",
+      "error": false
+    },
+    {
+      "name": "upload-pages-artifact",
+      "ref": "v5.0.0",
+      "url": "https://github.com/actions/upload-pages-artifact/blob/v5.0.0/action.yml",
+      "runtime": "composite",
+      "error": false
+    },
+    {
+      "name": "deploy-pages",
+      "ref": "v5",
+      "url": "https://github.com/actions/deploy-pages/blob/v5/action.yml",
+      "runtime": "node24",
+      "error": false
+    },
+    {
+      "name": "configure-pages",
+      "ref": "v6.0.0",
+      "url": "https://github.com/actions/configure-pages/blob/v6.0.0/action.yml",
+      "runtime": "node24",
+      "error": false
+    },
+    {
+      "name": "upload-artifact (nested)",
+      "ref": "v7.0.0",
+      "runtime": "node24",
+      "url": "https://github.com/actions/upload-artifact/blob/v7.0.0/action.yml",
+      "error": false
+    }
+  ]
+}
